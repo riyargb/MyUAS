@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UJIANKU — Platform Persiapan UAS Universitas Terbuka</title>
-<meta name="description" content="UJIANKU (MyUAS): platform latihan dan simulasi UAS Universitas Terbuka, FEB Semester 1. 300 soal dari Bank Soal Latihan UAS di Drive, Mode Belajar dengan pembahasan instan dan Simulasi UAS 90 menit." />
+<meta name="description" content="UJIANKU (MyUAS): platform latihan dan simulasi UAS Universitas Terbuka, FEB Semester 1. 300 soal dari Bank Soal Latihan UAS, Mode Belajar dengan pembahasan instan dan Simulasi UAS 90 menit." />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -96,7 +96,7 @@ canvas{display:block}
       <div class="space-y-4">
         <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15">PORTAL MAHASISWA UT</span>
         <h2 class="text-2xl font-bold text-white leading-snug">Selamat datang kembali</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">Masuk dengan Google untuk menyimpan progres latihanmu di Supabase dan membukanya di perangkat lain.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Masuk dengan Google untuk menyimpan progres latihanmu dan membukanya di perangkat lain. Tanpa login Google, progres hanya tersimpan di perangkat ini.</p>
       </div>
       <div class="rounded-xl border border-[#232838] bg-[#0B0F19] p-4 space-y-3">
         <p class="text-xs font-mono uppercase tracking-wider text-sky-400">Yang ada di platform ini</p>
@@ -124,14 +124,10 @@ canvas{display:block}
         <div id="register-fields" class="hidden space-y-4">
           <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-name">Nama Lengkap Mahasiswa</label>
           <input id="auth-name" type="text" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-nim">NIM Universitas Terbuka</label>
-            <input id="auth-nim" type="text" inputmode="numeric" placeholder="Masukkan NIM" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
-            <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-prodi">Program Studi</label>
+          <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-prodi">Program Studi</label>
             <select id="auth-prodi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white focus:outline-none focus:border-blue-500">
               <option>FEB — Manajemen</option><option>FEB — Akuntansi</option><option>FEB — Ekonomi Pembangunan</option><option>FST — Sistem Informasi</option><option>FHISIP — Ilmu Hukum</option>
             </select></div>
-          </div>
         </div>
         <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-email">NIM</label>
         <input id="auth-email" type="text" required placeholder="Masukkan NIM Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
@@ -142,7 +138,7 @@ canvas{display:block}
       </form>
       <div class="auth-divider"><span>atau lanjutkan dengan</span></div>
       <button type="button" onclick="onGoogleLogin()" class="google-btn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
-      <p class="text-xs text-slate-500 leading-relaxed">Login Google via Supabase sudah aktif. Soal dari Bank Soal Latihan UAS di Drive (300 soal). Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.</p>
+      <p class="text-xs text-slate-500 leading-relaxed"><span class="chip">300 soal • 163 terverifikasi BMP UT</span> <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button></p>
     </div>
   </div>
 </section>
@@ -159,7 +155,7 @@ canvas{display:block}
         <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-5 py-3 rounded-xl text-sm">Lihat Bank Soal</button>
       </div>
       <div id="hero-stats" class="grid grid-cols-3 gap-3 max-w-xl"></div>
-      <p class="text-xs text-amber-300/90 leading-relaxed max-w-xl">⚠️ Soal dari Bank Soal Latihan UAS di Drive (300 soal). Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.</p>
+      <p class="text-xs text-slate-400 leading-relaxed max-w-xl"><span class="chip">300 soal • 163 terverifikasi BMP UT</span> <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button></p>
     </div>
     <div class="lg:col-span-5">
       <div id="quantum-viewport-box" class="exec-card rounded-2xl overflow-hidden relative" style="min-height:340px">
@@ -222,7 +218,7 @@ canvas{display:block}
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
     <h2 class="font-bold text-white">📚 Sumber soal</h2>
-    <p class="text-sm text-slate-400 leading-relaxed">300 soal di atas berasal dari 6 dokumen Bank Soal Latihan UAS di Google Drive, lengkap dengan kunci dan pembahasan yang tertulis di dokumen:</p>
+    <p class="text-sm text-slate-400 leading-relaxed">300 soal di atas berasal dari Bank Soal Latihan UAS (6 mata kuliah × 50 soal), lengkap dengan kunci dan pembahasan yang tertulis di dokumen:</p>
     <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
       <li>MKWN4101 – Pendidikan Agama Islam (50 soal)</li>
       <li>BANK SOAL LATIHAN UAS – EMBS4101 / EKMA4116 (Manajemen) (50 soal)</li>
@@ -231,7 +227,8 @@ canvas{display:block}
       <li>EMBS4102 / EKMA4111 (Pengantar Bisnis) (50 soal)</li>
       <li>EMBS4103 / EKMA4157 – Organisasi (50 soal)</li>
     </ul>
-    <p class="text-xs text-amber-300/90 leading-relaxed">⚠️ Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan. Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini bukan soal resmi UT.</p>
+    <p class="text-xs text-slate-400 leading-relaxed"><span class="chip">300 soal • 163 terverifikasi BMP UT</span> <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button></p>
+    <p class="text-xs text-slate-400 leading-relaxed">Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini bukan soal resmi UT.</p>
   </div>
 </section>
 
@@ -371,19 +368,19 @@ canvas{display:block}
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="exec-card rounded-2xl p-6 space-y-3">
       <h1 class="text-2xl font-bold text-white">Tentang MyUAS / UJIANKU</h1>
-      <p class="text-sm text-slate-400 leading-relaxed">Platform latihan dan simulasi UAS untuk mahasiswa Universitas Terbuka, fokus FEB Semester 1. Dibangun sebagai satu file HTML dengan Tailwind CSS dan Three.js — mudah di-deploy ke Vercel sebagai situs statis.</p>
+      <p class="text-sm text-slate-400 leading-relaxed">MyUAS adalah platform latihan dan simulasi UAS untuk mahasiswa Universitas Terbuka, fokus FEB Semester 1. Di sini kamu bisa berlatih soal per mata kuliah, mengikuti simulasi UAS 90 menit dengan timer, dan melihat skor beserta pembahasannya.</p>
+      <p class="text-sm text-slate-400 leading-relaxed">Dibuat oleh mahasiswa UT FEB Manajemen.</p>
       <ul class="text-sm text-slate-300 space-y-1.5 list-disc pl-5">
-        <li>Repo GitHub: <a class="text-sky-400 underline" href="https://github.com/riyargb/MyUAS" target="_blank" rel="noopener">riyargb/MyUAS</a></li>
-        <li>Project Vercel: <span class="font-mono">myuas</span> (tim Kamikaze's projects)</li>
-        <li>Stack: HTML + Tailwind + Three.js r128, tanpa build step; auth &amp; progres memakai Supabase (Postgres + login Google).</li>
+        <li>Sumber soal: Bank Soal Latihan UAS — 300 soal dari 6 mata kuliah FEB Semester 1 (masing-masing 50 soal), lengkap dengan kunci dan pembahasan yang tertulis di dokumen.</li>
+        <li>Status verifikasi: 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — pemeriksaan masih berjalan.</li>
+        <li>MyUAS bukan platform resmi Universitas Terbuka dan bukan pengganti Bahan Ajar (BMP) UT. Soal di sini adalah soal latihan, bukan soal resmi UAS UT.</li>
       </ul>
     </div>
     <div class="exec-card rounded-2xl p-6 space-y-3">
-      <h2 class="font-bold text-white">Yang perlu diketahui</h2>
+      <h2 class="font-bold text-white">Progres &amp; akun</h2>
       <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
-        <li>Login Google via Supabase sudah aktif.</li>
-        <li>300 soal dari Bank Soal Latihan UAS di Drive (6 mata kuliah × 50). Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan; jangan diklaim super akurat.</li>
-        <li>Progres login Google tersimpan di Supabase dan bisa dibuka di perangkat lain.</li>
+        <li>Masuk dengan Google untuk menyimpan progres latihanmu dan membukanya di perangkat lain. Tanpa login Google, progres hanya tersimpan di perangkat ini.</li>
+        <li>Foto profil yang kamu unggah hanya tersimpan di perangkat ini.</li>
       </ul>
     </div>
   </div>
@@ -392,8 +389,8 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span>UJIANKU (MyUAS) — Platform Persiapan UAS Universitas Terbuka • v5</span>
-    <span>Soal dari Bank Soal Latihan UAS di Drive. Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.</span>
+    <span>UJIANKU (MyUAS) — Platform Persiapan UAS Universitas Terbuka • v6</span>
+    <span>300 soal • 163 terverifikasi BMP UT • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button></span>
   </div>
 </footer>
 
@@ -420,7 +417,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v5 — v4 + Profil gaya Canva (foto profil lokal, tanpa Giroskop 3D) + Ruang Simulasi, satu definisi per fungsi
+   UJIANKU v6 — v5 + bersih-bersih teks (tanpa sebutan teknologi internal di tampilan, satu kolom NIM, badge verifikasi BMP), satu definisi per fungsi
    Data soal: 300 soal nyata dari bank-soal-nyata.json (6 mata kuliah x 50),
    diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -554,10 +551,10 @@ function handleAuthSubmit(e) {
   const users = getUsers();
   if (appState.authTab === 'register') {
     const name = document.getElementById('auth-name').value.trim();
-    const nim = document.getElementById('auth-nim').value.trim();
+    const nim = email; // satu kolom NIM: kolom masuk (auth-email) dipakai juga saat daftar
     const prodi = document.getElementById('auth-prodi').value;
     if (!name || !nim) { err.textContent = 'Nama dan NIM wajib diisi untuk daftar.'; err.classList.remove('hidden'); return; }
-    if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) { err.textContent = 'Email/NIM ini sudah terdaftar di perangkat ini. Coba masuk.'; err.classList.remove('hidden'); return; }
+    if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) { err.textContent = 'NIM ini sudah terdaftar di perangkat ini. Coba masuk.'; err.classList.remove('hidden'); return; }
     const user = { name, nim, prodi, email };
     users.push(Object.assign({}, user, { pwHash: hashDemo(pw) }));
     saveUsers(users);
@@ -592,7 +589,7 @@ async function handleLogout() {
   supabaseSyncedFor = null;
   appState.user = null;
   saveState(); updateAuthUI(); navigateTo('beranda');
-  showToast(wasGoogle ? 'Kamu sudah keluar. Progres login Google kamu tersimpan di Supabase.' : 'Kamu sudah keluar.');
+  showToast(wasGoogle ? 'Kamu sudah keluar. Progresmu tersimpan di akunmu.' : 'Kamu sudah keluar.');
 }
 
 /* ---------- Supabase Auth (v5) ---------- */
@@ -716,7 +713,7 @@ function courseCardHtml(c) {
   return '<article class="exec-card course-card rounded-2xl p-5 space-y-3 flex flex-col">' +
     '<div class="flex items-start justify-between gap-2"><span class="chip !text-sky-400">' + esc(c.code) + ' / ' + esc(c.altCode) + '</span><span class="chip">Bank Soal • 50 soal</span></div>' +
     '<h3 class="font-bold text-white text-lg leading-snug">' + esc(c.title) + '</h3>' +
-    '<p class="text-xs text-slate-400">' + esc(c.categoryTag) + ' • ' + esc(c.semester) + '</p>' +
+    '<p class="text-xs text-slate-400">' + esc(c.categoryTag) + '</p>' +
     '<p class="text-sm text-slate-300">' + st.total + ' soal • Skor terbaik: ' + (st.best == null ? 'Belum ada data' : st.best + '%') + '</p>' +
     '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-sky-400 rounded-full" style="width:' + pct + '%"></div></div>' +
     '<p class="text-xs text-slate-500">' + st.answered + ' dari ' + st.total + ' soal sudah dijawab (' + pct + '%)</p>' +
@@ -1072,7 +1069,7 @@ function exportProgressReport() {
     const st = courseStats(c.code);
     lines.push(c.code + ' — ' + c.title + ': ' + st.answered + '/' + st.total + ' dijawab, skor terbaik ' + (st.best == null ? '-' : st.best + '%'));
   });
-  lines.push('', 'Catatan: soal dari Bank Soal Latihan UAS di Drive (300 soal). Kunci tertulis di dokumen; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.');
+  lines.push('', 'Catatan: 300 soal dari Bank Soal Latihan UAS; 163 soal terdukung isi BMP UT, 137 soal belum terverifikasi terhadap BMP.');
   const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
