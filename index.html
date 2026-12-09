@@ -170,7 +170,7 @@ canvas{display:block}
     <div class="flex items-center gap-2">
       <span id="user-chip" class="hidden chip"></span>
       <button type="button" id="nav-back-btn" onclick="goBack()" class="btn-secondary px-2 sm:px-3 py-2 rounded-xl text-sm hidden" data-i18n="back">← Kembali</button>
-      <select id="lang-select" onchange="setLang(this.value)" class="px-2 py-2 rounded-xl text-sm bg-[#121623] border border-[#232838] text-white focus:outline-none focus:border-blue-500 max-w-[8rem]" aria-label="Bahasa">
+      <select id="lang-select" onchange="setLang(this.value)" class="px-2 py-2 rounded-xl text-sm bg-[#121623] border border-[#232838] text-white focus:outline-none focus:border-blue-500 max-w-[11rem]" aria-label="Bahasa">
         <option value="id">Bahasa Indonesia</option>
         <option value="ko">한국어</option>
         <option value="ja">日本語</option>
@@ -307,7 +307,7 @@ canvas{display:block}
 
   <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
     <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
-    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: timer 90 menit, pembahasan setelah selesai.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: latihan santai tanpa timer — pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: ujian seperti UAS asli, timer 90 menit — pilih juga mode jawaban sebelum mulai.</p></div>
     <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
   </div>
 </section>
@@ -342,7 +342,7 @@ canvas{display:block}
     <button type="button" data-sem="Semester 7" onclick="setSemFilter('Semester 7')" class="chip sem-chip">Semester 7</button>
     <button type="button" data-sem="Semester 8" onclick="setSemFilter('Semester 8')" class="chip sem-chip">Semester 8</button>
   </div>
-  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="bank_modes_note">Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Simulasi tetap tanpa koreksi langsung.</p>
+  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="bank_modes_note">Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Pilih mode jawaban sebelum mulai, untuk Belajar maupun Simulasi.</p>
   <p id="catalog-count" class="text-sm text-slate-400"></p>
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
@@ -658,7 +658,7 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v22</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v23</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -676,6 +676,45 @@ canvas{display:block}
       <button type="button" onclick="showReviewFromModal()" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="modal_review">Lihat Pembahasan</button>
       <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="modal_retry">Ulangi Soal yang Salah</button>
       <button type="button" onclick="closeScoreModal()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="close">Tutup</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= LAYAR PEMILIH SEBELUM MULAI (v23) ================= -->
+<div id="mode-chooser-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
+  <div class="exec-card rounded-2xl w-full max-w-lg p-6 space-y-4">
+    <div>
+      <h2 id="chooser-title" class="text-xl font-bold text-white"></h2>
+      <p id="chooser-course" class="text-sm text-slate-400 mt-1"></p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div id="chooser-card-learn" class="rounded-xl border border-[#232838] bg-[#0B0F19] p-3">
+        <p class="text-sm font-bold text-white" data-i18n="card_learn">Belajar</p>
+        <p class="text-xs text-slate-400 leading-relaxed mt-1" data-i18n="chooser_learn_desc">Latihan santai tanpa timer. Jawab soal satu per satu dan ulangi yang salah kapan saja.</p>
+      </div>
+      <div id="chooser-card-sim" class="rounded-xl border border-[#232838] bg-[#0B0F19] p-3">
+        <p class="text-sm font-bold text-white" data-i18n="card_sim">Simulasi</p>
+        <p class="text-xs text-slate-400 leading-relaxed mt-1" data-i18n="chooser_sim_desc">Ujian seperti UAS asli: 50 soal, timer 90 menit, tanpa jeda.</p>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <p class="text-sm font-bold text-white" data-i18n="chooser_answer_label">Pilih mode jawaban</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="chooser-mode-langsung" onclick="setChooserAnswerMode('langsung')" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-left">
+          <span class="block" data-i18n="answer_mode_instant">Jawaban Langsung</span>
+          <span class="block text-xs font-normal text-slate-400 mt-1" data-i18n="chooser_instant_desc">Koreksi + pembahasan muncul begitu kamu menjawab tiap soal.</span>
+        </button>
+        <button type="button" id="chooser-mode-akhir" onclick="setChooserAnswerMode('akhir')" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-left">
+          <span class="block" data-i18n="answer_mode_end">Jawaban di Akhir</span>
+          <span class="block text-xs font-normal text-slate-400 mt-1" data-i18n="chooser_end_desc">Hasil + pembahasan muncul sekaligus setelah kamu klik Selesai.</span>
+          <span id="chooser-exam-badge" class="hidden mt-2 inline-block rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/50 px-2 py-0.5 text-xs font-bold" data-i18n="chooser_exam_recommended">Mode ujian (disarankan)</span>
+        </button>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" onclick="confirmChooserStart()" class="btn-primary flex-1 py-3 rounded-xl text-sm font-semibold" data-i18n="chooser_start">Mulai</button>
+      <button type="button" onclick="cancelChooser()" class="btn-secondary flex-1 py-3 rounded-xl text-sm" data-i18n="chooser_cancel">Batal</button>
     </div>
   </div>
 </div>
@@ -699,7 +738,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v22 — v21 + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v22 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v23 — v22 + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -833,7 +872,7 @@ const I18N = {
   "step1_title": "1. Pilih mata kuliah",
   "step1_text": "Cari berdasarkan kode, prodi, atau semester di Bank Soal.",
   "step2_title": "2. Belajar atau Simulasi",
-  "step2_text": "Belajar: pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: timer 90 menit, pembahasan setelah selesai.",
+  "step2_text": "Belajar: latihan santai tanpa timer — pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: ujian seperti UAS asli, timer 90 menit — pilih juga mode jawaban sebelum mulai.",
   "step3_title": "3. Lihat skor & ulangi yang salah",
   "step3_text": "Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.",
   "d3_cap": "🎓 Topi Wisuda • 6 mata kuliah pilihan",
@@ -863,7 +902,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v22",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v23",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -879,12 +918,24 @@ const I18N = {
   "mode_sim": "⏱️ Simulasi UAS • 90 menit",
   "mode_learn_badge": "Mode Belajar • Pembahasan langsung setelah menjawab.",
   "mode_sim_badge": "Simulasi UAS • 90 menit • Pembahasan setelah selesai.",
+  "mode_learn_badge_end": "Mode Belajar • Hasil & pembahasan setelah Selesai.",
+  "mode_sim_badge_instant": "Simulasi UAS • 90 menit • Koreksi langsung tiap soal.",
   "answer_mode_label": "Mode jawaban:",
   "answer_mode_instant": "Jawaban Langsung",
   "answer_mode_end": "Jawaban di Akhir",
   "answer_mode_note": "Jawaban Langsung: koreksi & pembahasan muncul tiap soal. Jawaban di Akhir: hasil & pembahasan muncul setelah Selesai.",
-  "bank_modes_note": "Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Simulasi tetap tanpa koreksi langsung.",
+  "bank_modes_note": "Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Pilih mode jawaban sebelum mulai, untuk Belajar maupun Simulasi.",
   "answer_mode_how": "Jawaban Langsung mengoreksi tiap soal begitu kamu menjawab. Jawaban di Akhir menyimpan koreksi sampai kamu klik Selesai.",
+  "chooser_title_learn": "Belajar — pilih mode jawaban",
+  "chooser_title_sim": "Simulasi UAS — pilih mode jawaban",
+  "chooser_learn_desc": "Latihan santai tanpa timer. Jawab soal satu per satu dan ulangi yang salah kapan saja.",
+  "chooser_sim_desc": "Ujian seperti UAS asli: 50 soal, timer 90 menit, tanpa jeda.",
+  "chooser_answer_label": "Pilih mode jawaban",
+  "chooser_instant_desc": "Koreksi + pembahasan muncul begitu kamu menjawab tiap soal.",
+  "chooser_end_desc": "Hasil + pembahasan muncul sekaligus setelah kamu klik Selesai.",
+  "chooser_exam_recommended": "Mode ujian (disarankan)",
+  "chooser_start": "Mulai",
+  "chooser_cancel": "Batal",
   "menu": "Menu",
   "next_btn": "Berikutnya →",
   "next_question": "Soal Berikutnya →",
@@ -1101,7 +1152,7 @@ const I18N = {
   "step1_title": "1. 과목 선택",
   "step1_text": "문제은행에서 코드, 전공 또는 학기로 검색하세요.",
   "step2_title": "2. 학습 또는 모의고사",
-  "step2_text": "학습: 직접 답변(문제마다 정답·해설) 또는 마지막에 답변(완료 후 결과)을 선택하세요. 모의고사: 90분 타이머, 종료 후 해설을 봅니다.",
+  "step2_text": "학습: 타이머 없는 편안한 연습 — 직접 답변(문제마다 정답·해설) 또는 마지막에 답변(완료 후 결과)을 선택하세요. 모의고사: 실제 UAS와 같은 시험, 90분 타이머 — 시작 전에 답안 모드도 선택하세요.",
   "step3_title": "3. 점수 확인 및 틀린 문제 다시 풀기",
   "step3_text": "과목별 최고 점수가 저장됩니다. 프로필이나 점수 창에서 틀린 문제를 다시 풀 수 있습니다.",
   "d3_cap": "🎓 졸업 모자 • 엄선 과목 6개",
@@ -1131,7 +1182,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v22",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v23",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1147,12 +1198,24 @@ const I18N = {
   "mode_sim": "⏱️ UAS 모의고사 • 90분",
   "mode_learn_badge": "학습 모드 • 답변 후 바로 해설을 봅니다.",
   "mode_sim_badge": "UAS 모의고사 • 90분 • 종료 후 해설을 봅니다.",
+  "mode_learn_badge_end": "학습 모드 • 완료 후 결과와 해설을 봅니다.",
+  "mode_sim_badge_instant": "UAS 모의고사 • 90분 • 문제마다 바로 정답을 확인합니다.",
   "answer_mode_label": "답안 모드:",
   "answer_mode_instant": "바로 정답 확인",
   "answer_mode_end": "마지막에 정답 확인",
   "answer_mode_note": "바로 확인: 문제마다 정답과 해설이 표시됩니다. 마지막에 확인: 완료 후 결과와 해설이 한 번에 표시됩니다.",
-  "bank_modes_note": "연습의 답안 모드: 직접 답변 — 문제마다 정답과 해설을 표시합니다. 마지막에 답변 — 완료 후 결과와 해설을 표시합니다. 모의고사는 실시간 정답 확인이 없습니다.",
+  "bank_modes_note": "연습의 답안 모드: 직접 답변 — 문제마다 정답과 해설을 표시합니다. 마지막에 답변 — 완료 후 결과와 해설을 표시합니다. 학습과 모의고사 모두 시작 전에 답안 모드를 선택하세요.",
   "answer_mode_how": "직접 답변은 답할 때마다 바로 정답을 확인합니다. 마지막에 답변은 완료를 누를 때까지 정답 확인을 미룹니다.",
+  "chooser_title_learn": "학습 — 답안 모드 선택",
+  "chooser_title_sim": "UAS 모의고사 — 답안 모드 선택",
+  "chooser_learn_desc": "타이머 없는 편안한 연습. 문제를 하나씩 풀고 틀린 문제는 언제든 다시 풀 수 있습니다.",
+  "chooser_sim_desc": "실제 UAS와 같은 시험: 50문제, 90분 타이머, 쉬는 시간 없음.",
+  "chooser_answer_label": "답안 모드 선택",
+  "chooser_instant_desc": "문제를 풀자마자 정답과 해설이 표시됩니다.",
+  "chooser_end_desc": "완료를 누른 뒤 결과와 해설이 한 번에 표시됩니다.",
+  "chooser_exam_recommended": "시험 모드 (권장)",
+  "chooser_start": "시작",
+  "chooser_cancel": "취소",
   "menu": "메뉴",
   "next_btn": "다음 →",
   "next_question": "다음 문제 →",
@@ -1369,7 +1432,7 @@ const I18N = {
   "step1_title": "1. 科目を選ぶ",
   "step1_text": "問題バンクでコード、プログラム、学期から探せます。",
   "step2_title": "2. 学習または模擬試験",
-  "step2_text": "学習：「直接回答」（問題ごとに正解と解説）または「最後に回答」（完了後に結果）を選べます。模擬試験：90分のタイマー、終了後に解説を表示。",
+  "step2_text": "学習：タイマーなしの気軽な練習 — 「直接回答」（問題ごとに正解と解説）または「最後に回答」（完了後に結果）を選べます。模擬試験：本物のUASと同じ試験、90分のタイマー — 開始前に回答モードも選べます。",
   "step3_title": "3. スコアを確認し、間違えた問題を復習",
   "step3_text": "科目ごとのベストスコアが保存されます。プロフィールやスコア画面から間違えた問題を復習できます。",
   "d3_cap": "🎓 卒業帽 • 厳選6科目",
@@ -1399,7 +1462,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v22",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v23",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1415,12 +1478,24 @@ const I18N = {
   "mode_sim": "⏱️ UAS 模擬試験 • 90分",
   "mode_learn_badge": "学習モード • 回答後すぐに解説を表示します。",
   "mode_sim_badge": "UAS 模擬試験 • 90分 • 終了後に解説を表示します。",
+  "mode_learn_badge_end": "学習モード • 完了後に結果と解説を表示します。",
+  "mode_sim_badge_instant": "UAS 模擬試験 • 90分 • 問題ごとにすぐに正解を確認します。",
   "answer_mode_label": "回答モード：",
   "answer_mode_instant": "すぐに正解を確認",
   "answer_mode_end": "最後にまとめて確認",
   "answer_mode_note": "すぐに確認：問題ごとに正解と解説が表示されます。最後に確認：完了後に結果と解説がまとめて表示されます。",
-  "bank_modes_note": "練習の回答モード：直接回答 — 問題ごとに正解と解説を表示します。最後に回答 — 完了後に結果と解説を表示します。模擬試験ではリアルタイムの正誤確認はありません。",
+  "bank_modes_note": "練習の回答モード：直接回答 — 問題ごとに正解と解説を表示します。最後に回答 — 完了後に結果と解説を表示します。学習と模擬試験のどちらも、開始前に回答モードを選びます。",
   "answer_mode_how": "直接回答は答えるたびに正誤を確認します。最後に回答は「完了」を押すまで正誤確認を保留します。",
+  "chooser_title_learn": "学習 — 回答モードを選ぶ",
+  "chooser_title_sim": "UAS 模擬試験 — 回答モードを選ぶ",
+  "chooser_learn_desc": "タイマーなしの気軽な練習。1問ずつ解いて、間違えた問題はいつでも復習できます。",
+  "chooser_sim_desc": "本物のUASと同じ試験：50問、90分のタイマー、休憩なし。",
+  "chooser_answer_label": "回答モードを選ぶ",
+  "chooser_instant_desc": "答えるたびに正解と解説がすぐに表示されます。",
+  "chooser_end_desc": "「完了」を押した後に結果と解説がまとめて表示されます。",
+  "chooser_exam_recommended": "試験モード（推奨）",
+  "chooser_start": "開始",
+  "chooser_cancel": "キャンセル",
   "menu": "メニュー",
   "next_btn": "次へ →",
   "next_question": "次の問題 →",
@@ -1637,7 +1712,7 @@ const I18N = {
   "step1_title": "1. 选择课程",
   "step1_text": "在题库中按代码、专业或学期搜索。",
   "step2_title": "2. 学习或模拟考试",
-  "step2_text": "学习：选择“直接作答”（每题即时显示正误与解析）或“最后作答”（完成后显示结果）。模拟考试：90 分钟计时，结束后查看解析。",
+  "step2_text": "学习：没有计时的轻松练习——选择“直接作答”（每题即时显示正误与解析）或“最后作答”（完成后显示结果）。模拟考试：如同真实期末考试，90 分钟计时——开始前也要选择答题模式。",
   "step3_title": "3. 查看分数并重做错题",
   "step3_text": "每门课程的最佳分数都会保存，可从个人资料或分数弹窗重做错题。",
   "d3_cap": "🎓 毕业帽 • 6 门精选课程",
@@ -1667,7 +1742,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v22",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v23",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -1683,12 +1758,24 @@ const I18N = {
   "mode_sim": "⏱️ 期末模拟考试 • 90 分钟",
   "mode_learn_badge": "学习模式 • 作答后立即查看解析。",
   "mode_sim_badge": "期末模拟考试 • 90 分钟 • 结束后查看解析。",
+  "mode_learn_badge_end": "学习模式 • 完成后显示结果与解析。",
+  "mode_sim_badge_instant": "期末模拟考试 • 90 分钟 • 每题即时对答案。",
   "answer_mode_label": "答题模式：",
   "answer_mode_instant": "即时对答案",
   "answer_mode_end": "最后统一对答案",
   "answer_mode_note": "即时对答案：每道题都会显示正误与解析。最后统一对答案：点击完成后统一显示结果与解析。",
-  "bank_modes_note": "练习答题模式：直接作答——每题即时显示正误与解析；最后作答——完成后显示结果与解析。模拟考试不提供即时批改。",
+  "bank_modes_note": "练习答题模式：直接作答——每题即时显示正误与解析；最后作答——完成后显示结果与解析。学习和模拟考试都需要在开始前选择答题模式。",
   "answer_mode_how": "直接作答会在你每答一题后立即批改。最后作答则等到你点击“完成”后才批改。",
+  "chooser_title_learn": "学习——选择答题模式",
+  "chooser_title_sim": "期末模拟考试——选择答题模式",
+  "chooser_learn_desc": "没有计时的轻松练习。逐题作答，错题随时可以重练。",
+  "chooser_sim_desc": "如同真实期末考试：50 道题，90 分钟计时，没有暂停。",
+  "chooser_answer_label": "选择答题模式",
+  "chooser_instant_desc": "每答一题，立即显示正误与解析。",
+  "chooser_end_desc": "点击“完成”后统一显示结果与解析。",
+  "chooser_exam_recommended": "考试模式（推荐）",
+  "chooser_start": "开始",
+  "chooser_cancel": "取消",
   "menu": "菜单",
   "next_btn": "下一个 →",
   "next_question": "下一题 →",
@@ -1875,6 +1962,8 @@ function applyI18n() {
   else if (appState.currentView === 'bank-soal') renderCourseCatalog();
   else if (appState.currentView === 'profil' && appState.user) renderProfile();
   else if (appState.currentView === 'latihan' && appState.user) renderExamWorkspace();
+  const _ch = document.getElementById('mode-chooser-modal');
+  if (_ch && !_ch.classList.contains('hidden')) renderChooser();
 }
 function semesterTotalSoal(pk, sem) {
   if (sem === undefined) { sem = pk; pk = 'manajemen'; }
@@ -2354,15 +2443,72 @@ function ensureSession(code, wrongOnly) {
 }
 function openPracticeCourse(courseCode, customMode) {
   if (!appState.user) { navigateTo('auth'); showToast(t('toast_login_first_practice')); return; }
-  const course = getCourse(courseCode);
+  if (customMode !== 'belajar' && customMode !== 'simulasi') customMode = 'belajar';
+  openModeChooser(courseCode, customMode);
+}
+/* ---------- v23: LAYAR PEMILIH SEBELUM MULAI ----------
+   Klik Belajar/Simulasi pada kartu mata kuliah (atau "Lanjutkan" di
+   Profil) TIDAK langsung masuk soal: tampil dulu layar ini yang
+   menjelaskan perbedaan Belajar vs Simulasi dan meminta pengguna memilih
+   mode jawaban (Jawaban Langsung / Jawaban di Akhir) — termasuk untuk
+   Simulasi. Instruksi terbaru pengguna MENGGANTIKAN keputusan v14 yang
+   mengunci Simulasi exam-style tanpa pilihan mode.
+   Simulasi: Jawaban di Akhir = mode ujian (disarankan, preselected), tapi
+   Jawaban Langsung tetap boleh dipilih (simulasi ber-timer + koreksi
+   langsung). Belajar: preselect mode jawaban terakhir. Batal = kembali
+   ke Bank Soal tanpa memulai sesi. */
+let chooserState = { courseUid: null, examMode: 'belajar', answerMode: 'langsung' };
+function openModeChooser(courseUid, examMode) {
+  const course = getCourse(courseUid);
+  chooserState = {
+    courseUid: course.uid,
+    examMode: examMode,
+    answerMode: examMode === 'simulasi' ? 'akhir' : appState.answerMode
+  };
+  renderChooser();
+  document.getElementById('mode-chooser-modal').classList.remove('hidden');
+}
+function renderChooser() {
+  if (!chooserState.courseUid) return;
+  const course = getCourse(chooserState.courseUid);
+  const isSim = chooserState.examMode === 'simulasi';
+  document.getElementById('chooser-title').textContent = t(isSim ? 'chooser_title_sim' : 'chooser_title_learn');
+  document.getElementById('chooser-course').textContent = course.code + (course.altCode ? ' / ' + course.altCode : '') + ' — ' + course.title;
+  const cl = document.getElementById('chooser-card-learn');
+  const cs = document.getElementById('chooser-card-sim');
+  if (cl) cl.className = 'rounded-xl border p-3 ' + (isSim ? 'border-[#232838] bg-[#0B0F19]' : 'border-sky-500/60 bg-sky-500/5');
+  if (cs) cs.className = 'rounded-xl border p-3 ' + (isSim ? 'border-sky-500/60 bg-sky-500/5' : 'border-[#232838] bg-[#0B0F19]');
+  const bl = document.getElementById('chooser-mode-langsung');
+  const ba = document.getElementById('chooser-mode-akhir');
+  const on = 'px-3 py-2.5 rounded-xl text-sm font-semibold text-left btn-primary';
+  const off = 'px-3 py-2.5 rounded-xl text-sm font-semibold text-left text-slate-400 hover:text-white border border-[#232838] bg-[#0B0F19]';
+  if (bl) bl.className = chooserState.answerMode === 'langsung' ? on : off;
+  if (ba) ba.className = chooserState.answerMode === 'akhir' ? on : off;
+  const badge = document.getElementById('chooser-exam-badge');
+  if (badge) badge.classList.toggle('hidden', !isSim);
+}
+function setChooserAnswerMode(mode) {
+  if (mode !== 'langsung' && mode !== 'akhir') return;
+  chooserState.answerMode = mode;
+  renderChooser();
+}
+function cancelChooser() {
+  document.getElementById('mode-chooser-modal').classList.add('hidden');
+  chooserState = { courseUid: null, examMode: 'belajar', answerMode: 'langsung' };
+}
+function confirmChooserStart() {
+  if (!chooserState.courseUid) return;
+  const course = getCourse(chooserState.courseUid);
   appState.activeCourseCode = course.uid;
   appState.currentQuestionIdx = 0;
   appState.questionFilter = 'all';
   appState.reviewMode = false;
-  if (customMode === 'belajar' || customMode === 'simulasi') appState.examMode = customMode;
+  appState.examMode = chooserState.examMode;
+  appState.answerMode = chooserState.answerMode;
   ensureSession(course.uid, false);
   if (appState.examMode === 'simulasi') startExamTimer(); else stopExamTimer();
   saveState();
+  document.getElementById('mode-chooser-modal').classList.add('hidden');
   navigateTo('latihan');
 }
 function setExamMode(mode) {
@@ -2377,7 +2523,11 @@ function setExamMode(mode) {
    'akhir': tanpa koreksi selama latihan; hasil + pembahasan
    soal yang salah muncul sekaligus setelah Selesai.
    Ganti mode di tengah latihan = mulai ulang dari soal 1 (konfirmasi
-   bila sudah ada jawaban). Simulasi tidak memakai mode ini. */
+   bila sudah ada jawaban).
+   v23: mode jawaban juga dipilih di layar pemilih sebelum Simulasi mulai
+   (Jawaban di Akhir = mode ujian, disarankan; Jawaban Langsung = simulasi
+   ber-timer dengan koreksi langsung). instantMode/isEndMode kini hanya
+   bergantung pada answerMode, bukan examMode. */
 function setAnswerMode(mode) {
   if (mode !== 'langsung' && mode !== 'akhir') return;
   if (appState.answerMode === mode) return;
@@ -2420,9 +2570,10 @@ function renderExamWorkspace() {
   const flagged = appState.flaggedQuestions[course.uid] || {};
   document.getElementById('exam-course-badge').textContent = course.code + (course.altCode ? ' / ' + course.altCode : '') + ' • ' + PRODI_LABELS[course.prodiKey] + ' • ' + course.semester;
   document.getElementById('exam-course-title').textContent = course.title;
-  document.getElementById('exam-mode-badge').textContent = appState.examMode === 'simulasi'
-    ? t('mode_sim_badge')
-    : t('mode_learn_badge');
+  const _modeBadgeKey = appState.examMode === 'simulasi'
+    ? (appState.answerMode === 'langsung' ? 'mode_sim_badge_instant' : 'mode_sim_badge')
+    : (appState.answerMode === 'langsung' ? 'mode_learn_badge' : 'mode_learn_badge_end');
+  document.getElementById('exam-mode-badge').textContent = t(_modeBadgeKey);
   document.getElementById('view-latihan').classList.toggle('exam-simulasi', appState.examMode === 'simulasi');
   const timerEl = document.getElementById('exam-timer');
   timerEl.classList.toggle('hidden', appState.examMode !== 'simulasi');
@@ -2442,7 +2593,7 @@ function renderExamWorkspace() {
   document.getElementById('q-text').textContent = q.q;
   const letters = ['A', 'B', 'C', 'D'];
   const answered = ans[idx];
-  const instantMode = appState.examMode === 'belajar' && appState.answerMode === 'langsung';
+  const instantMode = appState.answerMode === 'langsung';
   const showAnswer = appState.reviewMode || (instantMode && answered !== undefined);
   document.getElementById('q-options-container').innerHTML = q.options.map((opt, i) => {
     let cls = 'opt-btn';
@@ -2478,7 +2629,7 @@ function renderExamWorkspace() {
 }
 function selectAnswerOption(optionIdx) {
   if (appState.reviewMode) return;
-  if (appState.examMode === 'belajar' && appState.answerMode === 'langsung') {
+  if (appState.answerMode === 'langsung') {
     const _ans0 = appState.userAnswers[appState.activeCourseCode] || {};
     if (_ans0[appState.currentQuestionIdx] !== undefined) return; // soal sudah dijawab: opsi dikunci
   }
@@ -2546,7 +2697,7 @@ function renderReviewList() {
   const ans = appState.userAnswers[course.uid] || {};
   const letters = ['A', 'B', 'C', 'D'];
   document.getElementById('exam-review').classList.remove('hidden');
-  const isEndMode = appState.examMode === 'belajar' && appState.answerMode === 'akhir';
+  const isEndMode = appState.answerMode === 'akhir';
   const wrongIdx = questions.map((q, i) => i).filter(i => ans[i] !== questions[i].answer);
   const correctCount = questions.filter((q, i) => ans[i] === q.answer).length;
   const subEl = document.getElementById('review-subtitle');
@@ -3020,8 +3171,9 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') prevQuestion();
 });
 document.getElementById('score-modal').addEventListener('click', e => { if (e.target.id === 'score-modal') closeScoreModal(); });
+document.getElementById('mode-chooser-modal').addEventListener('click', e => { if (e.target.id === 'mode-chooser-modal') cancelChooser(); });
 
-/* ---------- PWA: instalasi + service worker (v21) ---------- */
+/* ---------- PWA: instalasi + service worker (v23) ---------- */
 let _pwaDeferredPrompt = null;
 let _pwaInstalled = false;
 function isPwaStandalone() {

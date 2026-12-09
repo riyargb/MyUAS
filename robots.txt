@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myuas.vercel.app/sitemap.xml
