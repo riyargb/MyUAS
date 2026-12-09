@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UJIANKU — Platform Latihan Soal UAS</title>
-<meta name="description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri. 7.200 entri soal tampil (5.650 soal unik) Semester 1 sampai 8 untuk Manajemen, Sistem Informasi, dan Sains Data, Mode Belajar dengan pembahasan instan dan Simulasi UAS 90 menit." />
+<title>UASKU — Platform Latihan Soal UAS</title>
+<meta name="description" content="UASKU (MyUAS): platform latihan soal UAS mandiri. 7.200 entri soal tampil (5.650 soal unik) Semester 1 sampai 8 untuk Manajemen, Sistem Informasi, dan Sains Data, Mode Belajar dengan pembahasan instan dan Simulasi UAS 90 menit." />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0B0F19" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="UJIANKU" />
+<meta name="apple-mobile-web-app-title" content="UASKU" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
 <link rel="shortcut icon" type="image/png" href="icons/icon-192.png" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="UJIANKU" />
-<meta property="og:title" content="UJIANKU — Platform Latihan Soal UAS" />
-<meta property="og:description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta property="og:site_name" content="UASKU" />
+<meta property="og:title" content="UASKU — Platform Latihan Soal UAS" />
+<meta property="og:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
 <meta property="og:url" content="https://myuas.vercel.app/" />
 <meta property="og:image" content="https://myuas.vercel.app/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="UJIANKU — Latihan Soal UAS: 5.650 soal, 3 prodi" />
+<meta property="og:image:alt" content="UASKU — Latihan Soal UAS: 5.650 soal, 3 prodi" />
 <meta property="og:locale" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="UJIANKU — Platform Latihan Soal UAS" />
-<meta name="twitter:description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta name="twitter:title" content="UASKU — Platform Latihan Soal UAS" />
+<meta name="twitter:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
 <meta name="twitter:image" content="https://myuas.vercel.app/og-image.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -182,9 +182,9 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 <!-- ================= HEADER ================= -->
 <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur border-b border-[#232838]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-    <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-2.5 shrink-0" aria-label="UJIANKU Beranda">
+    <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-2.5 shrink-0" aria-label="UASKU Beranda">
       <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center font-display font-extrabold text-white text-lg">U</span>
-      <span class="text-left leading-none"><span class="block font-display font-extrabold text-white tracking-tight">UJIANKU</span><span class="brand-sub block text-[10px] font-mono text-sky-400 mt-0.5" data-i18n="hero_chip">LATIHAN SOAL UAS</span></span>
+      <span class="text-left leading-none"><span class="block font-display font-extrabold text-white tracking-tight">UASKU</span><span class="brand-sub block text-[10px] font-mono text-sky-400 mt-0.5" data-i18n="hero_chip">LATIHAN SOAL UAS</span></span>
     </button>
     <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
       <button type="button" class="nav-link" data-nav="beranda" onclick="navigateTo('beranda')" data-i18n="nav_home">Beranda</button>
@@ -294,7 +294,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     </div>
     <div class="order-1 lg:order-2 lg:col-span-5">
       <div id="quantum-viewport-box" class="exec-card rounded-2xl overflow-hidden relative" style="min-height:220px">
-        <canvas id="hero-quantum-canvas" class="w-full" style="height:min(340px,62vw)" aria-label="Visual 3D interaktif UJIANKU: topi wisuda dan 6 mata kuliah"></canvas>
+        <canvas id="hero-quantum-canvas" class="w-full" style="height:min(340px,62vw)" aria-label="Visual 3D interaktif UASKU: topi wisuda dan 6 mata kuliah"></canvas>
         <div class="absolute top-3 left-3"><span class="chip" data-i18n="d3_cap">🎓 Topi Wisuda • 6 mata kuliah pilihan</span></div>
         <div id="quantum-static" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-5 gap-2" style="background:radial-gradient(ellipse at 50% 30%,#16213d 0%,#0B0F19 70%)">
           <svg width="132" height="96" viewBox="0 0 132 96" role="img" aria-label="Topi wisuda dan buku terbuka">
@@ -602,7 +602,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
           <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.35s" href="https://cliniqu.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">ClinIQ</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Medical analytics app</span></a>
           <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.4s" href="https://salman0812.github.io/CodingCamp-30Mar26-salman/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Expense &amp; Budget Visualizer</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Budget tracker</span></a>
           <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.45s" href="https://michisirube.vercel.app/index.html" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Michishirube</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Japanese Learning Journey, kuis Kana/Kanji/kosakata + roadmap English &amp; Python</span></a>
-          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.5s" href="https://myuas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">UJIANKU / MyUAS <span class="ml-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300" data-i18n="dev_current">Sedang berjalan</span></span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Platform latihan soal UAS mandiri — bukan soal UAS resmi dan tidak berafiliasi dengan Universitas Terbuka</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.5s" href="https://myuas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">UASKU / MyUAS <span class="ml-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300" data-i18n="dev_current">Sedang berjalan</span></span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Platform latihan soal UAS mandiri — bukan soal UAS resmi dan tidak berafiliasi dengan Universitas Terbuka</span></a>
         </div>
       </div>
       <div>
@@ -629,13 +629,13 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
           <li class="dev-cert dev-shimmer dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 px-4 py-3 pr-8 text-sm text-slate-300" style="animation-delay:0.9s">DBS Coding Camp AI Engineer Track</li>
         </ul>
       </div>
-      <p class="dev-built-breathe text-center text-xs text-slate-500 pt-4 mt-2 border-t border-[#232838]">UJIANKU — Dibangun oleh Salman · 2026</p>
+      <p class="dev-built-breathe text-center text-xs text-slate-500 pt-4 mt-2 border-t border-[#232838]">UASKU — Dibangun oleh Salman · 2026</p>
     </div>
   </div>
   <div class="max-w-3xl">
     <div class="exec-card rounded-2xl p-6 space-y-3">
-      <h1 class="text-2xl font-bold text-white" data-i18n="about_title">Tentang UJIANKU</h1>
-      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about_intro">UJIANKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.</p>
+      <h1 class="text-2xl font-bold text-white" data-i18n="about_title">Tentang UASKU</h1>
+      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about_intro">UASKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.</p>
       <ul class="text-sm text-slate-300 space-y-1.5 list-disc pl-5">
         <li data-verify-total></li>
         <li data-i18n-html="about_sem1">Semester 1 — 300 soal • 6 mata kuliah • Bank Soal Latihan UAS.</li>
@@ -688,7 +688,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
         <li data-verify-status="sd|Semester 7"></li>
         <li data-i18n-html="about_sd_sem8">Semester 8 — 100 soal • 2 mata kuliah • BMP: MATA4213 Metode Numerik Ed. 3, MSIM4307 Sistem Pendukung Keputusan.</li>
         <li data-verify-status="sd|Semester 8"></li>
-        <li data-i18n="about_standalone">UJIANKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.</li>
+        <li data-i18n="about_standalone">UASKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.</li>
       </ul>
       <h2 class="font-bold text-white pt-4 mt-1 border-t border-[#232838]" data-i18n="about_progress_title">Progres &amp; akun</h2>
       <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
@@ -702,8 +702,8 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 <!-- ================= VIEW: PANDUAN ================= -->
 <section id="view-panduan" class="page-view space-y-6">
   <div>
-    <h1 class="text-2xl font-bold text-white" data-i18n="panduan_title">Panduan Memakai UJIANKU</h1>
-    <p class="text-sm text-slate-400 mt-1" data-i18n="panduan_intro">Semua cara memakai UJIANKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.</p>
+    <h1 class="text-2xl font-bold text-white" data-i18n="panduan_title">Panduan Memakai UASKU</h1>
+    <p class="text-sm text-slate-400 mt-1" data-i18n="panduan_intro">Semua cara memakai UASKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.</p>
   </div>
   <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-6">
     <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
@@ -733,7 +733,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v28</span>
+    <span data-i18n="footer_brand">UASKU (MyUAS) — Platform Latihan Soal UAS • v29</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button> • <button type="button" onclick="navigateTo('panduan')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="nav_panduan">Panduan</button></span>
   </div>
 </footer>
@@ -746,7 +746,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <p id="modal-score-value" class="text-4xl font-extrabold text-white font-display"></p>
     <p id="modal-score-detail" class="text-sm text-slate-400"></p>
     <p id="modal-time-detail" class="text-sm text-slate-400"></p>
-    <p class="text-xs text-slate-500" data-i18n="modal_scale_note">Skala ini hanya panduan latihan UJIANKU, bukan nilai resmi.</p>
+    <p class="text-xs text-slate-500" data-i18n="modal_scale_note">Skala ini hanya panduan latihan UASKU, bukan nilai resmi.</p>
     <div class="flex flex-col gap-2">
       <button type="button" onclick="showReviewFromModal()" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="modal_review">Lihat Pembahasan</button>
       <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="modal_retry">Ulangi Soal yang Salah</button>
@@ -817,7 +817,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 <!-- ================= PWA: BANNER INSTALASI ================= -->
 <div id="pwa-install-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-md">
   <div class="exec-card rounded-2xl p-4 shadow-xl space-y-2">
-    <p class="text-sm font-bold text-white" data-i18n="pwa_install_title">Pasang UJIANKU sebagai aplikasi</p>
+    <p class="text-sm font-bold text-white" data-i18n="pwa_install_title">Pasang UASKU sebagai aplikasi</p>
     <p class="text-xs text-slate-400 leading-relaxed" data-i18n="pwa_install_text">Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.</p>
     <div class="flex gap-2">
       <button type="button" id="pwa-install-btn" onclick="promptPwaInstall()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="pwa_install_button">Instal Aplikasi</button>
@@ -833,7 +833,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <script>
 /* ============================================================
-   UJIANKU v28 — v27 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UASKU v29 — v28 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -908,15 +908,15 @@ const TOTAL_UNIQUE_SOAL = 5650; // 2.350 Manajemen + 3.300 FST baru (set unik �
    eksternal / CDN. */
 const I18N = {
  "id": {
-  "page_title": "UJIANKU — Platform Latihan Soal UAS",
+  "page_title": "UASKU — Platform Latihan Soal UAS",
   "nav_home": "Beranda",
   "nav_bank": "Bank Soal",
   "nav_profile": "Profil",
   "nav_about": "Tentang",
   "nav_dashboard": "Dashboard",
   "nav_panduan": "Panduan",
-  "panduan_title": "Panduan Memakai UJIANKU",
-  "panduan_intro": "Semua cara memakai UJIANKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.",
+  "panduan_title": "Panduan Memakai UASKU",
+  "panduan_intro": "Semua cara memakai UASKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.",
   "back": "← Kembali",
   "login": "Masuk",
   "logout": "Keluar",
@@ -1026,12 +1026,12 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v28",
-  "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
+  "footer_brand": "UASKU (MyUAS) — Platform Latihan Soal UAS • v29",
+  "pwa_install_title": "Pasang UASKU sebagai aplikasi",
   "pwa_install_text": "Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.",
   "pwa_install_button": "Instal Aplikasi",
   "pwa_install_dismiss": "Nanti Saja",
-  "pwa_install_done": "UJIANKU terpasang. Selamat berlatih!",
+  "pwa_install_done": "UASKU terpasang. Selamat berlatih!",
   "pwa_offline_note": "Kamu sedang offline. Soal yang sudah dimuat tetap bisa dibuka.",
   "about_questions": "Tentang soal",
   "nav_questions": "Navigasi Soal",
@@ -1105,7 +1105,7 @@ const I18N = {
   "modal_score_detail": "{c} benar dari {t} soal • {w} salah • {u} belum dijawab",
   "modal_time_learn": "Mode Belajar — tanpa batas waktu.",
   "modal_time_sim": "Waktu simulasi terpakai: {elapsed} dari 01:30:00.",
-  "modal_scale_note": "Skala ini hanya panduan latihan UJIANKU, bukan nilai resmi.",
+  "modal_scale_note": "Skala ini hanya panduan latihan UASKU, bukan nilai resmi.",
   "modal_review": "Lihat Pembahasan",
   "modal_retry": "Ulangi Soal yang Salah",
   "reset_course": "Reset Jawaban Mata Kuliah Ini",
@@ -1136,15 +1136,15 @@ const I18N = {
   "toast_photo_read_fail": "Foto gagal dibaca.",
   "toast_profile_saved": "Profil berhasil diperbarui.",
   "toast_report_downloaded": "Laporan progres latihan berhasil diunduh.",
-  "report_title": "LAPORAN PROGRES LATIHAN UAS — UJIANKU (MyUAS)",
+  "report_title": "LAPORAN PROGRES LATIHAN UAS — UASKU (MyUAS)",
   "report_name": "Nama:",
   "report_prodi": "Prodi:",
   "report_course_line": "{code} ({prodi}) — {title}: {a}/{t} dijawab, skor terbaik {best}",
   "report_sem_note": "{sem}: {total} soal, {v} terdukung isi BMP UT, {nf} tidak ditemukan di BMP, {u} belum dapat diperiksa",
   "report_note": "Catatan: 7.200 entri tampil (5.650 soal unik; 2.591 terverifikasi pada basis unik) — {parts} — verifikasi masih berjalan.",
   "chart_aria": "Grafik riwayat skor",
-  "about_title": "Tentang UJIANKU",
-  "about_intro": "UJIANKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.",
+  "about_title": "Tentang UASKU",
+  "about_intro": "UASKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.",
   "about_sem1": "Semester 1 — 300 soal • 6 mata kuliah • Bank Soal Latihan UAS.",
   "about_sem2": "Semester 2 — 300 soal • 6 mata kuliah • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
   "about_sem3": "Semester 3 — 300 soal • 6 mata kuliah • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1 (untuk EKMA4434), ESPA4110 Ed. 4.",
@@ -1153,7 +1153,7 @@ const I18N = {
   "about_sem6": "Semester 6 — 300 soal • 6 mata kuliah • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
   "about_sem7": "Semester 7 — 250 soal • 5 mata kuliah • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "Semester 8 — 300 soal • 6 mata kuliah • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
-  "about_standalone": "UJIANKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.",
+  "about_standalone": "UASKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.",
   "dev_title": "Tentang Developer",
   "dev_portfolio": "Portofolio",
   "dev_bots": "Bots & AI",
@@ -1210,15 +1210,15 @@ const I18N = {
   "toast_sync_pending": "Skor tersimpan di perangkat ini, tetapi belum tersinkron ke server (migrasi Supabase FST mungkin belum dijalankan)."
  },
  "ko": {
-  "page_title": "UJIANKU — UAS 연습 문제 플랫폼",
+  "page_title": "UASKU — UAS 연습 문제 플랫폼",
   "nav_home": "홈",
   "nav_bank": "문제은행",
   "nav_profile": "프로필",
   "nav_about": "소개",
   "nav_dashboard": "대시보드",
   "nav_panduan": "이용 안내",
-  "panduan_title": "UJIANKU 이용 안내",
-  "panduan_intro": "UJIANKU 사용 방법은 모두 여기에 있습니다 — 다른 페이지는 설명 없이 깔끔하게 유지됩니다.",
+  "panduan_title": "UASKU 이용 안내",
+  "panduan_intro": "UASKU 사용 방법은 모두 여기에 있습니다 — 다른 페이지는 설명 없이 깔끔하게 유지됩니다.",
   "back": "← 뒤로",
   "login": "로그인",
   "logout": "로그아웃",
@@ -1328,12 +1328,12 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v28",
-  "pwa_install_title": "UJIANKU를 앱으로 설치",
+  "footer_brand": "UASKU (MyUAS) — UAS 연습 문제 플랫폼 • v29",
+  "pwa_install_title": "UASKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
   "pwa_install_dismiss": "나중에",
-  "pwa_install_done": "UJIANKU가 설치되었습니다. 즐겁게 연습하세요!",
+  "pwa_install_done": "UASKU가 설치되었습니다. 즐겁게 연습하세요!",
   "pwa_offline_note": "현재 오프라인입니다. 이미 불러온 문제는 계속 풀 수 있습니다.",
   "about_questions": "문제에 대해",
   "nav_questions": "문제 이동",
@@ -1407,7 +1407,7 @@ const I18N = {
   "modal_score_detail": "{t}문항 중 {c}문항 정답 • {w}문항 오답 • {u}문항 미답변",
   "modal_time_learn": "학습 모드 — 시간 제한 없음.",
   "modal_time_sim": "사용한 모의고사 시간: 01:30:00 중 {elapsed}.",
-  "modal_scale_note": "이 척도는 UJIANKU 연습용 안내일 뿐, 공식 점수가 아닙니다.",
+  "modal_scale_note": "이 척도는 UASKU 연습용 안내일 뿐, 공식 점수가 아닙니다.",
   "modal_review": "해설 보기",
   "modal_retry": "틀린 문제 다시 풀기",
   "reset_course": "이 과목 답안 초기화",
@@ -1438,15 +1438,15 @@ const I18N = {
   "toast_photo_read_fail": "사진을 읽지 못했습니다.",
   "toast_profile_saved": "프로필이 업데이트되었습니다.",
   "toast_report_downloaded": "연습 진도 보고서가 다운로드되었습니다.",
-  "report_title": "UAS 연습 진도 보고서 — UJIANKU (MyUAS)",
+  "report_title": "UAS 연습 진도 보고서 — UASKU (MyUAS)",
   "report_name": "이름:",
   "report_prodi": "전공:",
   "report_course_line": "{code} ({prodi}) — {title}: {a}/{t} 답변 완료, 최고 점수 {best}",
   "report_sem_note": "{sem}: 총 {total}문항, BMP UT 내용으로 {v}문항 뒷받침됨, {nf}문항은 BMP에서 찾을 수 없음, {u}문항은 아직 확인할 수 없음",
   "report_note": "참고: 표시 기준 7,200문항(고유 문제 5,650문항, 고유 기준 검증 완료 2,591문항) — {parts} — 검증이 계속 진행 중입니다.",
   "chart_aria": "점수 기록 그래프",
-  "about_title": "UJIANKU 소개",
-  "about_intro": "UJIANKU(MyUAS)는 독립적인 UAS 연습 문제 플랫폼입니다. 과목별로 연습하고, 90분 UAS 모의고사를 치른 뒤 점수와 해설을 확인하세요.",
+  "about_title": "UASKU 소개",
+  "about_intro": "UASKU(MyUAS)는 독립적인 UAS 연습 문제 플랫폼입니다. 과목별로 연습하고, 90분 UAS 모의고사를 치른 뒤 점수와 해설을 확인하세요.",
   "about_sem1": "1학기 — 300문항 • 6개 과목 • UAS 연습 문제은행.",
   "about_sem2": "2학기 — 300문항 • 6개 과목 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
   "about_sem3": "3학기 — 300문항 • 6개 과목 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1(EKMA4434용), ESPA4110 Ed. 4.",
@@ -1455,7 +1455,7 @@ const I18N = {
   "about_sem6": "6학기 — 300문항 • 6개 과목 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
   "about_sem7": "7학기 — 250문항 • 5개 과목 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "8학기 — 300문항 • 6개 과목 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
-  "about_standalone": "UJIANKU는 독립적이며 Universitas Terbuka와 제휴 관계가 아니고, 교재(BMP)를 대체하지 않습니다. 여기의 문제는 연습 문제이며 공식 UAS 문제가 아닙니다.",
+  "about_standalone": "UASKU는 독립적이며 Universitas Terbuka와 제휴 관계가 아니고, 교재(BMP)를 대체하지 않습니다. 여기의 문제는 연습 문제이며 공식 UAS 문제가 아닙니다.",
   "dev_title": "개발자 소개",
   "dev_portfolio": "포트폴리오",
   "dev_bots": "봇 & AI",
@@ -1512,15 +1512,15 @@ const I18N = {
   "toast_sync_pending": "점수는 이 기기에 저장되었지만 서버와 아직 동기화되지 않았습니다(Supabase FST 마이그레이션이 아직 실행되지 않았을 수 있습니다)."
  },
  "ja": {
-  "page_title": "UJIANKU — UAS 練習問題プラットフォーム",
+  "page_title": "UASKU — UAS 練習問題プラットフォーム",
   "nav_home": "ホーム",
   "nav_bank": "問題バンク",
   "nav_profile": "プロフィール",
   "nav_about": "概要",
   "nav_dashboard": "ダッシュボード",
   "nav_panduan": "使い方ガイド",
-  "panduan_title": "UJIANKU の使い方",
-  "panduan_intro": "UJIANKU の使い方はすべてここにあります — 他のページは説明なしですっきりさせています。",
+  "panduan_title": "UASKU の使い方",
+  "panduan_intro": "UASKU の使い方はすべてここにあります — 他のページは説明なしですっきりさせています。",
   "back": "← 戻る",
   "login": "ログイン",
   "logout": "ログアウト",
@@ -1630,12 +1630,12 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v28",
-  "pwa_install_title": "UJIANKUをアプリとしてインストール",
+  "footer_brand": "UASKU（MyUAS）— UAS 練習問題プラットフォーム • v29",
+  "pwa_install_title": "UASKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
   "pwa_install_dismiss": "後で",
-  "pwa_install_done": "UJIANKUをインストールしました。練習を楽しんでください！",
+  "pwa_install_done": "UASKUをインストールしました。練習を楽しんでください！",
   "pwa_offline_note": "現在オフラインです。読み込み済みの問題は引き続き解けます。",
   "about_questions": "問題について",
   "nav_questions": "問題ナビゲーション",
@@ -1709,7 +1709,7 @@ const I18N = {
   "modal_score_detail": "{t}問中 {c}問正解 • {w}問不正解 • {u}問未回答",
   "modal_time_learn": "学習モード — 時間制限なし。",
   "modal_time_sim": "模擬試験の使用時間：01:30:00 のうち {elapsed}。",
-  "modal_scale_note": "この尺度は UJIANKU の練習用の目安であり、公式の成績ではありません。",
+  "modal_scale_note": "この尺度は UASKU の練習用の目安であり、公式の成績ではありません。",
   "modal_review": "解説を見る",
   "modal_retry": "間違えた問題を復習",
   "reset_course": "この科目の回答をリセット",
@@ -1740,15 +1740,15 @@ const I18N = {
   "toast_photo_read_fail": "写真を読み取れませんでした。",
   "toast_profile_saved": "プロフィールを更新しました。",
   "toast_report_downloaded": "練習の進捗レポートをダウンロードしました。",
-  "report_title": "UAS 練習進捗レポート — UJIANKU (MyUAS)",
+  "report_title": "UAS 練習進捗レポート — UASKU (MyUAS)",
   "report_name": "氏名：",
   "report_prodi": "プログラム：",
   "report_course_line": "{code} ({prodi}) — {title}：{a}/{t} 回答済み、ベストスコア {best}",
   "report_sem_note": "{sem}：全{total}問、BMP UT の内容で裏付けあり{v}問、BMP に見つからない{nf}問、未確認{u}問",
   "report_note": "注：表示基準7,200問（独自問題5,650問、独自基準での検証済み2,591問）— {parts} — 検証は継続中です。",
   "chart_aria": "スコア履歴のグラフ",
-  "about_title": "UJIANKU について",
-  "about_intro": "UJIANKU（MyUAS）は独立した UAS 練習問題プラットフォームです。科目別に練習し、90分の UAS 模擬試験を受け、スコアと解説を確認できます。",
+  "about_title": "UASKU について",
+  "about_intro": "UASKU（MyUAS）は独立した UAS 練習問題プラットフォームです。科目別に練習し、90分の UAS 模擬試験を受け、スコアと解説を確認できます。",
   "about_sem1": "第1学期 — 300問 • 6科目 • UAS 練習問題バンク。",
   "about_sem2": "第2学期 — 300問 • 6科目 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
   "about_sem3": "第3学期 — 300問 • 6科目 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1（EKMA4434用）、ESPA4110 Ed. 4。",
@@ -1757,7 +1757,7 @@ const I18N = {
   "about_sem6": "第6学期 — 300問 • 6科目 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
   "about_sem7": "第7学期 — 250問 • 5科目 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "第8学期 — 300問 • 6科目 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
-  "about_standalone": "UJIANKU は独立しており、Universitas Terbuka とは提携しておらず、教材（BMP）の代わりでもありません。ここの問題は練習問題であり、公式の UAS 問題ではありません。",
+  "about_standalone": "UASKU は独立しており、Universitas Terbuka とは提携しておらず、教材（BMP）の代わりでもありません。ここの問題は練習問題であり、公式の UAS 問題ではありません。",
   "dev_title": "開発者について",
   "dev_portfolio": "ポートフォリオ",
   "dev_bots": "ボット & AI",
@@ -1814,15 +1814,15 @@ const I18N = {
   "toast_sync_pending": "スコアはこの端末に保存されましたが、サーバーとはまだ同期されていません（Supabase FST移行が未実施の可能性があります）。"
  },
  "zh": {
-  "page_title": "UJIANKU——期末考试练习平台",
+  "page_title": "UASKU——期末考试练习平台",
   "nav_home": "首页",
   "nav_bank": "题库",
   "nav_profile": "个人资料",
   "nav_about": "关于",
   "nav_dashboard": "仪表盘",
   "nav_panduan": "使用指南",
-  "panduan_title": "UJIANKU 使用指南",
-  "panduan_intro": "UJIANKU 的使用方法都在这里——其他页面特意保持简洁，不带冗长说明。",
+  "panduan_title": "UASKU 使用指南",
+  "panduan_intro": "UASKU 的使用方法都在这里——其他页面特意保持简洁，不带冗长说明。",
   "back": "← 返回",
   "login": "登录",
   "logout": "退出",
@@ -1932,12 +1932,12 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v28",
-  "pwa_install_title": "将 UJIANKU 安装为应用",
+  "footer_brand": "UASKU（MyUAS）——期末考试练习平台 • v29",
+  "pwa_install_title": "将 UASKU 安装为应用",
   "pwa_install_text": "从主屏幕打开，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
   "pwa_install_dismiss": "稍后",
-  "pwa_install_done": "UJIANKU 已安装。祝练习愉快！",
+  "pwa_install_done": "UASKU 已安装。祝练习愉快！",
   "pwa_offline_note": "您当前处于离线状态。已加载的题目仍可继续作答。",
   "about_questions": "关于题目",
   "nav_questions": "题目导航",
@@ -2011,7 +2011,7 @@ const I18N = {
   "modal_score_detail": "共 {t} 道题，答对 {c} 道，答错 {w} 道，未作答 {u} 道",
   "modal_time_learn": "学习模式——不限时。",
   "modal_time_sim": "模拟考试用时：{elapsed}（共 01:30:00）。",
-  "modal_scale_note": "该等级仅为 UJIANKU 练习参考，不是正式成绩。",
+  "modal_scale_note": "该等级仅为 UASKU 练习参考，不是正式成绩。",
   "modal_review": "查看解析",
   "modal_retry": "重做错题",
   "reset_course": "重置本课程答案",
@@ -2042,15 +2042,15 @@ const I18N = {
   "toast_photo_read_fail": "照片读取失败。",
   "toast_profile_saved": "资料已更新。",
   "toast_report_downloaded": "练习进度报告已下载。",
-  "report_title": "UAS 练习进度报告 — UJIANKU (MyUAS)",
+  "report_title": "UAS 练习进度报告 — UASKU (MyUAS)",
   "report_name": "姓名：",
   "report_prodi": "专业：",
   "report_course_line": "{code} ({prodi})——{title}：已答 {a}/{t}，最佳分数 {best}",
   "report_sem_note": "{sem}：共 {total} 道题，其中 {v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查",
   "report_note": "注：按显示计 7200 道题（独立题库 5650 道；按独立计已验证 2591 道）——{parts}——验证仍在进行中。",
   "chart_aria": "分数记录图表",
-  "about_title": "关于 UJIANKU",
-  "about_intro": "UJIANKU（MyUAS）是一个独立的期末考试练习平台。按课程练习，进行 90 分钟期末模拟考试，然后查看分数与解析。",
+  "about_title": "关于 UASKU",
+  "about_intro": "UASKU（MyUAS）是一个独立的期末考试练习平台。按课程练习，进行 90 分钟期末模拟考试，然后查看分数与解析。",
   "about_sem1": "第 1 学期——300 道题 • 6 门课程 • UAS 练习题库。",
   "about_sem2": "第 2 学期——300 道题 • 6 门课程 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
   "about_sem3": "第 3 学期——300 道题 • 6 门课程 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1（用于 EKMA4434）、ESPA4110 Ed. 4。",
@@ -2059,7 +2059,7 @@ const I18N = {
   "about_sem6": "第 6 学期——300 道题 • 6 门课程 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
   "about_sem7": "第 7 学期——250 道题 • 5 门课程 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "第 8 学期——300 道题 • 6 门课程 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
-  "about_standalone": "UJIANKU 独立运营，与 Universitas Terbuka 没有隶属关系，也不能替代教材（BMP）。这里的题目是练习题，不是正式的期末考试题。",
+  "about_standalone": "UASKU 独立运营，与 Universitas Terbuka 没有隶属关系，也不能替代教材（BMP）。这里的题目是练习题，不是正式的期末考试题。",
   "dev_title": "关于开发者",
   "dev_portfolio": "作品集",
   "dev_bots": "机器人与 AI",
@@ -3471,7 +3471,7 @@ function exportProgressReport() {
   const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = 'Laporan_Progres_UJIANKU_' + (appState.user.nim || t('report_file_fallback')) + '.txt';
+  a.href = url; a.download = 'Laporan_Progres_UASKU_' + (appState.user.nim || t('report_file_fallback')) + '.txt';
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   showToast(t('toast_report_downloaded'));
 }

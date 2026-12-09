@@ -1,4 +1,4 @@
-/* UJIANKU PWA — service worker v28.
+/* UASKU PWA — service worker v29.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -14,7 +14,7 @@
    - Aset shell lain (manifest, ikon, og-image, CDN Tailwind/Three.js/
      Supabase-JS, font): tetap cache-first + perbarui cache di latar belakang.
    - Data dinamis Supabase: network-only, TIDAK di-cache (auth/API). */
-const CACHE_VERSION = 'v28';
+const CACHE_VERSION = 'v29';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
@@ -33,13 +33,13 @@ const APP_SHELL = [
 ];
 const OFFLINE_HTML = '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" />'
   + '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
-  + '<title>UJIANKU — Offline</title><style>body{margin:0;background:#0B0F19;color:#F8FAFC;'
+  + '<title>UASKU — Offline</title><style>body{margin:0;background:#0B0F19;color:#F8FAFC;'
   + 'font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;'
   + 'text-align:center;padding:24px;box-sizing:border-box}h1{font-size:22px;margin:0 0 12px}'
   + 'p{color:#94A3B8;font-size:15px;line-height:1.6;margin:0 0 20px}'
   + 'button{background:linear-gradient(135deg,#2563EB,#38BDF8);color:#fff;border:0;border-radius:12px;'
   + 'padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer}</style></head><body><main>'
-  + '<h1>UJIANKU sedang offline</h1>'
+  + '<h1>UASKU sedang offline</h1>'
   + '<p>Latihan membutuhkan koneksi internet pada kunjungan pertama. '
   + 'Setelah halaman ini pernah dibuka, latihan tetap bisa dibuka walau sedang offline. '
   + 'Periksa koneksimu lalu coba lagi.</p>'
