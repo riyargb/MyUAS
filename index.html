@@ -478,6 +478,77 @@ canvas{display:block}
 
 <!-- ================= VIEW: TENTANG ================= -->
 <section id="view-developer" class="page-view space-y-8">
+  <div class="max-w-3xl space-y-6">
+    <!-- ============ KARTU PROFIL DEVELOPER (v21, paling atas) ============ -->
+    <div id="dev-profile-card" class="exec-card rounded-2xl p-6">
+      <div class="flex flex-col sm:flex-row gap-5">
+        <div class="shrink-0">
+          <div id="dev-avatar-fallback" class="hidden w-24 h-24 rounded-full bg-sky-600 text-white items-center justify-center text-3xl font-bold">S</div>
+          <img id="dev-avatar" src="https://raw.githubusercontent.com/riyargb/MesinJurnal/main/FB_IMG_1782298978998.jpg" alt="Foto Salman" class="w-24 h-24 rounded-full object-cover border-2 border-[#232838]" onerror="this.classList.add('hidden');document.getElementById('dev-avatar-fallback').classList.remove('hidden');document.getElementById('dev-avatar-fallback').classList.add('flex');" />
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="dev_title">Tentang Developer</p>
+          <h2 class="text-2xl font-bold text-white mt-1">Salman</h2>
+          <p class="text-sm text-sky-400 font-medium mt-0.5">Mahasiswa Sistem Informasi | AI Engineer Track | Jakarta</p>
+          <p class="text-sm text-slate-400 leading-relaxed mt-2">Mahasiswa aktif Universitas Terbuka (UPBJJ Jakarta Barat) yang passionate di bidang AI Engineering, Web Development, dan Cybersecurity.</p>
+          <a href="https://www.linkedin.com/in/salman-andreas-1aa7173a7" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm mt-4" data-i18n="dev_linkedin">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <!-- ============ PORTOFOLIO + TECH STACK + SERTIFIKAT (v21) ============ -->
+    <div class="exec-card rounded-2xl p-6 space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-white" data-i18n="dev_portfolio">Portofolio</h2>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-white" data-i18n="dev_bots">Bots &amp; AI</h3>
+        <ul class="space-y-2 text-sm mt-3">
+          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><span class="font-semibold text-white">KontenAI</span><span class="text-slate-400"> — Telegram bot content creation (Groq + Pollinations.ai + Gemini)</span></li>
+          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><a href="https://salman0812.github.io/FraudDetection-ByMe/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-400 hover:text-sky-300 underline">Fraud Detection</a><span class="text-slate-400"> — ML project deteksi transaksi mencurigakan</span></li>
+          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><span class="font-semibold text-white">SalmanHelper</span><span class="text-slate-400"> — Google Gemini Gem dengan 5 modul akademik</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-white" data-i18n="dev_web">Web Apps</h3>
+        <div id="dev-web-grid" class="grid gap-3 sm:grid-cols-2 mt-3">
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://mesin-jurnal.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Jurnal</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Pencarian &amp; manajemen referensi jurnal ilmiah</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://chiese.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chiese</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Game boosting marketplace</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://kanjime.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">KanjiMe</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">JLPT learning PWA dengan AI + sertifikat</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://mesintugas.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Tugas UT</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">AI academic assistant, Next.js + FastAPI + Groq</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://chuangku.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chuang Ku</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Digital marketplace + Telegram bot</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://businessanalytic.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Business Analytic AI</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Dashboard analitik berbasis AI</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://cliniqu.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">ClinIQ</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Medical analytics app</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://salman0812.github.io/CodingCamp-30Mar26-salman/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Expense &amp; Budget Visualizer</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Budget tracker</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://michisirube.vercel.app/index.html" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Michishirube</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Japanese Learning Journey, kuis Kana/Kanji/kosakata + roadmap English &amp; Python</span></a>
+          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://myuas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">UJIANKU / MyUAS <span class="ml-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300" data-i18n="dev_current">Sedang berjalan</span></span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Platform latihan soal UAS mandiri — bukan soal UAS resmi dan tidak berafiliasi dengan Universitas Terbuka</span></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-white" data-i18n="dev_stack">Tech Stack</h3>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Python</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">JavaScript</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">TypeScript</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Next.js</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">FastAPI</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Supabase</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Groq</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Git</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Kali Linux</span>
+          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Claude</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-white" data-i18n="dev_certs">Sertifikat</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm text-slate-300 mt-3">
+          <li>RevoU Applied AI</li>
+          <li>Microsoft Elevate (Generative AI &amp; ML)</li>
+          <li>Dicoding METC (Microsoft Fabric + Azure Gen AI)</li>
+          <li>DBS Coding Camp AI Engineer Track</li>
+        </ul>
+      </div>
+    </div>
+  </div>
   <div class="max-w-3xl">
     <div class="exec-card rounded-2xl p-6 space-y-3">
       <h1 class="text-2xl font-bold text-white" data-i18n="about_title">Tentang UJIANKU</h1>
@@ -558,7 +629,7 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v20</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v21</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -599,7 +670,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v20 — v19 + PERBAIKAN DARURAT CACHE: service worker v20 (CACHE_VERSION naik, navigasi network-first + fallback offline, skipWaiting/claim, hapus cache lama) agar pengunjung lama tidak lagi terjebak di index.html lama; v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v21 — v20 + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v21 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -763,7 +834,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v20",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v21",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -883,6 +954,15 @@ const I18N = {
   "about_sem7": "Semester 7 — 250 soal • 5 mata kuliah • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "Semester 8 — 300 soal • 6 mata kuliah • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
   "about_standalone": "UJIANKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.",
+  "dev_title": "Tentang Developer",
+  "dev_portfolio": "Portofolio",
+  "dev_bots": "Bots & AI",
+  "dev_web": "Web Apps",
+  "dev_stack": "Tech Stack",
+  "dev_certs": "Sertifikat",
+  "dev_visit": "Kunjungi",
+  "dev_current": "Sedang berjalan",
+  "dev_linkedin": "LinkedIn",
   "about_progress_title": "Progres & akun",
   "about_progress_li1": "Masuk dengan Google agar progres tersimpan di semua perangkat. Tanpa Google, progres hanya di perangkat ini.",
   "about_progress_li2": "Foto profil yang kamu unggah hanya tersimpan di perangkat ini.",
@@ -1022,7 +1102,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v20",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v21",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1142,6 +1222,15 @@ const I18N = {
   "about_sem7": "7학기 — 250문항 • 5개 과목 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "8학기 — 300문항 • 6개 과목 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
   "about_standalone": "UJIANKU는 독립적이며 Universitas Terbuka와 제휴 관계가 아니고, 교재(BMP)를 대체하지 않습니다. 여기의 문제는 연습 문제이며 공식 UAS 문제가 아닙니다.",
+  "dev_title": "개발자 소개",
+  "dev_portfolio": "포트폴리오",
+  "dev_bots": "봇 & AI",
+  "dev_web": "웹 앱",
+  "dev_stack": "기술 스택",
+  "dev_certs": "자격증",
+  "dev_visit": "방문하기",
+  "dev_current": "진행 중",
+  "dev_linkedin": "LinkedIn",
   "about_progress_title": "진도 및 계정",
   "about_progress_li1": "Google로 로그인하면 모든 기기에 진도가 저장됩니다. Google 로그인이 없으면 진도는 이 기기에만 저장됩니다.",
   "about_progress_li2": "업로드한 프로필 사진은 이 기기에만 저장됩니다.",
@@ -1281,7 +1370,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v20",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v21",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1401,6 +1490,15 @@ const I18N = {
   "about_sem7": "第7学期 — 250問 • 5科目 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "第8学期 — 300問 • 6科目 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
   "about_standalone": "UJIANKU は独立しており、Universitas Terbuka とは提携しておらず、教材（BMP）の代わりでもありません。ここの問題は練習問題であり、公式の UAS 問題ではありません。",
+  "dev_title": "開発者について",
+  "dev_portfolio": "ポートフォリオ",
+  "dev_bots": "ボット & AI",
+  "dev_web": "Webアプリ",
+  "dev_stack": "技術スタック",
+  "dev_certs": "資格",
+  "dev_visit": "開く",
+  "dev_current": "進行中",
+  "dev_linkedin": "LinkedIn",
   "about_progress_title": "進捗とアカウント",
   "about_progress_li1": "Google でログインすると、すべてのデバイスに進捗が保存されます。Google を使わない場合、進捗はこのデバイスのみに保存されます。",
   "about_progress_li2": "アップロードしたプロフィール写真はこのデバイスにのみ保存されます。",
@@ -1540,7 +1638,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v20",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v21",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -1660,6 +1758,15 @@ const I18N = {
   "about_sem7": "第 7 学期——250 道题 • 5 门课程 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
   "about_sem8": "第 8 学期——300 道题 • 6 门课程 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
   "about_standalone": "UJIANKU 独立运营，与 Universitas Terbuka 没有隶属关系，也不能替代教材（BMP）。这里的题目是练习题，不是正式的期末考试题。",
+  "dev_title": "关于开发者",
+  "dev_portfolio": "作品集",
+  "dev_bots": "机器人与 AI",
+  "dev_web": "Web 应用",
+  "dev_stack": "技术栈",
+  "dev_certs": "证书",
+  "dev_visit": "访问",
+  "dev_current": "进行中",
+  "dev_linkedin": "LinkedIn",
   "about_progress_title": "进度与帐户",
   "about_progress_li1": "使用 Google 登录后，进度会保存在所有设备上。不使用 Google 时，进度仅保存在本设备上。",
   "about_progress_li2": "您上传的头像仅保存在本设备上。",
@@ -2860,7 +2967,7 @@ document.addEventListener('keydown', e => {
 });
 document.getElementById('score-modal').addEventListener('click', e => { if (e.target.id === 'score-modal') closeScoreModal(); });
 
-/* ---------- PWA: instalasi + service worker (v20) ---------- */
+/* ---------- PWA: instalasi + service worker (v21) ---------- */
 let _pwaDeferredPrompt = null;
 let _pwaInstalled = false;
 function isPwaStandalone() {
