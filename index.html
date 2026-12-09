@@ -87,25 +87,32 @@ canvas{display:block}
 /* v13: chip verifikasi membungkus rapi, tombol "Tentang soal" tidak berdesakan */
 [data-verify-chips]{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 /* v13: sublabel logo disembunyikan di layar sangat sempit agar header muat */
-/* v15 MOBILE (dari screenshot HP Kakaze, Chrome Android, live v14):
+/* v19 MOBILE (bottom nav + 3D ringan berbasis kemampuan, bukan lebar layar):
    (1) header ramping: Kembali + pemilih bahasa + chip pengguna HANYA di menu hamburger,
        bukan di baris header — jadi tidak ada elemen header terpotong di lebar 360px.
-   (2) hero 3D diganti tampilan statis di layar kecil (canvas disembunyikan, #quantum-static tampil);
-       tombol 3D (Denyut/Sebar/Atur Ulang) TIDAK lagi menempel di atas kanvas — bar kontrol
-       berada di alur normal di bawah kotak visual dengan latar solid.
-   (3) grid/katalog sudah 1 kolom di HP (grid-cols-1); pastikan tidak ada yang meluber. */
+   (2) navigasi utama HP adalah BOTTOM NAV fixed (#bottom-nav, <768px) dengan 4 tautan
+       berikon + berlabel; body diberi padding bawah agar konten tidak tertutup bar.
+       Banner PWA + toast diangkat di atas bottom bar di HP.
+   (3) hero 3D TIDAK lagi dimatikan berdasarkan lebar layar: initQuantum mencoba WebGL
+       dan merender adegan RINGAN di HP (pixel ratio max 1.5, partikel 60, segmen dikurangi);
+       hanya bila WebGL gagal barulah #quantum-static (SVG) tampil. #quantum-controls
+       tetap terlihat di HP. Grid/katalog sudah 1 kolom di HP (grid-cols-1). */
 @media (max-width:767px){
   #nav-back-btn, #lang-select, #user-chip{display:none !important}
-  #hero-quantum-canvas{display:none !important}
-  #quantum-static{display:flex !important}
-  #quantum-controls{display:none !important}
   .mobile-menu-row{display:flex !important}
   header .max-w-7xl{padding-left:.75rem;padding-right:.75rem}
+  body{padding-bottom:4.25rem}
+  #pwa-install-banner{bottom:4.75rem !important}
+  #toast-notification{bottom:4.75rem !important}
 }
 #quantum-static{display:none}
 #quantum-controls{display:flex}
 .mobile-menu-row{display:none}
-@media (min-width:768px){ #quantum-static{display:none !important} }
+/* v19: bottom navigation HP — 4 tautan berikon + berlabel, fixed di bawah layar */
+#bottom-nav{display:none}
+@media (max-width:767px){ #bottom-nav{display:block} }
+.bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.55rem .25rem calc(.55rem + env(safe-area-inset-bottom, 0px));font-size:11px;line-height:1.2;color:#94a3b8;min-height:3.5rem}
+.bottom-nav-item.active{color:#38bdf8}
 @media (max-width:399px){.brand-sub{display:none}}
 /* Navigasi Soal: panel terpisah dari kartu soal. Desktop = kolom samping yang
    menempel (sticky). HP = disembunyikan, dibuka lewat tombol sebagai drawer. */
@@ -142,7 +149,7 @@ canvas{display:block}
         <option value="zh">中文</option>
       </select>
       <button type="button" id="auth-btn" onclick="onAuthButton()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="login">Masuk</button>
-      <button type="button" class="md:hidden btn-secondary px-3 py-2 rounded-xl text-sm" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+      <button type="button" id="mobile-menu-btn" class="md:hidden btn-secondary px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 min-h-[2.75rem]" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true" class="text-base leading-none">☰</span> <span data-i18n="menu">Menu</span></button>
     </div>
   </div>
   <div id="mobile-menu" class="hidden md:hidden border-t border-[#232838] px-4 py-3 space-y-1">
@@ -150,6 +157,7 @@ canvas{display:block}
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('bank-soal')" data-i18n="nav_bank">Bank Soal</button>
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('profil')" data-i18n="nav_profile">Profil</button>
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('developer')" data-i18n="nav_about">Tentang</button>
+    <button type="button" id="auth-btn-m" onclick="toggleMobileMenu();onAuthButton()" class="btn-primary block w-full text-left px-4 py-2.5 rounded-xl text-sm mt-1" data-i18n="login">Masuk</button>
     <div class="mobile-menu-row items-center gap-2 pt-2 mt-1 border-t border-[#232838]">
       <button type="button" id="nav-back-btn-m" onclick="goBack()" class="btn-secondary px-3 py-2 rounded-xl text-sm" data-i18n="back">← Kembali</button>
       <span id="user-chip-m" class="hidden chip"></span>
@@ -242,7 +250,7 @@ canvas{display:block}
             <line x1="66" y1="68" x2="66" y2="84" stroke="#fbbf24" stroke-width="2"/>
           </svg>
           <p class="text-sm font-bold text-white" data-i18n="d3_cap">🎓 Topi Wisuda • 6 mata kuliah pilihan</p>
-          <p class="text-xs text-slate-400" data-i18n="d3_static_note">Tampilan statis di layar kecil — visual 3D tersedia di layar lebar.</p>
+          <p class="text-xs text-slate-400" data-i18n="d3_static_note">Tampilan statis — perangkat ini tidak mendukung visual 3D.</p>
         </div>
         <div id="quantum-fallback" class="hidden absolute inset-0 flex items-center justify-center text-center p-6">
           <p class="text-sm text-slate-300" data-i18n-html="d3_fallback">Visual 3D tidak tersedia di perangkat ini.<br/><span class="text-slate-500">Latihan dan simulasi tetap berfungsi penuh.</span></p>
@@ -271,7 +279,7 @@ canvas{display:block}
 
   <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
     <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
-    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: pembahasan langsung. Simulasi: timer 90 menit, pembahasan setelah selesai.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: timer 90 menit, pembahasan setelah selesai.</p></div>
     <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
   </div>
 </section>
@@ -306,6 +314,7 @@ canvas{display:block}
     <button type="button" data-sem="Semester 7" onclick="setSemFilter('Semester 7')" class="chip sem-chip">Semester 7</button>
     <button type="button" data-sem="Semester 8" onclick="setSemFilter('Semester 8')" class="chip sem-chip">Semester 8</button>
   </div>
+  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="bank_modes_note">Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Simulasi tetap tanpa koreksi langsung.</p>
   <p id="catalog-count" class="text-sm text-slate-400"></p>
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
@@ -338,13 +347,14 @@ canvas{display:block}
       <button type="button" id="mode-simulasi-btn" onclick="setExamMode('simulasi')" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="mode_sim">⏱️ Simulasi UAS • 90 menit</button>
       <span id="exam-progress" class="chip self-center"></span>
     </div>
-    <div id="answer-mode-row" class="flex flex-wrap items-center gap-2">
-      <span class="text-xs text-slate-400" data-i18n="answer_mode_label">Mode jawaban:</span>
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B0F19] border border-[#232838]">
+    <div id="answer-mode-row" class="flex flex-wrap items-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/5 p-3">
+      <span class="text-sm font-bold text-white" data-i18n="answer_mode_label">Mode jawaban:</span>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B0F19] border border-[#232838] w-full sm:w-auto max-w-full">
         <button type="button" id="answer-mode-langsung" onclick="setAnswerMode('langsung')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_instant">Jawaban Langsung</button>
         <button type="button" id="answer-mode-akhir" onclick="setAnswerMode('akhir')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_end">Jawaban di Akhir</button>
       </div>
       <span class="text-xs text-slate-500" data-i18n="answer_mode_note">Jawaban Langsung: koreksi &amp; pembahasan muncul tiap soal. Jawaban di Akhir: hasil &amp; pembahasan muncul setelah Selesai.</span>
+      <p class="text-xs text-slate-400 w-full" data-i18n="answer_mode_how">Jawaban Langsung mengoreksi tiap soal begitu kamu menjawab. Jawaban di Akhir menyimpan koreksi sampai kamu klik Selesai.</p>
       <span class="text-xs text-slate-500" data-i18n="lang_note">Soal tetap Bahasa Indonesia.</span>
     </div>
   </div>
@@ -536,9 +546,19 @@ canvas{display:block}
 </section>
 </main>
 
+<!-- ================= BOTTOM NAV (HP) ================= -->
+<nav id="bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0F19]/95 backdrop-blur border-t border-[#232838]" aria-label="Navigasi bawah">
+  <div class="grid grid-cols-4">
+    <button type="button" onclick="navigateTo('beranda')" class="bottom-nav-item" data-nav="beranda" aria-label="Beranda"><span aria-hidden="true" class="text-lg leading-none">🏠</span><span data-i18n="nav_home">Beranda</span></button>
+    <button type="button" onclick="navigateTo('bank-soal')" class="bottom-nav-item" data-nav="bank-soal" aria-label="Bank Soal"><span aria-hidden="true" class="text-lg leading-none">📚</span><span data-i18n="nav_bank">Bank Soal</span></button>
+    <button type="button" onclick="navigateTo('profil')" class="bottom-nav-item" data-nav="profil" aria-label="Profil"><span aria-hidden="true" class="text-lg leading-none">👤</span><span data-i18n="nav_profile">Profil</span></button>
+    <button type="button" onclick="navigateTo('developer')" class="bottom-nav-item" data-nav="developer" aria-label="Tentang"><span aria-hidden="true" class="text-lg leading-none">ℹ️</span><span data-i18n="nav_about">Tentang</span></button>
+  </div>
+</nav>
+
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v18</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v19</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -579,7 +599,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v18 — v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v19 — v18 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -699,7 +719,7 @@ const I18N = {
   "toast_logout": "Kamu sudah keluar.",
   "toast_google_complete_profile": "Login Google berhasil. Lengkapi nama dan NIM kamu di halaman Profil.",
   "toast_login_first": "Masuk dulu untuk membuka {page}.",
-  "toast_login_first_practice": "Masuk dulu untuk mulai latihan.",
+  "toast_login_first_practice": "Masuk dulu — di dalam Latihan kamu bisa pilih Jawaban Langsung atau Jawaban di Akhir.",
   "toast_start_login": "Masuk dulu, lalu pilih mata kuliah untuk latihan.",
   "hero_chip": "LATIHAN SOAL UAS",
   "hero_title": "Latihan Soal UAS per Mata Kuliah — Manajemen, Sistem Informasi, Sains Data.",
@@ -713,7 +733,7 @@ const I18N = {
   "step1_title": "1. Pilih mata kuliah",
   "step1_text": "Cari berdasarkan kode, prodi, atau semester di Bank Soal.",
   "step2_title": "2. Belajar atau Simulasi",
-  "step2_text": "Belajar: pembahasan langsung. Simulasi: timer 90 menit, pembahasan setelah selesai.",
+  "step2_text": "Belajar: pilih Jawaban Langsung (koreksi + pembahasan tiap soal) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: timer 90 menit, pembahasan setelah selesai.",
   "step3_title": "3. Lihat skor & ulangi yang salah",
   "step3_text": "Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.",
   "d3_cap": "🎓 Topi Wisuda • 6 mata kuliah pilihan",
@@ -743,7 +763,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v18",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v19",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -763,6 +783,9 @@ const I18N = {
   "answer_mode_instant": "Jawaban Langsung",
   "answer_mode_end": "Jawaban di Akhir",
   "answer_mode_note": "Jawaban Langsung: koreksi & pembahasan muncul tiap soal. Jawaban di Akhir: hasil & pembahasan muncul setelah Selesai.",
+  "bank_modes_note": "Mode jawaban di Latihan: Jawaban Langsung — koreksi dan pembahasan tiap soal; Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Simulasi tetap tanpa koreksi langsung.",
+  "answer_mode_how": "Jawaban Langsung mengoreksi tiap soal begitu kamu menjawab. Jawaban di Akhir menyimpan koreksi sampai kamu klik Selesai.",
+  "menu": "Menu",
   "next_btn": "Berikutnya →",
   "next_question": "Soal Berikutnya →",
   "prev_question": "← Sebelumnya",
@@ -867,7 +890,7 @@ const I18N = {
   "verify_chip_prodi": "{prodi} • {v}/{total} terverifikasi BMP UT • {displayed}",
   "about_si_title": "Sistem Informasi (FST) — Semester 1–8",
   "about_sd_title": "Sains Data (FST) — Semester 1–8",
-  "d3_static_note": "Tampilan statis di layar kecil — visual 3D tersedia di layar lebar.",
+  "d3_static_note": "Tampilan statis — perangkat ini tidak mendukung visual 3D.",
   "about_si_sem1": "Semester 1 — 300 soal • 6 mata kuliah • BMP: EMBS4321 Sistem Informasi Manajemen, MSIM4201 Sistem Operasi (katalog: Ed. 2, KDT BMP terindeks: Ed. 1, Cet. 1, Juni 2020), MKWN4101 Pendidikan Agama Islam, MSIM4203 Algoritma dan Pemrograman Ed. 2, MATA4101 Pengantar Matematika Ed. 3, MKWN4109 Pendidikan Kewarganegaraan.",
   "about_si_sem2": "Semester 2 — 350 soal • 7 mata kuliah • BMP: MSIM4206 Basis Data, MSIM4202 Struktur Data Ed. 2, SATS4121 Metode Statistika 1 (katalog: Ed. 3, KDT BMP terindeks: Ed. 2, Feb 2019), MKWI4201 Bahasa Inggris Ed. 2, MKWN4108 Bahasa Indonesia, MKWN4110 Pancasila, MATA4112 Aljabar Linear Elementer I Ed. 3.",
   "about_si_sem3": "Semester 3 — 350 soal • 7 mata kuliah • BMP: SATS4111 Komputer I Ed. 2, MSIM4103 Logika Informatika Ed. 2, MSIM4301 Pemrograman Berbasis Desktop, MSIM4208 Interaksi Manusia dan Komputer, MSIM4303 Rekayasa Perangkat Lunak, MSIM4204 Jaringan Komputer, MKWI4202 Belajar di Era Digital Ed. 2.",
@@ -955,7 +978,7 @@ const I18N = {
   "toast_logout": "로그아웃했습니다.",
   "toast_google_complete_profile": "Google 로그인에 성공했습니다. 프로필 페이지에서 이름과 학번을 입력해 주세요.",
   "toast_login_first": "{page}을(를) 열려면 먼저 로그인하세요.",
-  "toast_login_first_practice": "연습을 시작하려면 먼저 로그인하세요.",
+  "toast_login_first_practice": "먼저 로그인하세요 — 연습에서 직접 답변 또는 마지막에 답변을 선택할 수 있습니다.",
   "toast_start_login": "먼저 로그인한 후 연습할 과목을 선택하세요.",
   "hero_chip": "UAS 연습 문제",
   "hero_title": "전공별 UAS 연습 문제 — 경영학, 시스템 정보, 데이터 과학.",
@@ -969,7 +992,7 @@ const I18N = {
   "step1_title": "1. 과목 선택",
   "step1_text": "문제은행에서 코드, 전공 또는 학기로 검색하세요.",
   "step2_title": "2. 학습 또는 모의고사",
-  "step2_text": "학습: 바로 해설을 봅니다. 모의고사: 90분 타이머, 종료 후 해설을 봅니다.",
+  "step2_text": "학습: 직접 답변(문제마다 정답·해설) 또는 마지막에 답변(완료 후 결과)을 선택하세요. 모의고사: 90분 타이머, 종료 후 해설을 봅니다.",
   "step3_title": "3. 점수 확인 및 틀린 문제 다시 풀기",
   "step3_text": "과목별 최고 점수가 저장됩니다. 프로필이나 점수 창에서 틀린 문제를 다시 풀 수 있습니다.",
   "d3_cap": "🎓 졸업 모자 • 엄선 과목 6개",
@@ -999,7 +1022,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v18",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v19",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1019,6 +1042,9 @@ const I18N = {
   "answer_mode_instant": "바로 정답 확인",
   "answer_mode_end": "마지막에 정답 확인",
   "answer_mode_note": "바로 확인: 문제마다 정답과 해설이 표시됩니다. 마지막에 확인: 완료 후 결과와 해설이 한 번에 표시됩니다.",
+  "bank_modes_note": "연습의 답안 모드: 직접 답변 — 문제마다 정답과 해설을 표시합니다. 마지막에 답변 — 완료 후 결과와 해설을 표시합니다. 모의고사는 실시간 정답 확인이 없습니다.",
+  "answer_mode_how": "직접 답변은 답할 때마다 바로 정답을 확인합니다. 마지막에 답변은 완료를 누를 때까지 정답 확인을 미룹니다.",
+  "menu": "메뉴",
   "next_btn": "다음 →",
   "next_question": "다음 문제 →",
   "prev_question": "← 이전",
@@ -1123,7 +1149,7 @@ const I18N = {
   "verify_chip_prodi": "{prodi} • {v}/{total} BMP UT 검증 완료 • {displayed}",
   "about_si_title": "시스템 정보(FST) — 1–8학기",
   "about_sd_title": "데이터 과학(FST) — 1–8학기",
-  "d3_static_note": "작은 화면에서는 정적 이미지로 표시됩니다 — 넓은 화면에서 3D를 볼 수 있습니다.",
+  "d3_static_note": "정적 이미지로 표시됩니다 — 이 기기는 3D를 지원하지 않습니다.",
   "about_si_sem1": "1학기 — 300문항 • 6개 과목 • BMP: EMBS4321 Sistem Informasi Manajemen, MSIM4201 Sistem Operasi (katalog: Ed. 2, KDT BMP terindeks: Ed. 1, Cet. 1, Juni 2020), MKWN4101 Pendidikan Agama Islam, MSIM4203 Algoritma dan Pemrograman Ed. 2, MATA4101 Pengantar Matematika Ed. 3, MKWN4109 Pendidikan Kewarganegaraan.",
   "about_si_sem2": "2학기 — 350문항 • 7개 과목 • BMP: MSIM4206 Basis Data, MSIM4202 Struktur Data Ed. 2, SATS4121 Metode Statistika 1 (katalog: Ed. 3, KDT BMP terindeks: Ed. 2, Feb 2019), MKWI4201 Bahasa Inggris Ed. 2, MKWN4108 Bahasa Indonesia, MKWN4110 Pancasila, MATA4112 Aljabar Linear Elementer I Ed. 3.",
   "about_si_sem3": "3학기 — 350문항 • 7개 과목 • BMP: SATS4111 Komputer I Ed. 2, MSIM4103 Logika Informatika Ed. 2, MSIM4301 Pemrograman Berbasis Desktop, MSIM4208 Interaksi Manusia dan Komputer, MSIM4303 Rekayasa Perangkat Lunak, MSIM4204 Jaringan Komputer, MKWI4202 Belajar di Era Digital Ed. 2.",
@@ -1211,7 +1237,7 @@ const I18N = {
   "toast_logout": "ログアウトしました。",
   "toast_google_complete_profile": "Google ログインに成功しました。プロフィールページで氏名と学籍番号を入力してください。",
   "toast_login_first": "{page}を開くにはまずログインしてください。",
-  "toast_login_first_practice": "練習を始めるにはまずログインしてください。",
+  "toast_login_first_practice": "まずログインしてください — 練習では「直接回答」または「最後に回答」を選べます。",
   "toast_start_login": "まずログインしてから、練習する科目を選んでください。",
   "hero_chip": "UAS 練習問題",
   "hero_title": "科目別 UAS 練習問題 — 経営学、システム情報、データサイエンス。",
@@ -1225,7 +1251,7 @@ const I18N = {
   "step1_title": "1. 科目を選ぶ",
   "step1_text": "問題バンクでコード、プログラム、学期から探せます。",
   "step2_title": "2. 学習または模擬試験",
-  "step2_text": "学習：すぐに解説を表示。模擬試験：90分のタイマー、終了後に解説を表示。",
+  "step2_text": "学習：「直接回答」（問題ごとに正解と解説）または「最後に回答」（完了後に結果）を選べます。模擬試験：90分のタイマー、終了後に解説を表示。",
   "step3_title": "3. スコアを確認し、間違えた問題を復習",
   "step3_text": "科目ごとのベストスコアが保存されます。プロフィールやスコア画面から間違えた問題を復習できます。",
   "d3_cap": "🎓 卒業帽 • 厳選6科目",
@@ -1255,7 +1281,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v18",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v19",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1275,6 +1301,9 @@ const I18N = {
   "answer_mode_instant": "すぐに正解を確認",
   "answer_mode_end": "最後にまとめて確認",
   "answer_mode_note": "すぐに確認：問題ごとに正解と解説が表示されます。最後に確認：完了後に結果と解説がまとめて表示されます。",
+  "bank_modes_note": "練習の回答モード：直接回答 — 問題ごとに正解と解説を表示します。最後に回答 — 完了後に結果と解説を表示します。模擬試験ではリアルタイムの正誤確認はありません。",
+  "answer_mode_how": "直接回答は答えるたびに正誤を確認します。最後に回答は「完了」を押すまで正誤確認を保留します。",
+  "menu": "メニュー",
   "next_btn": "次へ →",
   "next_question": "次の問題 →",
   "prev_question": "← 前へ",
@@ -1379,7 +1408,7 @@ const I18N = {
   "verify_chip_prodi": "{prodi} • {v}/{total} BMP UT 検証済み • {displayed}",
   "about_si_title": "システム情報（FST）— 第1〜8学期",
   "about_sd_title": "データサイエンス（FST）— 第1〜8学期",
-  "d3_static_note": "小さい画面では静止画で表示されます — 広い画面で3Dをご覧いただけます。",
+  "d3_static_note": "静止画で表示されます — この端末は3Dに対応していません。",
   "about_si_sem1": "第1学期 — 300問 • 6科目 • BMP: EMBS4321 Sistem Informasi Manajemen, MSIM4201 Sistem Operasi (katalog: Ed. 2, KDT BMP terindeks: Ed. 1, Cet. 1, Juni 2020), MKWN4101 Pendidikan Agama Islam, MSIM4203 Algoritma dan Pemrograman Ed. 2, MATA4101 Pengantar Matematika Ed. 3, MKWN4109 Pendidikan Kewarganegaraan。",
   "about_si_sem2": "第2学期 — 350問 • 7科目 • BMP: MSIM4206 Basis Data, MSIM4202 Struktur Data Ed. 2, SATS4121 Metode Statistika 1 (katalog: Ed. 3, KDT BMP terindeks: Ed. 2, Feb 2019), MKWI4201 Bahasa Inggris Ed. 2, MKWN4108 Bahasa Indonesia, MKWN4110 Pancasila, MATA4112 Aljabar Linear Elementer I Ed. 3。",
   "about_si_sem3": "第3学期 — 350問 • 7科目 • BMP: SATS4111 Komputer I Ed. 2, MSIM4103 Logika Informatika Ed. 2, MSIM4301 Pemrograman Berbasis Desktop, MSIM4208 Interaksi Manusia dan Komputer, MSIM4303 Rekayasa Perangkat Lunak, MSIM4204 Jaringan Komputer, MKWI4202 Belajar di Era Digital Ed. 2。",
@@ -1467,7 +1496,7 @@ const I18N = {
   "toast_logout": "您已退出。",
   "toast_google_complete_profile": "Google 登录成功，请在个人资料页面完善姓名和学号。",
   "toast_login_first": "请先登录再打开{page}。",
-  "toast_login_first_practice": "请先登录再开始练习。",
+  "toast_login_first_practice": "请先登录——进入练习后，你可以选择“直接作答”或“最后作答”。",
   "toast_start_login": "请先登录，然后选择要练习的课程。",
   "hero_chip": "UAS 练习题",
   "hero_title": "按科目练习 UAS——管理学、信息系统、数据科学。",
@@ -1481,7 +1510,7 @@ const I18N = {
   "step1_title": "1. 选择课程",
   "step1_text": "在题库中按代码、专业或学期搜索。",
   "step2_title": "2. 学习或模拟考试",
-  "step2_text": "学习：即时查看解析。模拟考试：90 分钟计时，结束后查看解析。",
+  "step2_text": "学习：选择“直接作答”（每题即时显示正误与解析）或“最后作答”（完成后显示结果）。模拟考试：90 分钟计时，结束后查看解析。",
   "step3_title": "3. 查看分数并重做错题",
   "step3_text": "每门课程的最佳分数都会保存，可从个人资料或分数弹窗重做错题。",
   "d3_cap": "🎓 毕业帽 • 6 门精选课程",
@@ -1511,7 +1540,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v18",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v19",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -1531,6 +1560,9 @@ const I18N = {
   "answer_mode_instant": "即时对答案",
   "answer_mode_end": "最后统一对答案",
   "answer_mode_note": "即时对答案：每道题都会显示正误与解析。最后统一对答案：点击完成后统一显示结果与解析。",
+  "bank_modes_note": "练习答题模式：直接作答——每题即时显示正误与解析；最后作答——完成后显示结果与解析。模拟考试不提供即时批改。",
+  "answer_mode_how": "直接作答会在你每答一题后立即批改。最后作答则等到你点击“完成”后才批改。",
+  "menu": "菜单",
   "next_btn": "下一个 →",
   "next_question": "下一题 →",
   "prev_question": "← 上一题",
@@ -1635,7 +1667,7 @@ const I18N = {
   "verify_chip_prodi": "{prodi} • {v}/{total} 已通过 BMP UT 验证 • {displayed}",
   "about_si_title": "信息系统（FST）——第 1–8 学期",
   "about_sd_title": "数据科学（FST）——第 1–8 学期",
-  "d3_static_note": "小屏幕显示静态画面——宽屏可查看 3D 效果。",
+  "d3_static_note": "显示静态画面——此设备不支持 3D 效果。",
   "about_si_sem1": "第 1 学期——300 道题 • 6 门课程 • BMP：EMBS4321 Sistem Informasi Manajemen, MSIM4201 Sistem Operasi (katalog: Ed. 2, KDT BMP terindeks: Ed. 1, Cet. 1, Juni 2020), MKWN4101 Pendidikan Agama Islam, MSIM4203 Algoritma dan Pemrograman Ed. 2, MATA4101 Pengantar Matematika Ed. 3, MKWN4109 Pendidikan Kewarganegaraan。",
   "about_si_sem2": "第 2 学期——350 道题 • 7 门课程 • BMP：MSIM4206 Basis Data, MSIM4202 Struktur Data Ed. 2, SATS4121 Metode Statistika 1 (katalog: Ed. 3, KDT BMP terindeks: Ed. 2, Feb 2019), MKWI4201 Bahasa Inggris Ed. 2, MKWN4108 Bahasa Indonesia, MKWN4110 Pancasila, MATA4112 Aljabar Linear Elementer I Ed. 3。",
   "about_si_sem3": "第 3 学期——350 道题 • 7 门课程 • BMP：SATS4111 Komputer I Ed. 2, MSIM4103 Logika Informatika Ed. 2, MSIM4301 Pemrograman Berbasis Desktop, MSIM4208 Interaksi Manusia dan Komputer, MSIM4303 Rekayasa Perangkat Lunak, MSIM4204 Jaringan Komputer, MKWI4202 Belajar di Era Digital Ed. 2。",
@@ -1848,7 +1880,7 @@ function navigateTo(view) {
   updateBackButton();
   saveState();
 }
-function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+function toggleMobileMenu() { const m = document.getElementById('mobile-menu'); m.classList.toggle('hidden'); const b = document.getElementById('mobile-menu-btn'); if (b) b.setAttribute('aria-expanded', String(!m.classList.contains('hidden'))); }
 function onAuthButton() { if (appState.user) { navigateTo('profil'); } else { navigateTo('auth'); } }
 function onStartCta() {
   if (!appState.user) { navigateTo('auth'); showToast(t('toast_start_login')); return; }
@@ -1856,14 +1888,17 @@ function onStartCta() {
 }
 function updateAuthUI() {
   const btn = document.getElementById('auth-btn');
+  const btnM = document.getElementById('auth-btn-m');
   const chip = document.getElementById('user-chip');   const chipM = document.getElementById('user-chip-m');
   if (appState.user) {
     btn.textContent = t('logout');
+    if (btnM) btnM.textContent = t('logout');
     chip.textContent = appState.user.name + ' • ' + (appState.user.nim || '');     if (chipM) { chipM.textContent = chip.textContent; chipM.classList.remove('hidden'); }
     chip.classList.remove('hidden');
     chip.classList.add('sm:inline-flex');
   } else {
     btn.textContent = t('login');
+    if (btnM) btnM.textContent = t('login');
     chip.textContent = '';     if (chipM) { chipM.textContent = ''; chipM.classList.add('hidden'); }
     chip.classList.add('hidden');
     chip.classList.remove('sm:inline-flex');
@@ -2609,14 +2644,19 @@ function initQuantum() {
   const box = document.getElementById('quantum-viewport-box');
   const tooltip = document.getElementById('quantum-node-tooltip');
   if (!canvas || quantum.inited) return;
-  if (window.innerWidth < 768) { quantum.deferred = true; const st = document.getElementById('quantum-static'); if (st) st.classList.remove('hidden'); canvas.classList.add('hidden'); return; } // v16 (F26): JANGAN tandai inited — 3D di-init saat layar melebar
-  if (typeof THREE === 'undefined') { document.getElementById('quantum-fallback').classList.remove('hidden'); canvas.classList.add('hidden'); return; }
+  // v19: DETEKSI KEMAMPUAN, bukan lebar layar — HP ikut merender 3D versi RINGAN
+  // bila WebGL tersedia; hanya bila WebGL gagal barulah SVG statis tampil.
+  const isSmall = window.innerWidth < 768;
+  quantum.light = isSmall;
+  const showStatic = () => { const st = document.getElementById('quantum-static'); if (st) { st.classList.remove('hidden'); st.classList.add('flex'); } canvas.classList.add('hidden'); };
+  if (typeof THREE === 'undefined') { showStatic(); return; }
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
-  catch (e) { document.getElementById('quantum-fallback').classList.remove('hidden'); canvas.classList.add('hidden'); return; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSmall, alpha: true, powerPreference: 'low-power' }); }
+  catch (e) { showStatic(); return; }
+  if (!renderer.getContext()) { showStatic(); return; }
   quantum.inited = true;
   const isMobile = window.innerWidth < 640;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 2.4, isMobile ? 8.2 : 6.8);
@@ -2644,9 +2684,9 @@ function initQuantum() {
   boardTrim.rotation.y = Math.PI / 4; boardTrim.position.y = 0.49; cap.add(boardTrim);
   const capButton = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.09, 24), goldMat);
   capButton.position.y = 0.64; cap.add(capButton);
-  const skull = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.86, 0.55, 32), navyMat2);
+  const skull = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.86, 0.55, isSmall ? 16 : 32), navyMat2);
   skull.position.y = 0.22; cap.add(skull);
-  const skullBand = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.035, 8, 48), goldMat);
+  const skullBand = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.035, isSmall ? 6 : 8, isSmall ? 24 : 48), goldMat);
   skullBand.rotation.x = Math.PI / 2; skullBand.position.y = 0.02; cap.add(skullBand);
   // Jumbai (tassel) menggantung di sudut papan, berayun halus
   const tassel = new THREE.Group(); tassel.position.set(1.62, 0.5, 0); cap.add(tassel);
@@ -2667,13 +2707,13 @@ function initQuantum() {
   pageR.position.set(0.5, 0.06, 0); pageR.rotation.z = -0.3; book.add(pageR);
 
   // Bayangan lembut di bawah buku
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.5, isSmall ? 16 : 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.55; world.add(shadow);
 
   // --- 3 cincin orbit miring, rotasi berbeda ---
   const rings = [];
   [[2.6, 0x38bdf8, 0.55], [2.95, 0xfbbf24, 0.4], [3.0, 0x2dd4bf, 0.3]].forEach((cfg, i) => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(cfg[0], 0.022, 8, 96), new THREE.MeshBasicMaterial({ color: cfg[1], transparent: true, opacity: cfg[2] }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(cfg[0], 0.022, isSmall ? 6 : 8, isSmall ? 48 : 96), new THREE.MeshBasicMaterial({ color: cfg[1], transparent: true, opacity: cfg[2] }));
     ring.rotation.x = Math.PI / 2.3 + i * 0.35; ring.rotation.y = i * 0.6;
     world.add(ring); rings.push(ring);
   });
@@ -2682,7 +2722,7 @@ function initQuantum() {
   const courseColors = [0x38bdf8, 0x34d399, 0xfbbf24, 0x60a5fa, 0xa78bfa, 0x2dd4bf];
   const nodeGroup = new THREE.Group(); world.add(nodeGroup);
   const nodes = [];
-  const nodeGeo = new THREE.SphereGeometry(0.17, 20, 20);
+  const nodeGeo = new THREE.SphereGeometry(0.17, isSmall ? 12 : 20, isSmall ? 12 : 20);
   const nodeList = (typeof COURSES_DATA !== 'undefined' && COURSES_DATA.length >= 6) ? COURSES_DATA.filter(c => c.semester === 'Semester 1').slice(0, 3).concat(COURSES_DATA.filter(c => c.semester === 'Semester 2').slice(0, 3)) : [];
   nodeList.forEach((c, i) => {
     const angle = (i / 6) * Math.PI * 2 + Math.PI / 6;
@@ -2691,13 +2731,13 @@ function initQuantum() {
     const node = new THREE.Mesh(nodeGeo, new THREE.MeshStandardMaterial({ color: courseColors[i % 6], metalness: 0.55, roughness: 0.25, emissive: courseColors[i % 6], emissiveIntensity: 0.35 }));
     node.position.copy(base);
     node.userData = { code: c.code, title: c.title, base: base };
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), new THREE.MeshBasicMaterial({ color: courseColors[i % 6], transparent: true, opacity: 0.16 }));
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.25, isSmall ? 10 : 16, isSmall ? 10 : 16), new THREE.MeshBasicMaterial({ color: courseColors[i % 6], transparent: true, opacity: 0.16 }));
     node.add(halo);
     nodeGroup.add(node); nodes.push(node);
   });
 
   // --- Partikel debu bintang yang melayang halus ---
-  const pCount = 180;
+  const pCount = isSmall ? 60 : 180; // v19: adegan ringan HP — partikel dikurangi
   const pGeo = new THREE.BufferGeometry();
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
@@ -2785,28 +2825,20 @@ function initQuantum() {
   quantum.pulse = () => { quantum.pulseT = 1; };
   quantum.explode = () => { quantum.exploded = !quantum.exploded; };
   quantum.reset = () => { camera.position.set(0, 2.4, isMobile ? 8.2 : 6.8); quantum.exploded = false; quantum.explodeFactor = 1; if (controls) controls.reset(); };
+  quantum.nodeCount = nodes.length;
+  quantum.particleCount = pCount;
+  quantum.hasCap = true;
+  quantum.hasBook = true;
 }
-/* v16 (F26): dengarkan resize/orientasi — layar sempit: hentikan loop WebGL +
-   tampilkan statis; layar melebar: init 3D bila belum, atau lanjutkan loop. */
+/* v19: resize/orientasi — 3D TIDAK lagi dimatikan di layar sempit. Bila belum
+   ter-init (mis. THREE gagal dimuat saat pertama), coba init ulang; bila loop
+   berhenti, jalankan lagi. Adegan ringan tetap dipakai sesuai lebar saat init. */
 let _qResizeT = null;
 function handleQuantumResize() {
   if (_qResizeT) clearTimeout(_qResizeT);
   _qResizeT = setTimeout(() => {
-    const canvas = document.getElementById('hero-quantum-canvas');
-    const st = document.getElementById('quantum-static');
-    if (!canvas) return;
-    if (window.innerWidth < 768) {
-      quantum.paused = true;
-      if (quantum.raf !== null) { cancelAnimationFrame(quantum.raf); quantum.raf = null; }
-      if (st) st.classList.remove('hidden');
-      canvas.classList.add('hidden');
-    } else {
-      quantum.paused = false;
-      if (st) st.classList.add('hidden');
-      canvas.classList.remove('hidden');
-      if (!quantum.inited) { try { initQuantum(); } catch (e) { /* fallback 3D tetap tampil */ } }
-      else if (quantum.raf === null && quantum._animate) { quantum._animate(); }
-    }
+    if (!quantum.inited) { try { initQuantum(); } catch (e) { /* fallback statis tetap tampil */ } }
+    else if (quantum.raf === null && quantum._animate) { quantum._animate(); }
   }, 200);
 }
 window.addEventListener('resize', handleQuantumResize);
@@ -2884,7 +2916,7 @@ navigateTo(appState.user ? (appState.currentView || 'beranda') : 'beranda');
 renderBeranda();
 initSupabaseAuth();
 registerPwaServiceWorker();
-try { initQuantum(); } catch (e) { document.getElementById('quantum-fallback').classList.remove('hidden'); }
+try { initQuantum(); } catch (e) { const _st = document.getElementById('quantum-static'); if (_st) { _st.classList.remove('hidden'); _st.classList.add('flex'); } }
 </script>
 </body>
 </html>
