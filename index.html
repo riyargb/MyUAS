@@ -12,6 +12,23 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="UJIANKU" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+<link rel="shortcut icon" type="image/png" href="icons/icon-192.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="UJIANKU" />
+<meta property="og:title" content="UJIANKU — Platform Latihan Soal UAS" />
+<meta property="og:description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta property="og:url" content="https://myuas.vercel.app/" />
+<meta property="og:image" content="https://myuas.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="UJIANKU — Latihan Soal UAS: 5.650 soal, 3 prodi" />
+<meta property="og:locale" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="UJIANKU — Platform Latihan Soal UAS" />
+<meta name="twitter:description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri — 5.650 soal untuk Manajemen, Sistem Informasi, dan Sains Data, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta name="twitter:image" content="https://myuas.vercel.app/og-image.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -521,7 +538,7 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v17</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v18</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -562,7 +579,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v17 — v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v18 — v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -726,7 +743,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v17",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v18",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -982,7 +999,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v17",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v18",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1238,7 +1255,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v17",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v18",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1494,7 +1511,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v17",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v18",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -2811,7 +2828,7 @@ document.addEventListener('keydown', e => {
 });
 document.getElementById('score-modal').addEventListener('click', e => { if (e.target.id === 'score-modal') closeScoreModal(); });
 
-/* ---------- PWA: instalasi + service worker (v17) ---------- */
+/* ---------- PWA: instalasi + service worker (v18) ---------- */
 let _pwaDeferredPrompt = null;
 let _pwaInstalled = false;
 function isPwaStandalone() {
