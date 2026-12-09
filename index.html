@@ -58,6 +58,12 @@ canvas{display:block}
 .exam-simulasi #q-options-container .opt-btn{padding:1rem 1.1rem;font-size:1rem}
 @media (min-width:1024px){.exam-simulasi #question-palette{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .exam-simulasi #mode-belajar-btn,.exam-simulasi #mode-simulasi-btn{display:none}
+/* v13: target sentuh lebih besar di HP untuk chip filter Prodi/Semester */
+@media (max-width:639px){.sem-chip,.prodi-chip{padding:.45rem .85rem;font-size:12px}}
+/* v13: chip verifikasi membungkus rapi, tombol "Tentang soal" tidak berdesakan */
+[data-verify-chips]{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+/* v13: sublabel logo disembunyikan di layar sangat sempit agar header muat */
+@media (max-width:399px){.brand-sub{display:none}}
 /* Navigasi Soal: panel terpisah dari kartu soal. Desktop = kolom samping yang
    menempel (sticky). HP = disembunyikan, dibuka lewat tombol sebagai drawer. */
 @media (min-width:1024px){#nav-panel{position:sticky;top:5.5rem}}
@@ -75,25 +81,32 @@ canvas{display:block}
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-2.5 shrink-0" aria-label="UJIANKU Beranda">
       <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center font-display font-extrabold text-white text-lg">U</span>
-      <span class="text-left leading-none"><span class="block font-display font-extrabold text-white tracking-tight">UJIANKU</span><span class="block text-[10px] font-mono text-sky-400 mt-0.5">MyUAS • LATIHAN UAS</span></span>
+      <span class="text-left leading-none"><span class="block font-display font-extrabold text-white tracking-tight">UJIANKU</span><span class="brand-sub block text-[10px] font-mono text-sky-400 mt-0.5" data-i18n="hero_chip">LATIHAN SOAL UAS</span></span>
     </button>
     <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
-      <button type="button" class="nav-link" data-nav="beranda" onclick="navigateTo('beranda')">Beranda</button>
-      <button type="button" class="nav-link" data-nav="bank-soal" onclick="navigateTo('bank-soal')">Bank Soal</button>
-      <button type="button" class="nav-link" data-nav="profil" onclick="navigateTo('profil')">Profil</button>
-      <button type="button" class="nav-link" data-nav="developer" onclick="navigateTo('developer')">Tentang</button>
+      <button type="button" class="nav-link" data-nav="beranda" onclick="navigateTo('beranda')" data-i18n="nav_home">Beranda</button>
+      <button type="button" class="nav-link" data-nav="bank-soal" onclick="navigateTo('bank-soal')" data-i18n="nav_bank">Bank Soal</button>
+      <button type="button" class="nav-link" data-nav="profil" onclick="navigateTo('profil')" data-i18n="nav_profile">Profil</button>
+      <button type="button" class="nav-link" data-nav="developer" onclick="navigateTo('developer')" data-i18n="nav_about">Tentang</button>
     </nav>
     <div class="flex items-center gap-2">
-      <span id="user-chip" class="hidden sm:inline-flex chip"></span>
-      <button type="button" id="auth-btn" onclick="onAuthButton()" class="btn-primary px-4 py-2 rounded-xl text-sm">Masuk</button>
+      <span id="user-chip" class="hidden chip"></span>
+      <button type="button" id="nav-back-btn" onclick="goBack()" class="btn-secondary px-2 sm:px-3 py-2 rounded-xl text-sm hidden" data-i18n="back">← Kembali</button>
+      <select id="lang-select" onchange="setLang(this.value)" class="px-2 py-2 rounded-xl text-sm bg-[#121623] border border-[#232838] text-white focus:outline-none focus:border-blue-500 max-w-[8rem]" aria-label="Bahasa">
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+      </select>
+      <button type="button" id="auth-btn" onclick="onAuthButton()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="login">Masuk</button>
       <button type="button" class="md:hidden btn-secondary px-3 py-2 rounded-xl text-sm" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
     </div>
   </div>
   <div id="mobile-menu" class="hidden md:hidden border-t border-[#232838] px-4 py-3 space-y-1">
-    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('beranda')">Beranda</button>
-    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('bank-soal')">Bank Soal</button>
-    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('profil')">Profil</button>
-    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('developer')">Tentang</button>
+    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('beranda')" data-i18n="nav_home">Beranda</button>
+    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('bank-soal')" data-i18n="nav_bank">Bank Soal</button>
+    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('profil')" data-i18n="nav_profile">Profil</button>
+    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('developer')" data-i18n="nav_about">Tentang</button>
   </div>
 </header>
 
@@ -104,113 +117,43 @@ canvas{display:block}
   <div class="max-w-4xl mx-auto exec-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
     <div class="lg:col-span-5 p-6 sm:p-8 bg-[#0E1322] border-b lg:border-b-0 lg:border-r border-[#232838] flex flex-col justify-between gap-6">
       <div class="space-y-4">
-        <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15">PLATFORM LATIHAN UAS</span>
-        <h2 class="text-2xl font-bold text-white leading-snug">Selamat datang kembali</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">Masuk dengan Google untuk menyimpan progres latihanmu dan membukanya di perangkat lain. Tanpa login Google, progres hanya tersimpan di perangkat ini.</p>
+        <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15" data-i18n="auth_chip">LATIHAN UAS • SEMESTER 1–8</span>
+        <h2 id="auth-heading" class="text-2xl font-bold text-white leading-snug" data-i18n="auth_welcome">Selamat datang kembali</h2>
+        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="auth_intro">Masuk untuk menyimpan progres di semua perangkat. Kamu bisa masuk dengan NIM atau dengan Google.</p>
       </div>
       <div class="rounded-xl border border-[#232838] bg-[#0B0F19] p-4 space-y-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-sky-400">Yang ada di platform ini</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-sky-400" data-i18n="auth_whats_inside">Yang ada di platform ini</p>
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div><p class="text-base sm:text-lg font-extrabold text-white">47</p><p class="text-[11px] text-slate-400">Mata kuliah</p></div>
-          <div><p class="text-base sm:text-lg font-extrabold text-white">2350</p><p class="text-[11px] text-slate-400">Soal bank soal</p></div>
-          <div><p class="text-base sm:text-lg font-extrabold text-white">90<span class="text-xs"> menit</span></p><p class="text-[11px] text-slate-400">Simulasi UAS</p></div>
+          <div><p class="text-base sm:text-lg font-extrabold text-white">47</p><p class="text-[11px] text-slate-400" data-i18n="stat_courses">Mata kuliah</p></div>
+          <div><p class="text-base sm:text-lg font-extrabold text-white">2.350</p><p class="text-[11px] text-slate-400" data-i18n="stat_questions">Soal latihan</p></div>
+          <div><p class="text-base sm:text-lg font-extrabold text-white">90<span class="text-xs" data-i18n="minutes"> menit</span></p><p class="text-[11px] text-slate-400" data-i18n="stat_sim">Simulasi UAS</p></div>
         </div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-1 border-t border-[#232838]">Semester 1</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EMBS4101 / EKMA4116 — Manajemen • 50 soal</li>
-          <li>EMBS4102 / EKMA4111 — Pengantar Bisnis • 50 soal</li>
-          <li>EMBS4103 / EKMA4157 — Organisasi • 50 soal</li>
-          <li>MKDI4201 / MKWI4201 — Bahasa Inggris • 50 soal</li>
-          <li>MKWN4108 / MKWU4108 — Bahasa Indonesia • 50 soal</li>
-          <li>MKWN4101 / MKWU4101 — Pendidikan Agama Islam • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 2</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EKMA4115 — Pengantar Akuntansi • 50 soal</li>
-          <li>EKMA4159 — Komunikasi Bisnis • 50 soal</li>
-          <li>EKSI4205 — Bank dan Lembaga Keuangan Non Bank • 50 soal</li>
-          <li>ESPA4111 — Pengantar Ekonomi Mikro • 50 soal</li>
-          <li>ESPA4123 — Statistika Ekonomi • 50 soal</li>
-          <li>ESPA4314 — Perekonomian Indonesia • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 3</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>ADBI4201 — Bahasa Inggris Niaga • 50 soal</li>
-          <li>EKMA4315 — Akuntansi Biaya • 50 soal</li>
-          <li>EKMA4316 — Hukum Bisnis • 50 soal</li>
-          <li>EKMA4367 — Hubungan Industrial • 50 soal</li>
-          <li>EKMA4434 — Sistem Informasi Manajemen • 50 soal</li>
-          <li>ESPA4110 — Pengantar Ekonomi Makro • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 4</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EKMA4214 — Manajemen Sumber Daya Manusia • 50 soal</li>
-          <li>EKMA4215 — Manajemen Operasi • 50 soal</li>
-          <li>EKMA4216 — Manajemen Pemasaran • 50 soal</li>
-          <li>EKMA4312 — Ekonomi Manajerial • 50 soal</li>
-          <li>EKMA4413 — Riset Operasi • 50 soal</li>
-          <li>ESPA4227 — Ekonomi Moneter • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 5</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EKMA4158 — Perilaku Organisasi • 50 soal</li>
-          <li>EKMA4213 — Manajemen Keuangan • 50 soal</li>
-          <li>EKMA4366 — Pengembangan SDM • 50 soal</li>
-          <li>EKMA4369 — Manajemen Operasi Jasa • 50 soal</li>
-          <li>EKMA4414 — Manajemen Strategik • 50 soal</li>
-          <li>EKMA4567 — Perilaku Konsumen • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 6</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EKMA4314 — Akuntansi Manajemen • 50 soal</li>
-          <li>EKMA4371 — Manajemen Rantai Pasokan • 50 soal</li>
-          <li>EKMA4476 — Audit SDM • 50 soal</li>
-          <li>EKMA4478 — Analisis Kasus Bisnis • 50 soal</li>
-          <li>EKSI4203 — Teori Portofolio dan Analisis Investasi • 50 soal</li>
-          <li>ISIP4216 — Metode Penelitian Sosial • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 7</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>ADBI4211 — Manajemen Risiko dan Asuransi • 50 soal</li>
-          <li>EKMA4370 — Kewirausahaan • 50 soal</li>
-          <li>EKMA4475 — Pemasaran Strategik • 50 soal</li>
-          <li>EKMA4565 — Manajemen Perubahan • 50 soal</li>
-          <li>EKMA4568 — Pemasaran Jasa • 50 soal</li>
-        </ul>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Semester 8</p>
-        <ul class="text-xs text-slate-400 space-y-1">
-          <li>EKMA4263 — Manajemen Kinerja • 50 soal</li>
-          <li>EKMA4265 — Manajemen Kualitas • 50 soal</li>
-          <li>EKMA4311 — Studi Kelayakan Bisnis • 50 soal</li>
-          <li>EKMA4473 — Pengembangan Produk • 50 soal</li>
-          <li>EKMA4569 — Perencanaan Pemasaran • 50 soal</li>
-          <li>EKMA4570 — Penganggaran • 50 soal</li>
-        </ul>
+        <p class="text-xs text-slate-400 pt-1 border-t border-[#232838]" data-i18n-html="auth_courses_note">47 mata kuliah Manajemen S1, Semester 1–8 — daftar lengkap ada di <button type="button" onclick="navigateTo('bank-soal')" class="text-sky-400 hover:text-sky-300 underline">Bank Soal</button>.</p>
       </div>
     </div>
     <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0B0F19] border border-[#232838]">
-        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-semibold bg-white/[0.09] text-white">Masuk</button>
-        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white">Daftar Baru</button>
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-semibold bg-white/[0.09] text-white" data-i18n="login">Masuk</button>
+        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white" data-i18n="tab_register">Daftar Baru</button>
       </div>
       <form onsubmit="handleAuthSubmit(event)" class="space-y-4" novalidate>
         <div id="register-fields" class="hidden space-y-4">
-          <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-name">Nama Lengkap Mahasiswa</label>
-          <input id="auth-name" type="text" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
-          <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-prodi">Program Studi</label>
+          <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-name" data-i18n="label_full_name">Nama lengkap</label>
+          <input id="auth-name" type="text" data-i18n-ph="label_full_name" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
+          <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-prodi" data-i18n="label_prodi">Program Studi</label>
             <select id="auth-prodi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white focus:outline-none focus:border-blue-500">
-              <option value="" selected disabled hidden>Pilih program studi</option><option>FEB — Manajemen</option><option>MKU / Umum</option>
+              <option value="" selected disabled hidden data-i18n="select_prodi_ph">Pilih program studi</option><option>FEB — Manajemen &amp; Bisnis</option><option>MKU / Umum</option>
             </select></div>
         </div>
         <div><label class="block text-xs font-medium text-slate-300 mb-1.5" for="auth-nim">NIM</label>
-        <input id="auth-nim" type="text" required placeholder="Masukkan NIM Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
-        <div><div class="flex items-center justify-between mb-1.5"><label class="text-xs font-medium text-slate-300" for="auth-password">Kata Sandi</label><button type="button" onclick="onForgotPassword()" class="text-xs text-sky-400 hover:text-sky-300">Lupa kata sandi?</button></div>
-        <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
+        <input id="auth-nim" type="text" required data-i18n-ph="nim_ph" placeholder="Masukkan NIM Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
+        <div><div class="flex items-center justify-between mb-1.5"><label class="text-xs font-medium text-slate-300" for="auth-password" data-i18n="label_password">Kata Sandi</label><button type="button" onclick="onForgotPassword()" class="text-xs text-sky-400 hover:text-sky-300" data-i18n="forgot_password">Lupa kata sandi?</button></div>
+        <input id="auth-password" type="password" required minlength="6" data-i18n-ph="password_ph" placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" /></div>
         <p id="auth-error" class="hidden text-sm text-red-300"></p>
-        <button type="submit" id="auth-submit-btn" class="btn-primary w-full py-3 rounded-xl text-sm">Masuk</button>
+        <button type="submit" id="auth-submit-btn" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="login">Masuk</button>
       </form>
-      <div class="auth-divider"><span>atau lanjutkan dengan</span></div>
-      <button type="button" onclick="onGoogleLogin()" class="google-btn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
+      <div class="auth-divider"><span data-i18n="or_continue">atau lanjutkan dengan</span></div>
+      <button type="button" onclick="onGoogleLogin()" class="google-btn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span data-i18n="continue_google">Lanjutkan dengan Google</span></button>
       <p class="text-xs text-slate-500 leading-relaxed" data-verify-chips></p>
     </div>
   </div>
@@ -220,30 +163,31 @@ canvas{display:block}
 <section id="view-beranda" class="page-view active space-y-10 sm:space-y-14 hero-glow rounded-2xl">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
     <div class="order-2 lg:order-1 lg:col-span-7 space-y-6 flex flex-col justify-center">
-      <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15 w-fit">LATIHAN SOAL UAS</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">Latihan Soal UAS per Mata Kuliah, Semester 1–8.</h1>
-      <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">UJIANKU membantumu latihan soal per mata kuliah, simulasi UAS 90 menit dengan timer, dan melihat skor serta pembahasan — semuanya dalam satu halaman, tanpa perlu instalasi.</p>
+      <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15 w-fit" data-i18n="hero_chip">LATIHAN SOAL UAS</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight" data-i18n="hero_title">Latihan Soal UAS per Mata Kuliah, Semester 1–8.</h1>
+      <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl" data-i18n="hero_sub">Latihan per mata kuliah, simulasi UAS 90 menit, skor dan pembahasan — tanpa instalasi.</p>
       <div class="flex flex-wrap gap-3">
-        <button type="button" id="cta-mulai" onclick="onStartCta()" class="btn-primary px-5 py-3 rounded-xl text-sm">Mulai Latihan →</button>
-        <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-5 py-3 rounded-xl text-sm">Lihat Bank Soal</button>
+        <button type="button" id="cta-mulai" onclick="onStartCta()" class="btn-primary px-5 py-3 rounded-xl text-sm" data-i18n="cta_start">Mulai Latihan →</button>
+        <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-5 py-3 rounded-xl text-sm" data-i18n="cta_bank">Lihat Bank Soal</button>
       </div>
+      <p id="cta-login-note" class="text-xs text-slate-500" data-i18n="cta_login_note">Perlu masuk dulu — gratis, pakai NIM atau Google.</p>
       <div id="hero-stats" class="grid grid-cols-3 gap-3 max-w-xl"></div>
       <p class="text-xs text-slate-400 leading-relaxed max-w-xl" data-verify-chips></p>
     </div>
     <div class="order-1 lg:order-2 lg:col-span-5">
       <div id="quantum-viewport-box" class="exec-card rounded-2xl overflow-hidden relative" style="min-height:220px">
         <canvas id="hero-quantum-canvas" class="w-full" style="height:min(340px,62vw)" aria-label="Visual 3D interaktif UJIANKU: topi wisuda dan 6 mata kuliah"></canvas>
-        <div class="absolute top-3 left-3"><span class="chip">🎓 Topi Wisuda • 6 Mata Kuliah</span></div>
+        <div class="absolute top-3 left-3"><span class="chip" data-i18n="d3_cap">🎓 Topi Wisuda • 6 Mata Kuliah</span></div>
         <div id="quantum-fallback" class="hidden absolute inset-0 flex items-center justify-center text-center p-6">
-          <p class="text-sm text-slate-300">Visual 3D tidak tersedia di perangkat ini.<br/><span class="text-slate-500">Latihan dan simulasi tetap berfungsi penuh.</span></p>
+          <p class="text-sm text-slate-300" data-i18n-html="d3_fallback">Visual 3D tidak tersedia di perangkat ini.<br/><span class="text-slate-500">Latihan dan simulasi tetap berfungsi penuh.</span></p>
         </div>
         <div id="quantum-node-tooltip" class="hidden absolute px-3 py-2 rounded-lg bg-black/80 border border-[#232838] text-xs text-white pointer-events-none"></div>
-        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 justify-between items-center">
-          <span class="chip">🖱️ Seret untuk memutar • Ketuk titik warna untuk nama mata kuliah</span>
+        <div class="absolute bottom-0 left-0 right-0 px-3 pt-7 pb-3 flex flex-wrap gap-2 justify-between items-center bg-gradient-to-t from-[#121623] via-[#121623]/85 to-transparent">
+          <span class="chip" data-i18n="d3_hint">🖱️ Seret untuk memutar • Ketuk titik warna</span>
           <span class="flex gap-2">
-            <button type="button" onclick="triggerQuantumPulse()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Denyut</button>
-            <button type="button" onclick="toggleQuantumExplode()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Sebar</button>
-            <button type="button" onclick="resetQuantumCamera()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Atur Ulang</button>
+            <button type="button" onclick="triggerQuantumPulse()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs" data-i18n="d3_pulse">Denyut</button>
+            <button type="button" onclick="toggleQuantumExplode()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs" data-i18n="d3_explode">Sebar</button>
+            <button type="button" onclick="resetQuantumCamera()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs" data-i18n="d3_reset">Atur Ulang</button>
           </span>
         </div>
       </div>
@@ -252,17 +196,17 @@ canvas{display:block}
 
   <div>
     <div class="flex items-end justify-between gap-4 mb-4">
-      <div><p class="text-xs font-mono uppercase tracking-wider text-blue-400">Bank Soal per Semester</p>
-      <h2 class="text-2xl font-bold text-white mt-1">Mata Kuliah Pilihan</h2></div>
-      <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-4 py-2 rounded-xl text-sm shrink-0">Semua Mata Kuliah →</button>
+      <div><p class="text-xs font-mono uppercase tracking-wider text-blue-400" data-i18n="section_bank_sem">Bank Soal per Semester</p>
+      <h2 class="text-2xl font-bold text-white mt-1" data-i18n="featured_title">Mata Kuliah Pilihan</h2></div>
+      <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-4 py-2 rounded-xl text-sm shrink-0" data-i18n="all_courses">Semua Mata Kuliah →</button>
     </div>
     <div id="featured-courses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </div>
 
   <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div><h3 class="font-bold text-white">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
-    <div><h3 class="font-bold text-white">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed">Mode Belajar menampilkan pembahasan instan. Mode Simulasi memakai timer 90 menit dan tanpa pembahasan sampai selesai.</p></div>
-    <div><h3 class="font-bold text-white">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed">Skor terbaik tersimpan per mata kuliah. Ulangi hanya soal yang salah dari Profil atau dari modal skor setelah sesi selesai.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: pembahasan langsung. Simulasi: timer 90 menit, pembahasan setelah selesai.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
   </div>
 </section>
 
@@ -270,22 +214,22 @@ canvas{display:block}
 <section id="view-bank-soal" class="page-view space-y-8">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#232838] pb-6">
     <div>
-      <p class="text-xs font-mono uppercase tracking-wider text-blue-400">Bank Soal</p>
-      <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1">Bank Soal per Semester &amp; Prodi</h1>
-      <p class="text-sm text-slate-400 mt-1">Pilih mata kuliah untuk mulai latihan atau simulasi. Jumlah soal di bawah adalah jumlah soal yang benar-benar ada — 50 per mata kuliah, tidak digandakan. Semester 1 berasal dari dokumen Bank Soal Latihan UAS; Semester 2–8 disusun dengan merujuk isi BMP UT (lihat Tentang soal).</p>
+      <p class="text-xs font-mono uppercase tracking-wider text-blue-400" data-i18n="nav_bank">Bank Soal</p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="bank_title">Bank Soal per Semester &amp; Prodi</h1>
+      <p class="text-sm text-slate-400 mt-1" data-i18n="bank_sub">Pilih mata kuliah untuk latihan atau simulasi — 50 soal per mata kuliah, tidak digandakan. Semester 1 dari Bank Soal Latihan UAS; Semester 2–8 merujuk BMP UT.</p>
     </div>
     <div class="w-full md:w-72">
       <label class="sr-only" for="course-search">Cari mata kuliah</label>
-      <input id="course-search" oninput="renderCourseCatalog()" type="text" placeholder="Cari kode (EKMA4115) atau nama…" class="w-full px-3.5 py-2.5 rounded-xl bg-[#121623] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+      <input id="course-search" oninput="renderCourseCatalog()" type="text" data-i18n-ph="search_courses_ph" placeholder="Cari kode atau nama mata kuliah" class="w-full px-3.5 py-2.5 rounded-xl bg-[#121623] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
     </div>
   </div>
   <div class="flex flex-wrap gap-2 items-center">
-    <span class="text-xs text-slate-400 mr-1">Prodi:</span>
-    <button type="button" data-prodi="ALL" onclick="setProdiFilter('ALL')" class="chip prodi-chip">Semua</button>
+    <span class="text-xs text-slate-400 mr-1" data-i18n="filter_prodi">Prodi:</span>
+    <button type="button" data-prodi="ALL" onclick="setProdiFilter('ALL')" class="chip prodi-chip" data-i18n="all">Semua</button>
     <button type="button" data-prodi="Manajemen & Bisnis" onclick="setProdiFilter('Manajemen & Bisnis')" class="chip prodi-chip">Manajemen &amp; Bisnis</button>
     <button type="button" data-prodi="MKU" onclick="setProdiFilter('MKU')" class="chip prodi-chip">MKU / Umum</button>
-    <span class="text-xs text-slate-400 ml-3 mr-1">Semester:</span>
-    <button type="button" data-sem="ALL" onclick="setSemFilter('ALL')" class="chip sem-chip">Semua</button>
+    <span class="text-xs text-slate-400 ml-3 mr-1" data-i18n="filter_sem">Semester:</span>
+    <button type="button" data-sem="ALL" onclick="setSemFilter('ALL')" class="chip sem-chip" data-i18n="all">Semua</button>
     <button type="button" data-sem="Semester 1" onclick="setSemFilter('Semester 1')" class="chip sem-chip">Semester 1</button>
     <button type="button" data-sem="Semester 2" onclick="setSemFilter('Semester 2')" class="chip sem-chip">Semester 2</button>
     <button type="button" data-sem="Semester 3" onclick="setSemFilter('Semester 3')" class="chip sem-chip">Semester 3</button>
@@ -298,81 +242,11 @@ canvas{display:block}
   <p id="catalog-count" class="text-sm text-slate-400"></p>
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
-    <h2 class="font-bold text-white">📚 Sumber soal</h2>
-    <p class="text-sm text-slate-400 leading-relaxed">2.350 soal di atas berasal dari delapan semester — 47 mata kuliah × 50 soal (Semester 1–6 dan 8 masing-masing 6 mata kuliah; Semester 7 sebanyak 5 mata kuliah), lengkap dengan kunci dan pembahasan:</p>
-    <p class="text-sm font-semibold text-white">Semester 1 — Bank Soal Latihan UAS</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EMBS4101 / EKMA4116 – Manajemen (50 soal)</li>
-      <li>EMBS4102 / EKMA4111 – Pengantar Bisnis (50 soal)</li>
-      <li>EMBS4103 / EKMA4157 – Organisasi (50 soal)</li>
-      <li>MKDI4201 / MKWI4201 – Bahasa Inggris (50 soal)</li>
-      <li>MKWN4108 / MKWU4108 – Bahasa Indonesia (50 soal)</li>
-      <li>MKWN4101 / MKWU4101 – Pendidikan Agama Islam (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 2 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EKMA4115 – Pengantar Akuntansi (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4159 – Komunikasi Bisnis (BMP Ed. 3) (50 soal)</li>
-      <li>EKSI4205 – Bank dan Lembaga Keuangan Non Bank (BMP Ed. 4) (50 soal)</li>
-      <li>ESPA4111 – Pengantar Ekonomi Mikro (BMP Ed. 3) (50 soal)</li>
-      <li>ESPA4123 – Statistika Ekonomi (BMP Ed. 2) (50 soal)</li>
-      <li>ESPA4314 – Perekonomian Indonesia (BMP Ed. 3) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 3 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>ADBI4201 – Bahasa Inggris Niaga (BMP Ed. 1) (50 soal)</li>
-      <li>EKMA4315 – Akuntansi Biaya (BMP Ed. 4) (50 soal)</li>
-      <li>EKMA4316 – Hukum Bisnis (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4367 – Hubungan Industrial (BMP Ed. 1) (50 soal)</li>
-      <li>EKMA4434 – Sistem Informasi Manajemen (BMP EMBS4321 Ed. 1) (50 soal)</li>
-      <li>ESPA4110 – Pengantar Ekonomi Makro (BMP Ed. 4) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 4 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EKMA4214 – Manajemen Sumber Daya Manusia (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4215 – Manajemen Operasi (BMP EKMA4215 Ed. 3) (50 soal)</li>
-      <li>EKMA4216 – Manajemen Pemasaran (BMP EKMA4216 Ed. 2) (50 soal)</li>
-      <li>EKMA4312 – Ekonomi Manajerial (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4413 – Riset Operasi (BMP Ed. 3) (50 soal)</li>
-      <li>ESPA4227 – Ekonomi Moneter (BMP Ed. 3) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 5 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EKMA4158 – Perilaku Organisasi (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4213 – Manajemen Keuangan (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4366 – Pengembangan SDM (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4369 – Manajemen Operasi Jasa (BMP EMBS4316 Ed. 1) (50 soal)</li>
-      <li>EKMA4414 – Manajemen Strategik (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4567 – Perilaku Konsumen (BMP Ed. 3) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 6 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EKMA4314 – Akuntansi Manajemen (BMP Ed. 4) (50 soal)</li>
-      <li>EKMA4371 – Manajemen Rantai Pasokan (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4476 – Audit SDM (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4478 – Analisis Kasus Bisnis (BMP Ed. 1) (50 soal)</li>
-      <li>EKSI4203 – Teori Portofolio dan Analisis Investasi (BMP Ed. 4) (50 soal)</li>
-      <li>ISIP4216 – Metode Penelitian Sosial (BMP Ed. 1) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 7 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>ADBI4211 – Manajemen Risiko dan Asuransi (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4370 – Kewirausahaan (BMP Ed. 1) (50 soal)</li>
-      <li>EKMA4475 – Pemasaran Strategik (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4565 – Manajemen Perubahan (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4568 – Pemasaran Jasa (BMP Ed. 2) (50 soal)</li>
-    </ul>
-    <p class="text-sm font-semibold text-white pt-2">Semester 8 — disusun dengan merujuk BMP UT</p>
-    <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
-      <li>EKMA4263 – Manajemen Kinerja (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4265 – Manajemen Kualitas (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4311 – Studi Kelayakan Bisnis (BMP Ed. 3) (50 soal)</li>
-      <li>EKMA4473 – Pengembangan Produk (BMP Ed. 2) (50 soal)</li>
-      <li>EKMA4569 – Perencanaan Pemasaran (BMP Ed. 1) (50 soal)</li>
-      <li>EKMA4570 – Penganggaran (BMP Ed. 2) (50 soal)</li>
-    </ul>
+    <h2 class="font-bold text-white" data-i18n="source_title">📚 Sumber soal</h2>
+    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="source_p1">2.350 soal — 47 mata kuliah × 50 soal (Semester 1–6 dan 8 masing-masing 6 mata kuliah; Semester 7 sebanyak 5 mata kuliah), lengkap dengan kunci dan pembahasan.</p>
+    <p class="text-sm text-slate-400 leading-relaxed" data-i18n-html="source_p2">Semester 1 dari Bank Soal Latihan UAS. Semester 2–8 disusun dengan merujuk BMP UT — daftar BMP per mata kuliah dan status verifikasi ada di <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang</button>.</p>
     <p class="text-xs text-slate-400 leading-relaxed" data-verify-chips></p>
-    <p class="text-xs text-slate-400 leading-relaxed">Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini soal latihan, bukan soal UAS resmi.</p>
+    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="source_p3">Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini soal latihan, bukan soal UAS resmi.</p>
   </div>
 </section>
 
@@ -387,15 +261,24 @@ canvas{display:block}
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <span id="exam-timer" class="hidden font-mono text-lg font-bold text-white bg-[#0B0F19] border border-[#232838] rounded-xl px-3 py-2">01:30:00</span>
-        <button type="button" onclick="toggleNavDrawer(true)" class="lg:hidden btn-secondary px-3 py-2 rounded-xl text-xs">▦ Navigasi Soal</button>
-        <button type="button" onclick="copyCurrentExamLink()" class="btn-secondary px-3 py-2 rounded-xl text-xs">🔗 Salin Tautan</button>
-        <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-3 py-2 rounded-xl text-xs">← Bank Soal</button>
+        <button type="button" onclick="toggleNavDrawer(true)" class="lg:hidden btn-secondary px-3 py-2 rounded-xl text-xs" data-i18n="nav_questions_btn">▦ Navigasi Soal</button>
+        <button type="button" onclick="copyCurrentExamLink()" class="btn-secondary px-3 py-2 rounded-xl text-xs" data-i18n="copy_link">🔗 Salin Tautan</button>
+        <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-3 py-2 rounded-xl text-xs" data-i18n="back_to_bank">← Bank Soal</button>
       </div>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button type="button" id="mode-belajar-btn" onclick="setExamMode('belajar')" class="btn-secondary px-4 py-2 rounded-xl text-sm">📖 Mode Belajar</button>
-      <button type="button" id="mode-simulasi-btn" onclick="setExamMode('simulasi')" class="btn-secondary px-4 py-2 rounded-xl text-sm">⏱️ Simulasi UAS • 90 menit</button>
+      <button type="button" id="mode-belajar-btn" onclick="setExamMode('belajar')" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="mode_learn">📖 Mode Belajar</button>
+      <button type="button" id="mode-simulasi-btn" onclick="setExamMode('simulasi')" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="mode_sim">⏱️ Simulasi UAS • 90 menit</button>
       <span id="exam-progress" class="chip self-center"></span>
+    </div>
+    <div id="answer-mode-row" class="flex flex-wrap items-center gap-2">
+      <span class="text-xs text-slate-400" data-i18n="answer_mode_label">Mode jawaban:</span>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0B0F19] border border-[#232838]">
+        <button type="button" id="answer-mode-langsung" onclick="setAnswerMode('langsung')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_instant">Jawaban Langsung</button>
+        <button type="button" id="answer-mode-akhir" onclick="setAnswerMode('akhir')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_end">Jawaban di Akhir</button>
+      </div>
+      <span class="text-xs text-slate-500" data-i18n="answer_mode_note">Jawaban Langsung: koreksi &amp; pembahasan muncul tiap soal. Jawaban di Akhir: hasil &amp; pembahasan muncul setelah Selesai.</span>
+      <span class="text-xs text-slate-500" data-i18n="lang_note">Soal tetap Bahasa Indonesia.</span>
     </div>
   </div>
 
@@ -410,17 +293,19 @@ canvas{display:block}
         <div id="q-options-container" class="space-y-3"></div>
         <div id="q-explanation" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-100 leading-relaxed"></div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <button type="button" id="btn-flag" onclick="toggleFlagCurrentQuestion()" class="btn-secondary px-4 py-2 rounded-xl text-sm">🚩 Tandai Ragu-ragu</button>
+          <button type="button" id="btn-flag" onclick="toggleFlagCurrentQuestion()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="flag">🚩 Tandai Ragu-ragu</button>
           <span class="flex gap-2">
-            <button type="button" onclick="prevQuestion()" class="btn-secondary px-4 py-2 rounded-xl text-sm">← Sebelumnya</button>
-            <button type="button" onclick="nextQuestion()" class="btn-primary px-4 py-2 rounded-xl text-sm">Berikutnya →</button>
+            <button type="button" onclick="prevQuestion()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="prev_question">← Sebelumnya</button>
+            <button type="button" onclick="nextQuestion()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="next_btn">Berikutnya →</button>
+            <button type="button" id="btn-next-answer" onclick="nextQuestion()" class="btn-primary px-4 py-2 rounded-xl text-sm hidden" data-i18n="next_question">Soal Berikutnya →</button>
           </span>
-          <button type="button" id="btn-finish-exam" onclick="finishExamSession()" class="btn-primary px-4 py-2 rounded-xl text-sm">Selesai &amp; Lihat Skor</button>
+          <button type="button" id="btn-finish-exam" onclick="finishExamSession()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="finish_sim">Selesai &amp; Lihat Skor</button>
         </div>
       </div>
       <div id="exam-review" class="hidden exec-card rounded-2xl p-5 sm:p-6 space-y-4">
-        <h2 class="font-bold text-white text-lg">Pembahasan — Jawabanmu vs Kunci</h2>
-        <p class="text-sm text-slate-400">Mode Belajar menampilkan pembahasan langsung setelah menjawab. Mode Simulasi menampilkan pembahasan setelah sesi selesai.</p>
+        <h2 class="font-bold text-white text-lg" data-i18n="review_title">Pembahasan — Jawabanmu vs Kunci</h2>
+        <p id="review-subtitle" class="text-sm text-slate-400" data-i18n="review_subtitle">Pembahasan semua soal di sesi ini.</p>
+        <div id="review-summary" class="space-y-3"></div>
         <div id="review-list" class="space-y-4"></div>
       </div>
     </div>
@@ -428,22 +313,21 @@ canvas{display:block}
     <aside id="nav-panel" class="lg:col-span-4 space-y-4" aria-label="Navigasi Soal">
       <div class="exec-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="font-bold text-white">Navigasi Soal</h2>
-          <button type="button" onclick="toggleNavDrawer(false)" class="lg:hidden btn-secondary px-3 py-1.5 rounded-lg text-xs" aria-label="Tutup Navigasi Soal">✕ Tutup</button>
+          <h2 class="font-bold text-white" data-i18n="nav_questions">Navigasi Soal</h2>
+          <button type="button" id="btn-close-nav" onclick="toggleNavDrawer(false)" class="lg:hidden btn-secondary px-3 py-1.5 rounded-lg text-xs" aria-label="Tutup Navigasi Soal" data-i18n="close_nav">✕ Tutup</button>
         </div>
         <div id="question-palette" class="grid grid-cols-5 gap-2"></div>
         <p id="palette-summary" class="text-xs text-slate-400"></p>
-        <p class="text-xs text-slate-500 leading-relaxed"><span class="text-emerald-400">■</span> Dijawab &nbsp; <span class="text-amber-400">■</span> Ditandai &nbsp; <span class="text-sky-400">■</span> Soal aktif &nbsp; <span class="text-slate-500">■</span> Belum dijawab</p>
-        <button type="button" id="btn-finish-exam-panel" onclick="finishExamSession()" class="btn-primary w-full py-3 rounded-xl text-sm">Selesai &amp; Lihat Skor</button>
-        <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm">Ulangi Soal yang Salah</button>
-        <button type="button" onclick="resetCourseAttempt()" class="btn-danger w-full py-2.5 rounded-xl text-sm">Reset Jawaban Mata Kuliah Ini</button>
+        <p class="text-xs text-slate-500 leading-relaxed" data-i18n-html="legend"><span class="text-emerald-400">■</span> Dijawab &nbsp; <span class="text-amber-400">■</span> Ditandai &nbsp; <span class="text-sky-400">■</span> Soal aktif &nbsp; <span class="text-slate-500">■</span> Belum dijawab</p>
+        <button type="button" id="btn-finish-exam-panel" onclick="finishExamSession()" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="finish_sim">Selesai &amp; Lihat Skor</button>
+        <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="modal_retry">Ulangi Soal yang Salah</button>
+        <button type="button" onclick="resetCourseAttempt()" class="btn-danger w-full py-2.5 rounded-xl text-sm" data-i18n="reset_course">Reset Jawaban Mata Kuliah Ini</button>
       </div>
       <div class="exec-card rounded-2xl p-5 space-y-2">
-        <h2 class="font-bold text-white text-sm">Cara mengerjakan</h2>
+        <h2 class="font-bold text-white text-sm" data-i18n="howto_title">Cara mengerjakan</h2>
         <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
-          <li>Tombol keyboard: <span class="font-mono text-slate-200">A / B / C / D</span> untuk menjawab, <span class="font-mono text-slate-200">← →</span> untuk pindah soal.</li>
-          <li>Mode Simulasi: timer 90 menit, waktu habis = sesi otomatis selesai.</li>
-          <li>Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A.</li>
+          <li data-i18n-html="howto_li1">Keyboard: <span class="font-mono text-slate-200">A / B / C / D</span> menjawab, <span class="font-mono text-slate-200">← →</span> pindah soal.</li>
+          <li data-i18n="howto_li2">Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.</li>
         </ul>
       </div>
     </aside>
@@ -454,95 +338,92 @@ canvas{display:block}
 <section id="view-profil" class="page-view space-y-6">
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
-      <h1 class="text-3xl font-bold text-white">Profil</h1>
-      <p class="text-sm text-slate-400 mt-1">Ringkasan aktivitas dan capaian belajarmu.</p>
+      <h1 class="text-3xl font-bold text-white" data-i18n="nav_profile">Profil</h1>
+      <p class="text-sm text-slate-400 mt-1" data-i18n="profile_sub">Ringkasan aktivitas dan capaian belajarmu.</p>
     </div>
     <div id="profile-avatar" class="profile-avatar" aria-label="Foto profil">—</div>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-start">
     <div class="lg:col-span-4 exec-card rounded-2xl p-6 space-y-4">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Data Mahasiswa</p>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="profile_data">Data Mahasiswa</p>
       <h2 id="profile-name" class="text-2xl font-bold text-white">—</h2>
       <dl class="space-y-2.5 text-sm">
         <div class="flex items-center justify-between gap-3 border-b border-[#232838] pb-2"><dt class="text-slate-400 shrink-0">NIM</dt><dd id="profile-nim" class="font-mono text-white text-right break-all min-w-0">—</dd></div>
-        <div class="flex items-center justify-between gap-3 border-b border-[#232838] pb-2"><dt class="text-slate-400 shrink-0">Program Studi</dt><dd id="profile-prodi" class="text-white text-right min-w-0 break-words">—</dd></div>
-        <div class="flex items-center justify-between gap-3 border-b border-[#232838] pb-2"><dt class="text-slate-400 shrink-0">Fakultas</dt><dd id="profile-fakultas" class="text-white text-right min-w-0 break-words">—</dd></div>
-        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400 shrink-0">Email</dt><dd id="profile-email" class="text-white text-right break-all min-w-0">—</dd></div>
+        <div class="flex items-center justify-between gap-3 border-b border-[#232838] pb-2"><dt class="text-slate-400 shrink-0" data-i18n="label_prodi">Program Studi</dt><dd id="profile-prodi" class="text-white text-right min-w-0 break-words">—</dd></div>
+        <div class="flex items-center justify-between gap-3 border-b border-[#232838] pb-2"><dt class="text-slate-400 shrink-0" data-i18n="label_faculty">Fakultas</dt><dd id="profile-fakultas" class="text-white text-right min-w-0 break-words">—</dd></div>
+        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400 shrink-0" data-i18n="label_email">Email</dt><dd id="profile-email" class="text-white text-right break-all min-w-0">—</dd></div>
       </dl>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="toggleProfileEdit()" class="btn-secondary px-4 py-2 rounded-xl text-sm">Edit Profil</button>
-        <button type="button" onclick="document.getElementById('avatar-input').click()" class="btn-secondary px-4 py-2 rounded-xl text-sm">Ubah Foto</button>
+        <button type="button" onclick="toggleProfileEdit()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="edit_profile">Edit Profil</button>
+        <button type="button" onclick="document.getElementById('avatar-input').click()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="change_photo">Ubah Foto</button>
       </div>
       <input id="avatar-input" type="file" accept="image/jpeg,image/png" class="hidden" onchange="onAvatarSelected(event)" />
-      <p class="text-xs text-slate-500">Foto tersimpan di perangkat ini.</p>
+      <p class="text-xs text-slate-500" data-i18n="photo_saved_local">Foto tersimpan di perangkat ini.</p>
       <form id="profile-edit-form" class="hidden space-y-3" onsubmit="saveProfileEdit(event)">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="edit-name" type="text" placeholder="Nama lengkap" class="px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white" />
+          <input id="edit-name" type="text" data-i18n-ph="label_full_name" placeholder="Nama lengkap" class="px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white" />
           <input id="edit-nim" type="text" placeholder="NIM" class="px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm font-mono text-white" />
         </div>
         <select id="edit-prodi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-[#232838] text-sm text-white">
-          <option value="" selected disabled hidden>Pilih program studi</option><option>FEB — Manajemen</option><option>MKU / Umum</option>
+          <option value="" selected disabled hidden data-i18n="select_prodi_ph">Pilih program studi</option><option>FEB — Manajemen &amp; Bisnis</option><option>MKU / Umum</option>
         </select>
-        <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl text-sm">Simpan Profil</button>
+        <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl text-sm" data-i18n="save_profile">Simpan Profil</button>
       </form>
     </div>
     <div class="lg:col-span-3 space-y-5">
       <div class="exec-card rounded-2xl p-6">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rata-rata skor terbaik</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="avg_best">Rata-rata skor terbaik</p>
         <p class="text-5xl font-extrabold text-blue-500 mt-2"><span id="profile-avg-value">—</span></p>
-        <p class="text-xs text-slate-400 mt-2">Skor rata-rata keseluruhan</p>
         <p id="profile-avg-note" class="text-xs text-slate-500 mt-1">Belum ada data</p>
       </div>
       <div class="exec-card rounded-2xl p-6">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Laporan Progres</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="progress_report">Laporan Progres</p>
         <div id="profile-chart" class="mt-3"></div>
         <p id="profile-chart-note" class="text-xs text-slate-400 mt-2">Belum ada data</p>
       </div>
     </div>
     <div class="lg:col-span-5 exec-card rounded-2xl p-6">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Progres per Mata Kuliah</p>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="profile_courses">Progres per Mata Kuliah</p>
       <div id="profile-courses" class="space-y-4 mt-4"></div>
     </div>
   </div>
-  <div id="profile-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  <div id="profile-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
   <div class="flex flex-wrap gap-2">
-    <button type="button" onclick="exportProgressReport()" class="btn-secondary px-4 py-2.5 rounded-xl text-sm">Unduh Laporan Progres (.txt)</button>
-    <button type="button" onclick="handleLogout()" class="btn-danger px-4 py-2.5 rounded-xl text-sm">Keluar</button>
+    <button type="button" onclick="exportProgressReport()" class="btn-secondary px-4 py-2.5 rounded-xl text-sm" data-i18n="download_report">Unduh Laporan Progres (.txt)</button>
+    <button type="button" onclick="handleLogout()" class="btn-danger px-4 py-2.5 rounded-xl text-sm" data-i18n="logout">Keluar</button>
   </div>
 </section>
 
 <!-- ================= VIEW: TENTANG ================= -->
 <section id="view-developer" class="page-view space-y-8">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="max-w-3xl">
     <div class="exec-card rounded-2xl p-6 space-y-3">
-      <h1 class="text-2xl font-bold text-white">Tentang MyUAS / UJIANKU</h1>
-      <p class="text-sm text-slate-400 leading-relaxed">MyUAS adalah platform latihan soal UAS yang berdiri sendiri. Di sini kamu bisa berlatih soal per mata kuliah, mengikuti simulasi UAS 90 menit dengan timer, dan melihat skor beserta pembahasannya. MyUAS berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka; dibuat untuk membantu mahasiswa berlatih soal UAS.</p>
+      <h1 class="text-2xl font-bold text-white" data-i18n="about_title">Tentang UJIANKU</h1>
+      <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about_intro">UJIANKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.</p>
       <ul class="text-sm text-slate-300 space-y-1.5 list-disc pl-5">
         <li data-verify-total></li>
-        <li>Semester 1 — Sumber soal: Bank Soal Latihan UAS — 300 soal dari 6 mata kuliah (masing-masing 50 soal), lengkap dengan kunci dan pembahasan yang tertulis di dokumen.</li>
+        <li data-i18n-html="about_sem1">Semester 1 — 300 soal • 6 mata kuliah • Bank Soal Latihan UAS.</li>
         <li data-verify-status="Semester 1"></li>
-        <li>Semester 2 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.</li>
+        <li data-i18n-html="about_sem2">Semester 2 — 300 soal • 6 mata kuliah • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.</li>
         <li data-verify-status="Semester 2"></li>
-        <li>Semester 3 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1 (untuk EKMA4434), ESPA4110 Ed. 4.</li>
+        <li data-i18n-html="about_sem3">Semester 3 — 300 soal • 6 mata kuliah • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1 (untuk EKMA4434), ESPA4110 Ed. 4.</li>
         <li data-verify-status="Semester 3"></li>
-        <li>Semester 4 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.</li>
+        <li data-i18n-html="about_sem4">Semester 4 — 300 soal • 6 mata kuliah • BMP: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.</li>
         <li data-verify-status="Semester 4"></li>
-        <li>Semester 5 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1 (untuk EKMA4369), EKMA4414 Ed. 3, EKMA4567 Ed. 3.</li>
+        <li data-i18n-html="about_sem5">Semester 5 — 300 soal • 6 mata kuliah • BMP: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1 (untuk EKMA4369), EKMA4414 Ed. 3, EKMA4567 Ed. 3.</li>
         <li data-verify-status="Semester 5"></li>
-        <li>Semester 6 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.</li>
+        <li data-i18n-html="about_sem6">Semester 6 — 300 soal • 6 mata kuliah • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.</li>
         <li data-verify-status="Semester 6"></li>
-        <li>Semester 7 — Sumber soal: 250 soal dari 5 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.</li>
+        <li data-i18n-html="about_sem7">Semester 7 — 250 soal • 5 mata kuliah • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.</li>
         <li data-verify-status="Semester 7"></li>
-        <li>Semester 8 — Sumber soal: 300 soal dari 6 mata kuliah (masing-masing 50 soal), disusun dengan merujuk BMP UT: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.</li>
+        <li data-i18n-html="about_sem8">Semester 8 — 300 soal • 6 mata kuliah • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.</li>
         <li data-verify-status="Semester 8"></li>
-        <li>MyUAS berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.</li>
+        <li data-i18n="about_standalone">UJIANKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.</li>
       </ul>
-    </div>
-    <div class="exec-card rounded-2xl p-6 space-y-3">
-      <h2 class="font-bold text-white">Progres &amp; akun</h2>
+      <h2 class="font-bold text-white pt-4 mt-1 border-t border-[#232838]" data-i18n="about_progress_title">Progres &amp; akun</h2>
       <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
-        <li>Masuk dengan Google untuk menyimpan progres latihanmu dan membukanya di perangkat lain. Tanpa login Google, progres hanya tersimpan di perangkat ini.</li>
-        <li>Foto profil yang kamu unggah hanya tersimpan di perangkat ini.</li>
+        <li data-i18n="about_progress_li1">Masuk dengan Google agar progres tersimpan di semua perangkat. Tanpa Google, progres hanya di perangkat ini.</li>
+        <li data-i18n="about_progress_li2">Foto profil yang kamu unggah hanya tersimpan di perangkat ini.</li>
       </ul>
     </div>
   </div>
@@ -551,8 +432,8 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span>UJIANKU (MyUAS) — Platform Latihan Soal UAS • v12</span>
-    <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button></span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v14</span>
+    <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
 
@@ -564,11 +445,11 @@ canvas{display:block}
     <p id="modal-score-value" class="text-4xl font-extrabold text-white font-display"></p>
     <p id="modal-score-detail" class="text-sm text-slate-400"></p>
     <p id="modal-time-detail" class="text-sm text-slate-400"></p>
-    <p class="text-xs text-slate-500">Skala ini hanya panduan latihan MyUAS, bukan nilai resmi.</p>
+    <p class="text-xs text-slate-500" data-i18n="modal_scale_note">Skala ini hanya panduan latihan UJIANKU, bukan nilai resmi.</p>
     <div class="flex flex-col gap-2">
-      <button type="button" onclick="showReviewFromModal()" class="btn-primary w-full py-3 rounded-xl text-sm">Lihat Pembahasan</button>
-      <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm">Ulangi Soal yang Salah</button>
-      <button type="button" onclick="closeScoreModal()" class="btn-secondary w-full py-2.5 rounded-xl text-sm">Tutup</button>
+      <button type="button" onclick="showReviewFromModal()" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="modal_review">Lihat Pembahasan</button>
+      <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="modal_retry">Ulangi Soal yang Salah</button>
+      <button type="button" onclick="closeScoreModal()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="close">Tutup</button>
     </div>
   </div>
 </div>
@@ -580,7 +461,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v12 — v11 + verifikasi ulang BMP (45 kunci diperbaiki, 15 soal diganti), kunci Semester 1 diseimbangkan, UI/teks dirapikan (total 2350 soal, 47 mata kuliah), satu definisi per fungsi
+   UJIANKU v14 — v13 + dua mode jawaban di Latihan (Jawaban Langsung / Jawaban di Akhir, default Akhir), tombol Back dengan riwayat tampilan internal + konfirmasi keluar simulasi, dan ganti bahasa (Indonesia/Korea/Jepang/Mandarin, kamus i18n di dalam file, soal tetap Bahasa Indonesia). Soal, kunci, dan angka verifikasi TIDAK berubah (total 2350 soal, 47 mata kuliah).
    Data soal: 2350 soal — 300 Semester 1 dari bank-soal-nyata.json (6 mata kuliah x 50, kunci diseimbangkan v12)
    + 300 Semester 2 dari bank-soal-semester2.json (6 mata kuliah x 50, sudah diperbaiki pasca-verifikasi BMP)
    + 1.750 Semester 3-8 dari bank-soal-semester3-8.json (35 mata kuliah x 50, 45 kunci diperbaiki + 15 soal diganti v12).
@@ -628,32 +509,914 @@ COURSES_DATA.forEach(c => { c.totalSoal = c.seeds.length; const _nums = (c.seeds
    konstanta ini — jangan hardcode angka verifikasi di tempat lain. */
 const VERIFIED = { 'Semester 1': 163, 'Semester 2': 102, 'Semester 3': 158, 'Semester 4': 148, 'Semester 5': 97, 'Semester 6': 154, 'Semester 7': 124, 'Semester 8': 183 };
 const VERIFIED_TOTAL = Object.values(VERIFIED).reduce((n, v) => n + v, 0);
+/* ---------- i18n (v14) ----------
+   Kamus antarmuka: Indonesia (id, default), Korea (ko), Jepang (ja),
+   Mandarin (zh). Semua string UI dirender lewat t(key); data (nama/kode
+   mata kuliah, isi soal, opsi, pembahasan, kode BMP, "Semester N", NIM,
+   nama fakultas turunan prodi) tetap Bahasa Indonesia. Pilihan bahasa
+   disimpan di localStorage key ujianku_lang. Tanpa layanan translate
+   eksternal / CDN. */
+const I18N = {
+ "id": {
+  "page_title": "UJIANKU — Platform Latihan Soal UAS",
+  "nav_home": "Beranda",
+  "nav_bank": "Bank Soal",
+  "nav_profile": "Profil",
+  "nav_about": "Tentang",
+  "back": "← Kembali",
+  "login": "Masuk",
+  "logout": "Keluar",
+  "close": "Tutup",
+  "all": "Semua",
+  "practice": "Latihan",
+  "language": "Bahasa",
+  "lang_note": "Soal tetap Bahasa Indonesia.",
+  "toast_lang_changed": "Bahasa diubah ke {lang}.",
+  "auth_chip": "LATIHAN UAS • SEMESTER 1–8",
+  "auth_welcome": "Selamat datang kembali",
+  "auth_create": "Buat akun baru",
+  "auth_intro": "Masuk untuk menyimpan progres di semua perangkat. Kamu bisa masuk dengan NIM atau dengan Google.",
+  "auth_whats_inside": "Yang ada di platform ini",
+  "stat_courses": "Mata kuliah",
+  "stat_questions": "Soal latihan",
+  "stat_sim": "Simulasi UAS",
+  "minutes": " menit",
+  "auth_courses_note": "47 mata kuliah Manajemen S1, Semester 1–8 — daftar lengkap ada di <button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">Bank Soal</button>.",
+  "tab_register": "Daftar Baru",
+  "label_full_name": "Nama lengkap",
+  "label_prodi": "Program Studi",
+  "select_prodi_ph": "Pilih program studi",
+  "nim_ph": "Masukkan NIM Anda",
+  "label_password": "Kata Sandi",
+  "forgot_password": "Lupa kata sandi?",
+  "password_ph": "Minimal 6 karakter",
+  "submit_register": "Buat Akun",
+  "or_continue": "atau lanjutkan dengan",
+  "continue_google": "Lanjutkan dengan Google",
+  "err_pw_short": "Kata sandi minimal 6 karakter.",
+  "err_name_nim": "Nama dan NIM wajib diisi untuk daftar.",
+  "err_nim_exists": "NIM ini sudah terdaftar di perangkat ini. Coba masuk.",
+  "err_login_fail": "Akun tidak ditemukan di perangkat ini, atau kata sandi salah. Coba Daftar Baru.",
+  "toast_account_created": "Akun dibuat. Selamat datang, {name}!",
+  "toast_welcome_back": "Selamat datang kembali, {name}!",
+  "toast_google_unavailable": "Login Google belum tersedia — coba lagi nanti atau masuk dengan NIM.",
+  "toast_google_fail": "Login Google gagal. Periksa koneksi, lalu coba lagi.",
+  "toast_forgot": "Reset kata sandi belum tersedia. Daftar akun baru jika kamu lupa kata sandinya.",
+  "toast_logout_google": "Kamu sudah keluar. Progresmu tersimpan di akunmu.",
+  "toast_logout": "Kamu sudah keluar.",
+  "toast_google_complete_profile": "Login Google berhasil. Lengkapi nama dan NIM kamu di halaman Profil.",
+  "toast_login_first": "Masuk dulu untuk membuka {page}.",
+  "toast_login_first_practice": "Masuk dulu untuk mulai latihan.",
+  "toast_start_login": "Masuk dulu, lalu pilih mata kuliah untuk latihan.",
+  "hero_chip": "LATIHAN SOAL UAS",
+  "hero_title": "Latihan Soal UAS per Mata Kuliah, Semester 1–8.",
+  "hero_sub": "Latihan per mata kuliah, simulasi UAS 90 menit, skor dan pembahasan — tanpa instalasi.",
+  "cta_start": "Mulai Latihan →",
+  "cta_bank": "Lihat Bank Soal",
+  "cta_login_note": "Perlu masuk dulu — gratis, pakai NIM atau Google.",
+  "section_bank_sem": "Bank Soal per Semester",
+  "featured_title": "Mata Kuliah Pilihan",
+  "all_courses": "Semua Mata Kuliah →",
+  "step1_title": "1. Pilih mata kuliah",
+  "step1_text": "Cari berdasarkan kode, prodi, atau semester di Bank Soal.",
+  "step2_title": "2. Belajar atau Simulasi",
+  "step2_text": "Belajar: pembahasan langsung. Simulasi: timer 90 menit, pembahasan setelah selesai.",
+  "step3_title": "3. Lihat skor & ulangi yang salah",
+  "step3_text": "Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.",
+  "d3_cap": "🎓 Topi Wisuda • 6 Mata Kuliah",
+  "d3_fallback": "Visual 3D tidak tersedia di perangkat ini.<br/><span class=\"text-slate-500\">Latihan dan simulasi tetap berfungsi penuh.</span>",
+  "d3_hint": "🖱️ Seret untuk memutar • Ketuk titik warna",
+  "d3_pulse": "Denyut",
+  "d3_explode": "Sebar",
+  "d3_reset": "Atur Ulang",
+  "toast_3d_inactive": "Visual 3D belum aktif.",
+  "toast_explode_on": "Mode Sebar aktif.",
+  "toast_explode_off": "Mode Sebar mati.",
+  "bank_title": "Bank Soal per Semester & Prodi",
+  "bank_sub": "Pilih mata kuliah untuk latihan atau simulasi — 50 soal per mata kuliah, tidak digandakan. Semester 1 dari Bank Soal Latihan UAS; Semester 2–8 merujuk BMP UT.",
+  "filter_prodi": "Prodi:",
+  "filter_sem": "Semester:",
+  "catalog_count": "{n} mata kuliah ditemukan • {total} soal tersedia.",
+  "catalog_empty": "Tidak ada mata kuliah yang cocok. Coba kata kunci atau filter lain.",
+  "source_title": "📚 Sumber soal",
+  "source_p1": "2.350 soal — 47 mata kuliah × 50 soal (Semester 1–6 dan 8 masing-masing 6 mata kuliah; Semester 7 sebanyak 5 mata kuliah), lengkap dengan kunci dan pembahasan.",
+  "source_p2": "Semester 1 dari Bank Soal Latihan UAS. Semester 2–8 disusun dengan merujuk BMP UT — daftar BMP per mata kuliah dan status verifikasi ada di <button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">Tentang</button>.",
+  "source_p3": "Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini soal latihan, bukan soal UAS resmi.",
+  "card_bank_soal": "Bank Soal • {n} soal",
+  "card_best": "Skor terbaik: {pct}%",
+  "card_answered": "{a} dari {t} soal dijawab",
+  "card_learn": "Belajar",
+  "card_sim": "Simulasi",
+  "verify_chip": "{sem} • {v}/{total} terverifikasi BMP UT",
+  "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {u} belum terverifikasi.",
+  "verify_total": "Total — {v} dari {all} soal terdukung isi BMP UT; {u} belum terverifikasi.",
+  "footer_verified": "{all} soal • {v} terverifikasi BMP UT • {u} belum terverifikasi",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v14",
+  "about_questions": "Tentang soal",
+  "nav_questions": "Navigasi Soal",
+  "nav_questions_btn": "▦ Navigasi Soal",
+  "copy_link": "🔗 Salin Tautan",
+  "back_to_bank": "← Bank Soal",
+  "mode_learn": "📖 Mode Belajar",
+  "mode_sim": "⏱️ Simulasi UAS • 90 menit",
+  "mode_learn_badge": "Mode Belajar • Pembahasan langsung setelah menjawab.",
+  "mode_sim_badge": "Simulasi UAS • 90 menit • Pembahasan setelah selesai.",
+  "answer_mode_label": "Mode jawaban:",
+  "answer_mode_instant": "Jawaban Langsung",
+  "answer_mode_end": "Jawaban di Akhir",
+  "answer_mode_note": "Jawaban Langsung: koreksi & pembahasan muncul tiap soal. Jawaban di Akhir: hasil & pembahasan muncul setelah Selesai.",
+  "next_btn": "Berikutnya →",
+  "next_question": "Soal Berikutnya →",
+  "prev_question": "← Sebelumnya",
+  "finish_sim": "Selesai & Lihat Skor",
+  "finish_learn": "Lihat Hasil & Pembahasan",
+  "flag": "🚩 Tandai Ragu-ragu",
+  "flagged": "🚩 Ditandai — Klik untuk Batal",
+  "close_nav": "✕ Tutup",
+  "legend": "<span class=\"text-emerald-400\">■</span> Dijawab &nbsp; <span class=\"text-amber-400\">■</span> Ditandai &nbsp; <span class=\"text-sky-400\">■</span> Soal aktif &nbsp; <span class=\"text-slate-500\">■</span> Belum dijawab",
+  "howto_title": "Cara mengerjakan",
+  "howto_li1": "Keyboard: <span class=\"font-mono text-slate-200\">A / B / C / D</span> menjawab, <span class=\"font-mono text-slate-200\">← →</span> pindah soal.",
+  "howto_li2": "Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.",
+  "review_title": "Pembahasan — Jawabanmu vs Kunci",
+  "review_subtitle": "Pembahasan semua soal di sesi ini.",
+  "review_subtitle_wrong": "Soal yang salah di sesi ini — jawabanmu vs kunci dan pembahasan.",
+  "review_summary": "{c} benar dari {t} soal • {w} salah",
+  "review_all_correct": "Semua jawaban benar. Bagus sekali!",
+  "explanation_label": "Pembahasan:",
+  "answer_correct": "✓ Jawabanmu benar.",
+  "answer_wrong": "✗ Jawabanmu {a}. Kunci: {k}.",
+  "your_answer": "Jawabanmu:",
+  "not_answered": "Belum dijawab",
+  "key_label": "Kunci:",
+  "q_label": "Soal {i} • {modul}",
+  "q_number": "Soal {i} dari {t}",
+  "exam_progress": "Soal {i} / {t} • Dijawab {a} • Ditandai {f}",
+  "palette_summary": "Dijawab {a} • Ditandai {f} • Belum dijawab {u} dari {t} soal",
+  "no_questions": "Belum ada soal untuk mata kuliah ini.",
+  "toast_last": "Ini soal terakhir — klik Selesai untuk mengakhiri sesi.",
+  "toast_time_up": "Waktu simulasi habis. Sesi diselesaikan otomatis.",
+  "toast_no_wrong": "Tidak ada soal yang salah di sesi ini.",
+  "toast_retry": "Mode ulangi: {n} soal yang salah.",
+  "toast_reset": "Jawaban untuk mata kuliah ini sudah direset.",
+  "confirm_reset": "Reset semua jawaban, tanda, dan sesi untuk {title}? Skor terbaik tetap tersimpan.",
+  "confirm_switch_answer_mode": "Ganti mode jawaban? Latihan ini akan diulang dari soal 1 dan jawaban yang sudah ada akan dihapus.",
+  "toast_answer_mode": "Mode jawaban diubah. Latihan diulang dari soal 1.",
+  "confirm_exit_sim": "Keluar dari simulasi? Progres akan hilang.",
+  "toast_link_copied": "Tautan latihan {code} disalin.",
+  "toast_link_copied_generic": "Tautan berhasil disalin.",
+  "toast_link_fail": "Gagal menyalin tautan.",
+  "grade_excellent": "Sangat Siap",
+  "grade_ready": "Siap",
+  "grade_practice": "Perlu Latihan",
+  "grade_study": "Perlu Belajar Lagi",
+  "modal_score_detail": "{c} benar dari {t} soal • {w} salah • {u} belum dijawab",
+  "modal_time_learn": "Mode Belajar — tanpa batas waktu.",
+  "modal_time_sim": "Waktu simulasi terpakai: {elapsed} dari 01:30:00.",
+  "modal_scale_note": "Skala ini hanya panduan latihan UJIANKU, bukan nilai resmi.",
+  "modal_review": "Lihat Pembahasan",
+  "modal_retry": "Ulangi Soal yang Salah",
+  "reset_course": "Reset Jawaban Mata Kuliah Ini",
+  "profile_sub": "Ringkasan aktivitas dan capaian belajarmu.",
+  "profile_data": "Data Mahasiswa",
+  "label_faculty": "Fakultas",
+  "label_email": "Email",
+  "edit_profile": "Edit Profil",
+  "change_photo": "Ubah Foto",
+  "photo_saved_local": "Foto tersimpan di perangkat ini.",
+  "save_profile": "Simpan Profil",
+  "avg_best": "Rata-rata skor terbaik",
+  "no_data": "Belum ada data",
+  "avg_note": "Dari {n} mata kuliah yang sudah dikerjakan",
+  "progress_report": "Laporan Progres",
+  "chart_note": "Riwayat skor dari {n} sesi yang diselesaikan.",
+  "chart_note_empty": "Belum ada data — selesaikan satu sesi untuk melihat grafik.",
+  "stat_courses_done": "Mata kuliah dikerjakan",
+  "stat_answered": "Soal dijawab",
+  "stat_correct": "Jawaban benar",
+  "profile_courses": "Progres per Mata Kuliah",
+  "course_answered_best": "{a}/{t} dijawab • Skor terbaik: {best}",
+  "continue": "Lanjutkan",
+  "download_report": "Unduh Laporan Progres (.txt)",
+  "toast_photo_type": "Pilih foto JPG atau PNG.",
+  "toast_photo_big": "Foto terlalu besar (maksimal 500 KB).",
+  "toast_photo_updated": "Foto profil diperbarui. Foto tersimpan di perangkat ini.",
+  "toast_photo_save_fail": "Foto gagal disimpan di perangkat ini.",
+  "toast_photo_read_fail": "Foto gagal dibaca.",
+  "toast_profile_saved": "Profil berhasil diperbarui.",
+  "toast_report_downloaded": "Laporan progres latihan berhasil diunduh.",
+  "report_title": "LAPORAN PROGRES LATIHAN UAS — UJIANKU (MyUAS)",
+  "report_name": "Nama:",
+  "report_prodi": "Prodi:",
+  "report_course_line": "{code} — {title}: {a}/{t} dijawab, skor terbaik {best}",
+  "report_sem_note": "{sem}: {total} soal, {v} terdukung isi BMP UT, {u} belum terverifikasi terhadap BMP",
+  "report_note": "Catatan: 2.350 soal — {parts} — verifikasi masih berjalan.",
+  "chart_aria": "Grafik riwayat skor",
+  "about_title": "Tentang UJIANKU",
+  "about_intro": "UJIANKU (MyUAS) adalah platform latihan soal UAS yang berdiri sendiri. Berlatih per mata kuliah, simulasi UAS 90 menit, lalu lihat skor dan pembahasan.",
+  "about_sem1": "Semester 1 — 300 soal • 6 mata kuliah • Bank Soal Latihan UAS.",
+  "about_sem2": "Semester 2 — 300 soal • 6 mata kuliah • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
+  "about_sem3": "Semester 3 — 300 soal • 6 mata kuliah • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1 (untuk EKMA4434), ESPA4110 Ed. 4.",
+  "about_sem4": "Semester 4 — 300 soal • 6 mata kuliah • BMP: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.",
+  "about_sem5": "Semester 5 — 300 soal • 6 mata kuliah • BMP: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1 (untuk EKMA4369), EKMA4414 Ed. 3, EKMA4567 Ed. 3.",
+  "about_sem6": "Semester 6 — 300 soal • 6 mata kuliah • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
+  "about_sem7": "Semester 7 — 250 soal • 5 mata kuliah • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
+  "about_sem8": "Semester 8 — 300 soal • 6 mata kuliah • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
+  "about_standalone": "UJIANKU berdiri sendiri dan tidak berafiliasi dengan Universitas Terbuka, dan bukan pengganti Bahan Ajar (BMP). Soal di sini adalah soal latihan, bukan soal UAS resmi.",
+  "about_progress_title": "Progres & akun",
+  "about_progress_li1": "Masuk dengan Google agar progres tersimpan di semua perangkat. Tanpa Google, progres hanya di perangkat ini.",
+  "about_progress_li2": "Foto profil yang kamu unggah hanya tersimpan di perangkat ini.",
+  "search_courses_ph": "Cari kode atau nama mata kuliah"
+ },
+ "ko": {
+  "page_title": "UJIANKU — UAS 연습 문제 플랫폼",
+  "nav_home": "홈",
+  "nav_bank": "문제은행",
+  "nav_profile": "프로필",
+  "nav_about": "소개",
+  "back": "← 뒤로",
+  "login": "로그인",
+  "logout": "로그아웃",
+  "close": "닫기",
+  "all": "전체",
+  "practice": "연습",
+  "language": "언어",
+  "lang_note": "문제는 인도네시아어로 유지됩니다.",
+  "toast_lang_changed": "언어를 {lang}로 변경했습니다.",
+  "auth_chip": "UAS 연습 • 1–8학기",
+  "auth_welcome": "다시 오신 것을 환영합니다",
+  "auth_create": "새 계정 만들기",
+  "auth_intro": "모든 기기에서 학습 진도를 저장하려면 로그인하세요. 학번(NIM) 또는 Google로 로그인할 수 있습니다.",
+  "auth_whats_inside": "이 플랫폼의 내용",
+  "stat_courses": "과목",
+  "stat_questions": "연습 문제",
+  "stat_sim": "UAS 모의고사",
+  "minutes": "분",
+  "auth_courses_note": "경영학 S1 1–8학기 과목 47개 — 전체 목록은 <button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">문제은행</button>에서 확인하세요.",
+  "tab_register": "회원가입",
+  "label_full_name": "이름",
+  "label_prodi": "전공",
+  "select_prodi_ph": "전공 선택",
+  "nim_ph": "학번을 입력하세요",
+  "label_password": "비밀번호",
+  "forgot_password": "비밀번호를 잊으셨나요?",
+  "password_ph": "최소 6자",
+  "submit_register": "계정 만들기",
+  "or_continue": "또는 다음으로 계속",
+  "continue_google": "Google로 계속하기",
+  "err_pw_short": "비밀번호는 최소 6자여야 합니다.",
+  "err_name_nim": "가입하려면 이름과 학번이 필요합니다.",
+  "err_nim_exists": "이 학번은 이 기기에 이미 등록되어 있습니다. 로그인을 시도해 보세요.",
+  "err_login_fail": "이 기기에 계정이 없거나 비밀번호가 틀렸습니다. 신규 등록을 시도해 보세요.",
+  "toast_account_created": "계정이 생성되었습니다. 환영합니다, {name}님!",
+  "toast_welcome_back": "다시 오신 것을 환영합니다, {name}님!",
+  "toast_google_unavailable": "Google 로그인을 아직 사용할 수 없습니다. 나중에 다시 시도하거나 학번으로 로그인하세요.",
+  "toast_google_fail": "Google 로그인에 실패했습니다. 연결을 확인한 후 다시 시도하세요.",
+  "toast_forgot": "비밀번호 재설정이 아직 제공되지 않습니다. 비밀번호를 잊으셨다면 새 계정을 만드세요.",
+  "toast_logout_google": "로그아웃했습니다. 학습 진도는 계정에 저장되어 있습니다.",
+  "toast_logout": "로그아웃했습니다.",
+  "toast_google_complete_profile": "Google 로그인에 성공했습니다. 프로필 페이지에서 이름과 학번을 입력해 주세요.",
+  "toast_login_first": "{page}을(를) 열려면 먼저 로그인하세요.",
+  "toast_login_first_practice": "연습을 시작하려면 먼저 로그인하세요.",
+  "toast_start_login": "먼저 로그인한 후 연습할 과목을 선택하세요.",
+  "hero_chip": "UAS 연습 문제",
+  "hero_title": "과목별 UAS 연습 문제, 1–8학기.",
+  "hero_sub": "과목별 연습, 90분 UAS 모의고사, 점수와 해설 — 설치가 필요 없습니다.",
+  "cta_start": "연습 시작 →",
+  "cta_bank": "문제은행 보기",
+  "cta_login_note": "먼저 로그인해야 합니다 — 무료이며, 학번 또는 Google로 로그인합니다.",
+  "section_bank_sem": "학기별 문제은행",
+  "featured_title": "추천 과목",
+  "all_courses": "모든 과목 →",
+  "step1_title": "1. 과목 선택",
+  "step1_text": "문제은행에서 코드, 전공 또는 학기로 검색하세요.",
+  "step2_title": "2. 학습 또는 모의고사",
+  "step2_text": "학습: 바로 해설을 봅니다. 모의고사: 90분 타이머, 종료 후 해설을 봅니다.",
+  "step3_title": "3. 점수 확인 및 틀린 문제 다시 풀기",
+  "step3_text": "과목별 최고 점수가 저장됩니다. 프로필이나 점수 창에서 틀린 문제를 다시 풀 수 있습니다.",
+  "d3_cap": "🎓 졸업 모자 • 6개 과목",
+  "d3_fallback": "이 기기에서는 3D 화면을 사용할 수 없습니다.<br/><span class=\"text-slate-500\">연습과 모의고사는 정상적으로 이용할 수 있습니다.</span>",
+  "d3_hint": "🖱️ 드래그하여 회전 • 색 점을 탭",
+  "d3_pulse": "맥동",
+  "d3_explode": "펼치기",
+  "d3_reset": "초기화",
+  "toast_3d_inactive": "3D 화면이 아직 활성화되지 않았습니다.",
+  "toast_explode_on": "펼치기 모드가 켜졌습니다.",
+  "toast_explode_off": "펼치기 모드가 꺼졌습니다.",
+  "bank_title": "학기 및 전공별 문제은행",
+  "bank_sub": "연습 또는 모의고사를 할 과목을 선택하세요 — 과목당 50문항, 중복 없음. 1학기는 UAS 연습 문제은행에서, 2–8학기는 UT BMP를 참조합니다.",
+  "filter_prodi": "전공:",
+  "filter_sem": "학기:",
+  "catalog_count": "과목 {n}개 찾음 • 문제 {total}개 이용 가능.",
+  "catalog_empty": "일치하는 과목이 없습니다. 다른 검색어나 필터를 시도해 보세요.",
+  "source_title": "📚 문제 출처",
+  "source_p1": "2,350문항 — 47개 과목 × 50문항(1–6학기와 8학기는 각 6개 과목, 7학기는 5개 과목), 정답과 해설 포함.",
+  "source_p2": "1학기는 UAS 연습 문제은행에서 가져왔습니다. 2–8학기는 UT의 BMP를 참조하여 구성했습니다 — 과목별 BMP 목록과 검증 상태는 <button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">소개</button>에서 확인할 수 있습니다.",
+  "source_p3": "답안 선택지는 세션마다 섞이므로 정답이 항상 A는 아닙니다. 이것은 연습 문제이며 공식 UAS 문제가 아닙니다.",
+  "card_bank_soal": "문제은행 • {n}문항",
+  "card_best": "최고 점수: {pct}%",
+  "card_answered": "{t}문항 중 {a}문항 답변 완료",
+  "card_learn": "학습",
+  "card_sim": "모의고사",
+  "verify_chip": "{sem} • {v}/{total} BMP UT 검증 완료",
+  "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {u}문항은 미검증.",
+  "verify_total": "합계 — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {u}문항은 미검증.",
+  "footer_verified": "{all}문항 • BMP UT 검증 완료 {v}문항 • 미검증 {u}문항",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v14",
+  "about_questions": "문제에 대해",
+  "nav_questions": "문제 이동",
+  "nav_questions_btn": "▦ 문제 이동",
+  "copy_link": "🔗 링크 복사",
+  "back_to_bank": "← 문제은행",
+  "mode_learn": "📖 학습 모드",
+  "mode_sim": "⏱️ UAS 모의고사 • 90분",
+  "mode_learn_badge": "학습 모드 • 답변 후 바로 해설을 봅니다.",
+  "mode_sim_badge": "UAS 모의고사 • 90분 • 종료 후 해설을 봅니다.",
+  "answer_mode_label": "답안 모드:",
+  "answer_mode_instant": "바로 정답 확인",
+  "answer_mode_end": "마지막에 정답 확인",
+  "answer_mode_note": "바로 확인: 문제마다 정답과 해설이 표시됩니다. 마지막에 확인: 완료 후 결과와 해설이 한 번에 표시됩니다.",
+  "next_btn": "다음 →",
+  "next_question": "다음 문제 →",
+  "prev_question": "← 이전",
+  "finish_sim": "완료 및 점수 보기",
+  "finish_learn": "결과 및 해설 보기",
+  "flag": "🚩 헷갈리는 문제 표시",
+  "flagged": "🚩 표시됨 — 클릭하여 취소",
+  "close_nav": "✕ 닫기",
+  "legend": "<span class=\"text-emerald-400\">■</span> 답변 완료 &nbsp; <span class=\"text-amber-400\">■</span> 표시됨 &nbsp; <span class=\"text-sky-400\">■</span> 현재 문제 &nbsp; <span class=\"text-slate-500\">■</span> 미답변",
+  "howto_title": "푸는 방법",
+  "howto_li1": "키보드: <span class=\"font-mono text-slate-200\">A / B / C / D</span>로 답하고, <span class=\"font-mono text-slate-200\">← →</span>로 문제를 이동합니다.",
+  "howto_li2": "모의고사: 90분 타이머, 시간 종료 시 세션이 자동으로 끝납니다.",
+  "review_title": "해설 — 내 답안 vs 정답",
+  "review_subtitle": "이 세션의 모든 문제에 대한 해설입니다.",
+  "review_subtitle_wrong": "이 세션에서 틀린 문제 — 내 답안 vs 정답 및 해설.",
+  "review_summary": "{t}문항 중 {c}문항 정답 • {w}문항 오답",
+  "review_all_correct": "모든 답이 정답입니다. 훌륭합니다!",
+  "explanation_label": "해설:",
+  "answer_correct": "✓ 정답입니다.",
+  "answer_wrong": "✗ 내 답: {a}. 정답: {k}.",
+  "your_answer": "내 답:",
+  "not_answered": "미답변",
+  "key_label": "정답:",
+  "q_label": "문제 {i} • {modul}",
+  "q_number": "문제 {i} / 총 {t}문항",
+  "exam_progress": "문제 {i} / {t} • 답변 {a}개 • 표시 {f}개",
+  "palette_summary": "답변 {a}개 • 표시 {f}개 • 미답변 {u}개 / 총 {t}문항",
+  "no_questions": "이 과목에는 아직 문제가 없습니다.",
+  "toast_last": "마지막 문제입니다 — 완료를 눌러 세션을 끝내세요.",
+  "toast_time_up": "모의고사 시간이 끝났습니다. 세션이 자동으로 종료됩니다.",
+  "toast_no_wrong": "이 세션에는 틀린 문제가 없습니다.",
+  "toast_retry": "다시 풀기 모드: 틀린 문제 {n}개.",
+  "toast_reset": "이 과목의 답안이 초기화되었습니다.",
+  "confirm_reset": "{title}의 모든 답안, 표시, 세션을 초기화할까요? 최고 점수는 그대로 저장됩니다.",
+  "confirm_switch_answer_mode": "답안 모드를 변경할까요? 이 연습은 1번 문제부터 다시 시작되며, 이미 입력한 답안은 삭제됩니다.",
+  "toast_answer_mode": "답안 모드가 변경되었습니다. 1번 문제부터 다시 시작합니다.",
+  "confirm_exit_sim": "모의고사에서 나갈까요? 진행 상황이 사라집니다.",
+  "toast_link_copied": "{code} 연습 링크가 복사되었습니다.",
+  "toast_link_copied_generic": "링크가 복사되었습니다.",
+  "toast_link_fail": "링크 복사에 실패했습니다.",
+  "grade_excellent": "매우 준비됨",
+  "grade_ready": "준비됨",
+  "grade_practice": "연습 필요",
+  "grade_study": "더 공부 필요",
+  "modal_score_detail": "{t}문항 중 {c}문항 정답 • {w}문항 오답 • {u}문항 미답변",
+  "modal_time_learn": "학습 모드 — 시간 제한 없음.",
+  "modal_time_sim": "사용한 모의고사 시간: 01:30:00 중 {elapsed}.",
+  "modal_scale_note": "이 척도는 UJIANKU 연습용 안내일 뿐, 공식 점수가 아닙니다.",
+  "modal_review": "해설 보기",
+  "modal_retry": "틀린 문제 다시 풀기",
+  "reset_course": "이 과목 답안 초기화",
+  "profile_sub": "활동 및 학습 성과 요약입니다.",
+  "profile_data": "학생 정보",
+  "label_faculty": "학부",
+  "label_email": "이메일",
+  "edit_profile": "프로필 수정",
+  "change_photo": "사진 변경",
+  "photo_saved_local": "사진은 이 기기에 저장됩니다.",
+  "save_profile": "프로필 저장",
+  "avg_best": "최고 점수 평균",
+  "no_data": "아직 데이터가 없습니다",
+  "avg_note": "완료한 과목 {n}개 기준",
+  "progress_report": "진도 보고서",
+  "chart_note": "완료한 세션 {n}개의 점수 기록입니다.",
+  "chart_note_empty": "아직 데이터가 없습니다 — 그래프를 보려면 세션을 하나 완료하세요.",
+  "stat_courses_done": "완료한 과목",
+  "stat_answered": "답변한 문제",
+  "stat_correct": "정답",
+  "profile_courses": "과목별 진도",
+  "course_answered_best": "{a}/{t} 답변 완료 • 최고 점수: {best}",
+  "continue": "계속하기",
+  "download_report": "진도 보고서 다운로드 (.txt)",
+  "toast_photo_type": "JPG 또는 PNG 사진을 선택하세요.",
+  "toast_photo_big": "사진이 너무 큽니다(최대 500KB).",
+  "toast_photo_updated": "프로필 사진이 업데이트되었습니다. 사진은 이 기기에 저장됩니다.",
+  "toast_photo_save_fail": "이 기기에 사진을 저장하지 못했습니다.",
+  "toast_photo_read_fail": "사진을 읽지 못했습니다.",
+  "toast_profile_saved": "프로필이 업데이트되었습니다.",
+  "toast_report_downloaded": "연습 진도 보고서가 다운로드되었습니다.",
+  "report_title": "UAS 연습 진도 보고서 — UJIANKU (MyUAS)",
+  "report_name": "이름:",
+  "report_prodi": "전공:",
+  "report_course_line": "{code} — {title}: {a}/{t} 답변 완료, 최고 점수 {best}",
+  "report_sem_note": "{sem}: 총 {total}문항, BMP UT 내용으로 {v}문항 뒷받침됨, {u}문항 미검증",
+  "report_note": "참고: 2,350문항 — {parts} — 검증이 계속 진행 중입니다.",
+  "chart_aria": "점수 기록 그래프",
+  "about_title": "UJIANKU 소개",
+  "about_intro": "UJIANKU(MyUAS)는 독립적인 UAS 연습 문제 플랫폼입니다. 과목별로 연습하고, 90분 UAS 모의고사를 치른 뒤 점수와 해설을 확인하세요.",
+  "about_sem1": "1학기 — 300문항 • 6개 과목 • UAS 연습 문제은행.",
+  "about_sem2": "2학기 — 300문항 • 6개 과목 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
+  "about_sem3": "3학기 — 300문항 • 6개 과목 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1(EKMA4434용), ESPA4110 Ed. 4.",
+  "about_sem4": "4학기 — 300문항 • 6개 과목 • BMP: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.",
+  "about_sem5": "5학기 — 300문항 • 6개 과목 • BMP: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1(EKMA4369용), EKMA4414 Ed. 3, EKMA4567 Ed. 3.",
+  "about_sem6": "6학기 — 300문항 • 6개 과목 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
+  "about_sem7": "7학기 — 250문항 • 5개 과목 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
+  "about_sem8": "8학기 — 300문항 • 6개 과목 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
+  "about_standalone": "UJIANKU는 독립적이며 Universitas Terbuka와 제휴 관계가 아니고, 교재(BMP)를 대체하지 않습니다. 여기의 문제는 연습 문제이며 공식 UAS 문제가 아닙니다.",
+  "about_progress_title": "진도 및 계정",
+  "about_progress_li1": "Google로 로그인하면 모든 기기에 진도가 저장됩니다. Google 로그인이 없으면 진도는 이 기기에만 저장됩니다.",
+  "about_progress_li2": "업로드한 프로필 사진은 이 기기에만 저장됩니다.",
+  "search_courses_ph": "과목 코드 또는 이름 검색"
+ },
+ "ja": {
+  "page_title": "UJIANKU — UAS 練習問題プラットフォーム",
+  "nav_home": "ホーム",
+  "nav_bank": "問題バンク",
+  "nav_profile": "プロフィール",
+  "nav_about": "概要",
+  "back": "← 戻る",
+  "login": "ログイン",
+  "logout": "ログアウト",
+  "close": "閉じる",
+  "all": "すべて",
+  "practice": "練習",
+  "language": "言語",
+  "lang_note": "問題はインドネシア語のままです。",
+  "toast_lang_changed": "言語を{lang}に変更しました。",
+  "auth_chip": "UAS 練習 • 第1〜8学期",
+  "auth_welcome": "おかえりなさい",
+  "auth_create": "新しいアカウントを作成",
+  "auth_intro": "すべてのデバイスで学習の進捗を保存するにはログインしてください。学籍番号（NIM）または Google でログインできます。",
+  "auth_whats_inside": "このプラットフォームの内容",
+  "stat_courses": "科目",
+  "stat_questions": "練習問題",
+  "stat_sim": "UAS 模擬試験",
+  "minutes": "分",
+  "auth_courses_note": "経営学 S1 第1〜8学期の科目47科目 — 一覧は<button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">問題バンク</button>でご確認ください。",
+  "tab_register": "新規登録",
+  "label_full_name": "氏名",
+  "label_prodi": "プログラム",
+  "select_prodi_ph": "プログラムを選択",
+  "nim_ph": "学籍番号を入力してください",
+  "label_password": "パスワード",
+  "forgot_password": "パスワードをお忘れですか？",
+  "password_ph": "6文字以上",
+  "submit_register": "アカウントを作成",
+  "or_continue": "または次で続ける",
+  "continue_google": "Google で続ける",
+  "err_pw_short": "パスワードは6文字以上である必要があります。",
+  "err_name_nim": "登録には氏名と学籍番号が必要です。",
+  "err_nim_exists": "この学籍番号はこのデバイスに登録済みです。ログインしてみてください。",
+  "err_login_fail": "このデバイスにアカウントが見つからないか、パスワードが間違っています。新規登録をお試しください。",
+  "toast_account_created": "アカウントを作成しました。ようこそ、{name}さん！",
+  "toast_welcome_back": "おかえりなさい、{name}さん！",
+  "toast_google_unavailable": "Google ログインはまだ利用できません。後でもう一度試すか、学籍番号でログインしてください。",
+  "toast_google_fail": "Google ログインに失敗しました。接続を確認して、もう一度お試しください。",
+  "toast_forgot": "パスワードのリセットはまだ利用できません。お忘れの場合は新しいアカウントを作成してください。",
+  "toast_logout_google": "ログアウトしました。進捗はアカウントに保存されています。",
+  "toast_logout": "ログアウトしました。",
+  "toast_google_complete_profile": "Google ログインに成功しました。プロフィールページで氏名と学籍番号を入力してください。",
+  "toast_login_first": "{page}を開くにはまずログインしてください。",
+  "toast_login_first_practice": "練習を始めるにはまずログインしてください。",
+  "toast_start_login": "まずログインしてから、練習する科目を選んでください。",
+  "hero_chip": "UAS 練習問題",
+  "hero_title": "科目別 UAS 練習問題、第1〜8学期。",
+  "hero_sub": "科目別練習、90分の UAS 模擬試験、スコアと解説 — インストール不要。",
+  "cta_start": "練習を始める →",
+  "cta_bank": "問題バンクを見る",
+  "cta_login_note": "まずログインが必要です — 無料で、学籍番号または Google を使います。",
+  "section_bank_sem": "学期別問題バンク",
+  "featured_title": "おすすめ科目",
+  "all_courses": "すべての科目 →",
+  "step1_title": "1. 科目を選ぶ",
+  "step1_text": "問題バンクでコード、プログラム、学期から探せます。",
+  "step2_title": "2. 学習または模擬試験",
+  "step2_text": "学習：すぐに解説を表示。模擬試験：90分のタイマー、終了後に解説を表示。",
+  "step3_title": "3. スコアを確認し、間違えた問題を復習",
+  "step3_text": "科目ごとのベストスコアが保存されます。プロフィールやスコア画面から間違えた問題を復習できます。",
+  "d3_cap": "🎓 卒業帽 • 6科目",
+  "d3_fallback": "このデバイスでは 3D ビジュアルを利用できません。<br/><span class=\"text-slate-500\">練習と模擬試験は通常どおりご利用いただけます。</span>",
+  "d3_hint": "🖱️ ドラッグで回転 • 色の点をタップ",
+  "d3_pulse": "パルス",
+  "d3_explode": "広げる",
+  "d3_reset": "リセット",
+  "toast_3d_inactive": "3D ビジュアルはまだ有効ではありません。",
+  "toast_explode_on": "広げるモードがオンです。",
+  "toast_explode_off": "広げるモードがオフです。",
+  "bank_title": "学期・プログラム別問題バンク",
+  "bank_sub": "練習または模擬試験の科目を選んでください — 科目あたり50問、重複なし。第1学期は UAS 練習問題バンクから、第2〜8学期は UT の BMP を参照しています。",
+  "filter_prodi": "プログラム：",
+  "filter_sem": "学期：",
+  "catalog_count": "{n}科目が見つかりました • {total}問が利用可能です。",
+  "catalog_empty": "一致する科目がありません。別のキーワードやフィルターをお試しください。",
+  "source_title": "📚 問題の出典",
+  "source_p1": "2,350問 — 47科目 × 50問（第1〜6学期と第8学期は各6科目、第7学期は5科目）、解答と解説付き。",
+  "source_p2": "第1学期は UAS 練習問題バンクから、第2〜8学期は UT の BMP を参照して作成しました — 科目別の BMP 一覧と検証状況は<button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">概要</button>でご確認ください。",
+  "source_p3": "選択肢はセッションごとにシャッフルされるため、正解が常に A とは限りません。これは練習問題であり、公式の UAS 問題ではありません。",
+  "card_bank_soal": "問題バンク • {n}問",
+  "card_best": "ベストスコア：{pct}%",
+  "card_answered": "{t}問中 {a}問に回答済み",
+  "card_learn": "学習",
+  "card_sim": "模擬試験",
+  "verify_chip": "{sem} • {v}/{total} BMP UT 検証済み",
+  "verify_status": "{sem} — 全 {total}問中 {v}問が BMP UT の内容で裏付け済み；{u}問は未検証。",
+  "verify_total": "合計 — 全 {all}問中 {v}問が BMP UT の内容で裏付け済み；{u}問は未検証。",
+  "footer_verified": "{all}問 • BMP UT 検証済み {v}問 • 未検証 {u}問",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v14",
+  "about_questions": "問題について",
+  "nav_questions": "問題ナビゲーション",
+  "nav_questions_btn": "▦ 問題ナビゲーション",
+  "copy_link": "🔗 リンクをコピー",
+  "back_to_bank": "← 問題バンク",
+  "mode_learn": "📖 学習モード",
+  "mode_sim": "⏱️ UAS 模擬試験 • 90分",
+  "mode_learn_badge": "学習モード • 回答後すぐに解説を表示します。",
+  "mode_sim_badge": "UAS 模擬試験 • 90分 • 終了後に解説を表示します。",
+  "answer_mode_label": "回答モード：",
+  "answer_mode_instant": "すぐに正解を確認",
+  "answer_mode_end": "最後にまとめて確認",
+  "answer_mode_note": "すぐに確認：問題ごとに正解と解説が表示されます。最後に確認：完了後に結果と解説がまとめて表示されます。",
+  "next_btn": "次へ →",
+  "next_question": "次の問題 →",
+  "prev_question": "← 前へ",
+  "finish_sim": "完了してスコアを見る",
+  "finish_learn": "結果と解説を見る",
+  "flag": "🚩 自信がない問題としてマーク",
+  "flagged": "🚩 マーク済み — クリックで解除",
+  "close_nav": "✕ 閉じる",
+  "legend": "<span class=\"text-emerald-400\">■</span> 回答済み &nbsp; <span class=\"text-amber-400\">■</span> マーク済み &nbsp; <span class=\"text-sky-400\">■</span> 現在の問題 &nbsp; <span class=\"text-slate-500\">■</span> 未回答",
+  "howto_title": "解き方",
+  "howto_li1": "キーボード：<span class=\"font-mono text-slate-200\">A / B / C / D</span>で回答、<span class=\"font-mono text-slate-200\">← →</span>で問題を移動。",
+  "howto_li2": "模擬試験：90分のタイマー、時間切れでセッションは自動終了します。",
+  "review_title": "解説 — あなたの回答 vs 正解",
+  "review_subtitle": "このセッションの全問題の解説です。",
+  "review_subtitle_wrong": "このセッションで間違えた問題 — あなたの回答 vs 正解と解説。",
+  "review_summary": "{t}問中 {c}問正解 • {w}問不正解",
+  "review_all_correct": "全問正解です。素晴らしい！",
+  "explanation_label": "解説：",
+  "answer_correct": "✓ 正解です。",
+  "answer_wrong": "✗ あなたの回答：{a}。正解：{k}。",
+  "your_answer": "あなたの回答：",
+  "not_answered": "未回答",
+  "key_label": "正解：",
+  "q_label": "問題 {i} • {modul}",
+  "q_number": "問題 {i} / 全 {t}問",
+  "exam_progress": "問題 {i} / {t} • 回答済み {a} • マーク {f}",
+  "palette_summary": "回答済み {a} • マーク {f} • 未回答 {u} / 全 {t}問",
+  "no_questions": "この科目にはまだ問題がありません。",
+  "toast_last": "最後の問題です — 「完了」を押してセッションを終了してください。",
+  "toast_time_up": "模擬試験の時間が終了しました。セッションは自動的に終了します。",
+  "toast_no_wrong": "このセッションに間違えた問題はありません。",
+  "toast_retry": "復習モード：間違えた問題 {n}問。",
+  "toast_reset": "この科目の回答をリセットしました。",
+  "confirm_reset": "{title}のすべての回答、マーク、セッションをリセットしますか？ベストスコアは保存されたままです。",
+  "confirm_switch_answer_mode": "回答モードを変更しますか？この練習は問題1からやり直しとなり、すでに入力した回答は削除されます。",
+  "toast_answer_mode": "回答モードを変更しました。問題1からやり直します。",
+  "confirm_exit_sim": "模擬試験を終了しますか？進捗は失われます。",
+  "toast_link_copied": "{code} の練習リンクをコピーしました。",
+  "toast_link_copied_generic": "リンクをコピーしました。",
+  "toast_link_fail": "リンクのコピーに失敗しました。",
+  "grade_excellent": "十分に準備万端",
+  "grade_ready": "準備万端",
+  "grade_practice": "練習が必要",
+  "grade_study": "さらに学習が必要",
+  "modal_score_detail": "{t}問中 {c}問正解 • {w}問不正解 • {u}問未回答",
+  "modal_time_learn": "学習モード — 時間制限なし。",
+  "modal_time_sim": "模擬試験の使用時間：01:30:00 のうち {elapsed}。",
+  "modal_scale_note": "この尺度は UJIANKU の練習用の目安であり、公式の成績ではありません。",
+  "modal_review": "解説を見る",
+  "modal_retry": "間違えた問題を復習",
+  "reset_course": "この科目の回答をリセット",
+  "profile_sub": "活動と学習成果の概要です。",
+  "profile_data": "学生情報",
+  "label_faculty": "学部",
+  "label_email": "メール",
+  "edit_profile": "プロフィールを編集",
+  "change_photo": "写真を変更",
+  "photo_saved_local": "写真はこのデバイスに保存されます。",
+  "save_profile": "プロフィールを保存",
+  "avg_best": "ベストスコアの平均",
+  "no_data": "まだデータがありません",
+  "avg_note": "取り組んだ科目 {n}科目から",
+  "progress_report": "進捗レポート",
+  "chart_note": "完了したセッション {n}件のスコア履歴です。",
+  "chart_note_empty": "まだデータがありません — グラフを見るにはセッションを1つ完了してください。",
+  "stat_courses_done": "取り組んだ科目",
+  "stat_answered": "回答した問題",
+  "stat_correct": "正解",
+  "profile_courses": "科目別進捗",
+  "course_answered_best": "{a}/{t} 回答済み • ベストスコア：{best}",
+  "continue": "続ける",
+  "download_report": "進捗レポートをダウンロード（.txt）",
+  "toast_photo_type": "JPG または PNG の写真を選んでください。",
+  "toast_photo_big": "写真が大きすぎます（最大 500KB）。",
+  "toast_photo_updated": "プロフィール写真を更新しました。写真はこのデバイスに保存されます。",
+  "toast_photo_save_fail": "このデバイスに写真を保存できませんでした。",
+  "toast_photo_read_fail": "写真を読み取れませんでした。",
+  "toast_profile_saved": "プロフィールを更新しました。",
+  "toast_report_downloaded": "練習の進捗レポートをダウンロードしました。",
+  "report_title": "UAS 練習進捗レポート — UJIANKU (MyUAS)",
+  "report_name": "氏名：",
+  "report_prodi": "プログラム：",
+  "report_course_line": "{code} — {title}：{a}/{t} 回答済み、ベストスコア {best}",
+  "report_sem_note": "{sem}：{total}問、{v}問が BMP UT の内容で裏付け済み、{u}問が未検証",
+  "report_note": "注：2,350問 — {parts} — 検証は継続中です。",
+  "chart_aria": "スコア履歴のグラフ",
+  "about_title": "UJIANKU について",
+  "about_intro": "UJIANKU（MyUAS）は独立した UAS 練習問題プラットフォームです。科目別に練習し、90分の UAS 模擬試験を受け、スコアと解説を確認できます。",
+  "about_sem1": "第1学期 — 300問 • 6科目 • UAS 練習問題バンク。",
+  "about_sem2": "第2学期 — 300問 • 6科目 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
+  "about_sem3": "第3学期 — 300問 • 6科目 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1（EKMA4434用）、ESPA4110 Ed. 4。",
+  "about_sem4": "第4学期 — 300問 • 6科目 • BMP: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.",
+  "about_sem5": "第5学期 — 300問 • 6科目 • BMP: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1（EKMA4369用）、EKMA4414 Ed. 3、EKMA4567 Ed. 3。",
+  "about_sem6": "第6学期 — 300問 • 6科目 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
+  "about_sem7": "第7学期 — 250問 • 5科目 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
+  "about_sem8": "第8学期 — 300問 • 6科目 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
+  "about_standalone": "UJIANKU は独立しており、Universitas Terbuka とは提携しておらず、教材（BMP）の代わりでもありません。ここの問題は練習問題であり、公式の UAS 問題ではありません。",
+  "about_progress_title": "進捗とアカウント",
+  "about_progress_li1": "Google でログインすると、すべてのデバイスに進捗が保存されます。Google を使わない場合、進捗はこのデバイスのみに保存されます。",
+  "about_progress_li2": "アップロードしたプロフィール写真はこのデバイスにのみ保存されます。",
+  "search_courses_ph": "コードまたは科目名で検索"
+ },
+ "zh": {
+  "page_title": "UJIANKU——期末考试练习平台",
+  "nav_home": "首页",
+  "nav_bank": "题库",
+  "nav_profile": "个人资料",
+  "nav_about": "关于",
+  "back": "← 返回",
+  "login": "登录",
+  "logout": "退出",
+  "close": "关闭",
+  "all": "全部",
+  "practice": "练习",
+  "language": "语言",
+  "lang_note": "题目保持印尼语不变。",
+  "toast_lang_changed": "语言已切换为{lang}。",
+  "auth_chip": "UAS 练习 • 第 1–8 学期",
+  "auth_welcome": "欢迎回来",
+  "auth_create": "创建新帐户",
+  "auth_intro": "登录后可在所有设备上保存学习进度。您可以使用学号（NIM）或 Google 登录。",
+  "auth_whats_inside": "本平台内容",
+  "stat_courses": "课程",
+  "stat_questions": "练习题",
+  "stat_sim": "期末模拟考试",
+  "minutes": "分钟",
+  "auth_courses_note": "管理学 S1 第 1–8 学期共 47 门课程——完整列表见<button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">题库</button>。",
+  "tab_register": "注册",
+  "label_full_name": "姓名",
+  "label_prodi": "专业",
+  "select_prodi_ph": "选择专业",
+  "nim_ph": "请输入学号",
+  "label_password": "密码",
+  "forgot_password": "忘记密码？",
+  "password_ph": "至少6个字符",
+  "submit_register": "创建帐户",
+  "or_continue": "或继续使用",
+  "continue_google": "使用 Google 继续",
+  "err_pw_short": "密码至少需要6个字符。",
+  "err_name_nim": "注册需要填写姓名和学号。",
+  "err_nim_exists": "该学号已在此设备上注册，请尝试登录。",
+  "err_login_fail": "在此设备上找不到帐户或密码错误，请尝试注册新帐户。",
+  "toast_account_created": "帐户已创建，欢迎，{name}！",
+  "toast_welcome_back": "欢迎回来，{name}！",
+  "toast_google_unavailable": "Google 登录暂不可用，请稍后再试或使用学号登录。",
+  "toast_google_fail": "Google 登录失败，请检查网络后重试。",
+  "toast_forgot": "密码重置功能暂不可用。如果忘记密码，请注册新帐户。",
+  "toast_logout_google": "您已退出，学习进度已保存在您的帐户中。",
+  "toast_logout": "您已退出。",
+  "toast_google_complete_profile": "Google 登录成功，请在个人资料页面完善姓名和学号。",
+  "toast_login_first": "请先登录再打开{page}。",
+  "toast_login_first_practice": "请先登录再开始练习。",
+  "toast_start_login": "请先登录，然后选择要练习的课程。",
+  "hero_chip": "UAS 练习题",
+  "hero_title": "按课程划分的期末考试练习题，第 1–8 学期。",
+  "hero_sub": "按课程练习、90 分钟期末模拟考试、分数与解析——无需安装。",
+  "cta_start": "开始练习 →",
+  "cta_bank": "查看题库",
+  "cta_login_note": "需要先登录——免费，可使用学号或 Google。",
+  "section_bank_sem": "按学期划分的题库",
+  "featured_title": "精选课程",
+  "all_courses": "全部课程 →",
+  "step1_title": "1. 选择课程",
+  "step1_text": "在题库中按代码、专业或学期搜索。",
+  "step2_title": "2. 学习或模拟考试",
+  "step2_text": "学习：即时查看解析。模拟考试：90 分钟计时，结束后查看解析。",
+  "step3_title": "3. 查看分数并重做错题",
+  "step3_text": "每门课程的最佳分数都会保存，可从个人资料或分数弹窗重做错题。",
+  "d3_cap": "🎓 毕业帽 • 6 门课程",
+  "d3_fallback": "此设备不支持 3D 视图。<br/><span class=\"text-slate-500\">练习与模拟考试仍可正常使用。</span>",
+  "d3_hint": "🖱️ 拖动旋转 • 点击彩色圆点",
+  "d3_pulse": "脉冲",
+  "d3_explode": "展开",
+  "d3_reset": "重置",
+  "toast_3d_inactive": "3D 视图尚未激活。",
+  "toast_explode_on": "展开模式已开启。",
+  "toast_explode_off": "展开模式已关闭。",
+  "bank_title": "按学期与专业划分的题库",
+  "bank_sub": "请选择要练习或模拟考试的课程——每门课程 50 道题，不重复。第 1 学期来自 UAS 练习题库；第 2–8 学期参考 UT 的 BMP。",
+  "filter_prodi": "专业：",
+  "filter_sem": "学期：",
+  "catalog_count": "找到 {n} 门课程 • 共 {total} 道题。",
+  "catalog_empty": "没有匹配的课程，请尝试其他关键词或筛选条件。",
+  "source_title": "📚 题目来源",
+  "source_p1": "2350 道题——47 门课程 × 50 道题（第 1–6 学期和第 8 学期各 6 门课程，第 7 学期 5 门课程），附答案与解析。",
+  "source_p2": "第 1 学期来自 UAS 练习题库，第 2–8 学期参考 UT 的 BMP 编写——各课程的 BMP 清单与验证状态见<button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">关于</button>。",
+  "source_p3": "每场练习的选项顺序都会打乱，因此正确答案并不总在 A。这是练习题，不是正式的期末考试题。",
+  "card_bank_soal": "题库 • {n} 道题",
+  "card_best": "最佳分数：{pct}%",
+  "card_answered": "已作答 {a}/{t} 道题",
+  "card_learn": "学习",
+  "card_sim": "模拟考试",
+  "verify_chip": "{sem} • {v}/{total} 已通过 BMP UT 验证",
+  "verify_status": "{sem}——全部 {total} 道题中 {v} 道得到 BMP UT 内容支持；{u} 道尚未验证。",
+  "verify_total": "总计——全部 {all} 道题中 {v} 道得到 BMP UT 内容支持；{u} 道尚未验证。",
+  "footer_verified": "{all} 道题 • 已通过 BMP UT 验证 {v} 道 • 未验证 {u} 道",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v14",
+  "about_questions": "关于题目",
+  "nav_questions": "题目导航",
+  "nav_questions_btn": "▦ 题目导航",
+  "copy_link": "🔗 复制链接",
+  "back_to_bank": "← 返回题库",
+  "mode_learn": "📖 学习模式",
+  "mode_sim": "⏱️ 期末模拟考试 • 90 分钟",
+  "mode_learn_badge": "学习模式 • 作答后立即查看解析。",
+  "mode_sim_badge": "期末模拟考试 • 90 分钟 • 结束后查看解析。",
+  "answer_mode_label": "答题模式：",
+  "answer_mode_instant": "即时对答案",
+  "answer_mode_end": "最后统一对答案",
+  "answer_mode_note": "即时对答案：每道题都会显示正误与解析。最后统一对答案：点击完成后统一显示结果与解析。",
+  "next_btn": "下一个 →",
+  "next_question": "下一题 →",
+  "prev_question": "← 上一题",
+  "finish_sim": "完成并查看分数",
+  "finish_learn": "查看结果与解析",
+  "flag": "🚩 标记不确定的题",
+  "flagged": "🚩 已标记——点击取消",
+  "close_nav": "✕ 关闭",
+  "legend": "<span class=\"text-emerald-400\">■</span> 已作答 &nbsp; <span class=\"text-amber-400\">■</span> 已标记 &nbsp; <span class=\"text-sky-400\">■</span> 当前题目 &nbsp; <span class=\"text-slate-500\">■</span> 未作答",
+  "howto_title": "答题方法",
+  "howto_li1": "键盘：按 <span class=\"font-mono text-slate-200\">A / B / C / D</span> 作答，按 <span class=\"font-mono text-slate-200\">← →</span> 切换题目。",
+  "howto_li2": "模拟考试：90 分钟计时，时间到自动结束。",
+  "review_title": "解析——你的答案与正确答案",
+  "review_subtitle": "本场练习所有题目的解析。",
+  "review_subtitle_wrong": "本场练习的错题——你的答案与正确答案及解析。",
+  "review_summary": "共 {t} 道题，答对 {c} 道，答错 {w} 道",
+  "review_all_correct": "全部答对了，太棒了！",
+  "explanation_label": "解析：",
+  "answer_correct": "✓ 答对了。",
+  "answer_wrong": "✗ 你的答案：{a}。正确答案：{k}。",
+  "your_answer": "你的答案：",
+  "not_answered": "未作答",
+  "key_label": "正确答案：",
+  "q_label": "第 {i} 题 • {modul}",
+  "q_number": "第 {i} 题 / 共 {t} 题",
+  "exam_progress": "第 {i}/{t} 题 • 已答 {a} • 已标记 {f}",
+  "palette_summary": "已答 {a} • 已标记 {f} • 未答 {u} / 共 {t} 道题",
+  "no_questions": "该课程暂无题目。",
+  "toast_last": "这是最后一道题——点击“完成”结束本次练习。",
+  "toast_time_up": "模拟考试时间到，本次练习自动结束。",
+  "toast_no_wrong": "本场练习没有错题。",
+  "toast_retry": "重做模式：{n} 道错题。",
+  "toast_reset": "该课程的答案已重置。",
+  "confirm_reset": "确定要重置《{title}》的全部答案、标记和练习记录吗？最佳分数会保留。",
+  "confirm_switch_answer_mode": "切换答题模式吗？本次练习将从第 1 题重新开始，已作答的答案会被清除。",
+  "toast_answer_mode": "答题模式已切换，练习将从第 1 题重新开始。",
+  "confirm_exit_sim": "退出模拟考试吗？作答进度将会丢失。",
+  "toast_link_copied": "已复制 {code} 的练习链接。",
+  "toast_link_copied_generic": "链接已复制。",
+  "toast_link_fail": "复制链接失败。",
+  "grade_excellent": "准备非常充分",
+  "grade_ready": "已准备好",
+  "grade_practice": "需要练习",
+  "grade_study": "需要继续学习",
+  "modal_score_detail": "共 {t} 道题，答对 {c} 道，答错 {w} 道，未作答 {u} 道",
+  "modal_time_learn": "学习模式——不限时。",
+  "modal_time_sim": "模拟考试用时：{elapsed}（共 01:30:00）。",
+  "modal_scale_note": "该等级仅为 UJIANKU 练习参考，不是正式成绩。",
+  "modal_review": "查看解析",
+  "modal_retry": "重做错题",
+  "reset_course": "重置本课程答案",
+  "profile_sub": "你的活动与学习成果摘要。",
+  "profile_data": "学生信息",
+  "label_faculty": "学院",
+  "label_email": "邮箱",
+  "edit_profile": "编辑资料",
+  "change_photo": "更换照片",
+  "photo_saved_local": "照片仅保存在本设备上。",
+  "save_profile": "保存资料",
+  "avg_best": "最佳分数平均值",
+  "no_data": "暂无数据",
+  "avg_note": "来自已完成的 {n} 门课程",
+  "progress_report": "进度报告",
+  "chart_note": "已完成 {n} 场练习的分数记录。",
+  "chart_note_empty": "暂无数据——完成一场练习后即可查看图表。",
+  "stat_courses_done": "已做课程",
+  "stat_answered": "已答题目",
+  "stat_correct": "答对题目",
+  "profile_courses": "各课程进度",
+  "course_answered_best": "已答 {a}/{t} • 最佳分数：{best}",
+  "continue": "继续",
+  "download_report": "下载进度报告（.txt）",
+  "toast_photo_type": "请选择 JPG 或 PNG 照片。",
+  "toast_photo_big": "照片太大（最大 500 KB）。",
+  "toast_photo_updated": "头像已更新，照片仅保存在本设备上。",
+  "toast_photo_save_fail": "照片无法保存在本设备上。",
+  "toast_photo_read_fail": "照片读取失败。",
+  "toast_profile_saved": "资料已更新。",
+  "toast_report_downloaded": "练习进度报告已下载。",
+  "report_title": "UAS 练习进度报告 — UJIANKU (MyUAS)",
+  "report_name": "姓名：",
+  "report_prodi": "专业：",
+  "report_course_line": "{code}——{title}：已答 {a}/{t}，最佳分数 {best}",
+  "report_sem_note": "{sem}：共 {total} 道题，其中 {v} 道得到 BMP UT 内容支持，{u} 道尚未验证",
+  "report_note": "注：共 2350 道题——{parts}——验证仍在进行中。",
+  "chart_aria": "分数记录图表",
+  "about_title": "关于 UJIANKU",
+  "about_intro": "UJIANKU（MyUAS）是一个独立的期末考试练习平台。按课程练习，进行 90 分钟期末模拟考试，然后查看分数与解析。",
+  "about_sem1": "第 1 学期——300 道题 • 6 门课程 • UAS 练习题库。",
+  "about_sem2": "第 2 学期——300 道题 • 6 门课程 • BMP: EKMA4115 Ed. 3, EKMA4159 Ed. 3, EKSI4205 Ed. 4, ESPA4111 Ed. 3, ESPA4123 Ed. 2, ESPA4314 Ed. 3.",
+  "about_sem3": "第 3 学期——300 道题 • 6 门课程 • BMP: ADBI4201 Ed. 1, EKMA4315 Ed. 4, EKMA4316 Ed. 3, EKMA4367 Ed. 1, EMBS4321 Ed. 1（用于 EKMA4434）、ESPA4110 Ed. 4。",
+  "about_sem4": "第 4 学期——300 道题 • 6 门课程 • BMP: EKMA4214 Ed. 3, EKMA4215 Ed. 3, EKMA4216 Ed. 2, EKMA4312 Ed. 3, EKMA4413 Ed. 3, ESPA4227 Ed. 3.",
+  "about_sem5": "第 5 学期——300 道题 • 6 门课程 • BMP: EKMA4158 Ed. 2, EKMA4213 Ed. 3, EKMA4366 Ed. 2, EMBS4316 Ed. 1（用于 EKMA4369）、EKMA4414 Ed. 3、EKMA4567 Ed. 3。",
+  "about_sem6": "第 6 学期——300 道题 • 6 门课程 • BMP: EKMA4314 Ed. 4, EKMA4371 Ed. 3, EKMA4476 Ed. 3, EKMA4478 Ed. 1, EKSI4203 Ed. 4, ISIP4216 Ed. 1.",
+  "about_sem7": "第 7 学期——250 道题 • 5 门课程 • BMP: ADBI4211 Ed. 2, EKMA4370 Ed. 1, EKMA4475 Ed. 3, EKMA4565 Ed. 2, EKMA4568 Ed. 2.",
+  "about_sem8": "第 8 学期——300 道题 • 6 门课程 • BMP: EKMA4263 Ed. 2, EKMA4265 Ed. 3, EKMA4311 Ed. 3, EKMA4473 Ed. 2, EKMA4569 Ed. 1, EKMA4570 Ed. 2.",
+  "about_standalone": "UJIANKU 独立运营，与 Universitas Terbuka 没有隶属关系，也不能替代教材（BMP）。这里的题目是练习题，不是正式的期末考试题。",
+  "about_progress_title": "进度与帐户",
+  "about_progress_li1": "使用 Google 登录后，进度会保存在所有设备上。不使用 Google 时，进度仅保存在本设备上。",
+  "about_progress_li2": "您上传的头像仅保存在本设备上。",
+  "search_courses_ph": "搜索课程代码或名称"
+ }
+};
+const LANG_KEY = 'ujianku_lang';
+let currentLang = 'id';
+try { const _savedLang = localStorage.getItem(LANG_KEY); if (_savedLang && I18N[_savedLang]) currentLang = _savedLang; } catch (e) {}
+function t(key, params) {
+  let s = (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key;
+  if (params) Object.keys(params).forEach(k => { s = s.split('{' + k + '}').join(String(params[k])); });
+  return s;
+}
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyI18n();
+  showToast(t('toast_lang_changed', { lang: lang === 'id' ? 'Bahasa Indonesia' : lang === 'ko' ? '한국어' : lang === 'ja' ? '日本語' : '中文' }));
+}
+function applyI18n() {
+  document.title = t('page_title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+  const langSel = document.getElementById('lang-select');
+  if (langSel) { langSel.value = currentLang; langSel.setAttribute('aria-label', t('language')); langSel.title = t('lang_note'); }
+  const closeNavBtn = document.getElementById('btn-close-nav');
+  if (closeNavBtn) closeNavBtn.setAttribute('aria-label', t('close_nav'));
+  document.documentElement.lang = currentLang === 'id' ? 'id' : currentLang;
+  renderVerifyChips();
+  updateAuthUI();
+  switchAuthTab(appState.authTab || 'login');
+  if (appState.currentView === 'beranda') renderBeranda();
+  else if (appState.currentView === 'bank-soal') renderCourseCatalog();
+  else if (appState.currentView === 'profil' && appState.user) renderProfile();
+  else if (appState.currentView === 'latihan' && appState.user) renderExamWorkspace();
+}
 function semesterTotalSoal(sem) {
   return COURSES_DATA.filter(c => c.semester === sem).reduce((n, c) => n + c.seeds.length, 0);
 }
 function verifiedChipsHtml() {
   return Object.keys(VERIFIED).map(sem =>
-    '<span class="chip whitespace-nowrap">' + sem + ' • ' + semesterTotalSoal(sem) + ' soal • ' + VERIFIED[sem] + ' terverifikasi BMP UT</span>'
+    '<span class="chip whitespace-nowrap">' + t('verify_chip', { sem: sem.replace('Semester ', 'S'), v: VERIFIED[sem], total: semesterTotalSoal(sem) }) + '</span>'
   ).join(' ');
 }
 function renderVerifyChips() {
   document.querySelectorAll('[data-verify-chips]').forEach(el => {
-    el.innerHTML = verifiedChipsHtml() + ' <button type="button" onclick="navigateTo(\'developer\')" class="text-sky-400 hover:text-sky-300 underline">Tentang soal</button>';
+    el.innerHTML = verifiedChipsHtml() + ' <button type="button" onclick="navigateTo(\'developer\')" class="text-sky-400 hover:text-sky-300 underline">' + t('about_questions') + '</button>';
   });
   document.querySelectorAll('[data-verify-status]').forEach(el => {
     const sem = el.getAttribute('data-verify-status');
     const total = semesterTotalSoal(sem);
-    el.textContent = sem + ' — Status verifikasi: ' + VERIFIED[sem] + ' soal terdukung isi BMP UT, ' + (total - VERIFIED[sem]) + ' soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.';
+    el.textContent = t('verify_status', { sem: sem, v: VERIFIED[sem], total: total, u: total - VERIFIED[sem] });
   });
   const tot = document.querySelector('[data-verify-total]');
   if (tot) {
     const all = COURSES_DATA.reduce((n, c) => n + c.seeds.length, 0);
-    tot.textContent = 'Total — ' + VERIFIED_TOTAL.toLocaleString('id-ID') + ' dari ' + all.toLocaleString('id-ID') + ' soal terdukung isi BMP UT, ' + (all - VERIFIED_TOTAL).toLocaleString('id-ID') + ' soal belum terverifikasi terhadap BMP — verifikasi masih berjalan.';
+    tot.textContent = t('verify_total', { v: VERIFIED_TOTAL.toLocaleString('id-ID'), all: all.toLocaleString('id-ID'), u: (all - VERIFIED_TOTAL).toLocaleString('id-ID') });
   }
   const foot = document.getElementById('footer-verified');
   if (foot) {
     const all = COURSES_DATA.reduce((n, c) => n + c.seeds.length, 0);
-    foot.textContent = all.toLocaleString('id-ID') + ' soal • ' + VERIFIED_TOTAL.toLocaleString('id-ID') + ' terverifikasi BMP UT • ' + (all - VERIFIED_TOTAL).toLocaleString('id-ID') + ' belum terverifikasi';
+    foot.textContent = t('footer_verified', { all: all.toLocaleString('id-ID'), v: VERIFIED_TOTAL.toLocaleString('id-ID'), u: (all - VERIFIED_TOTAL).toLocaleString('id-ID') });
   }
 }
 
@@ -661,7 +1424,7 @@ function renderVerifyChips() {
 let appState = {
   currentView: 'beranda', user: null, authTab: 'login',
   selectedProdi: 'ALL', selectedSem: 'ALL',
-  activeCourseCode: 'EMBS4101', examMode: 'belajar',
+  activeCourseCode: 'EMBS4101', examMode: 'belajar', answerMode: 'langsung',
   questionFilter: 'all', currentQuestionIdx: 0,
   userAnswers: {}, flaggedQuestions: {}, bestScores: {}, scoreHistory: [],
   sessions: {}, // code -> { questions: [{modul,q,options,answer,explanation,seedIdx}], wrongOnly: false }
@@ -697,11 +1460,31 @@ function showToast(msg) {
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 /* ---------- Navigasi ---------- */
+let viewHistory = [];
+let _goingBack = false;
+function updateBackButton() {
+  const b = document.getElementById('nav-back-btn');
+  if (!b) return;
+  b.classList.toggle('hidden', viewHistory.length === 0 && appState.currentView === 'beranda');
+}
+function goBack() {
+  if (appState.currentView === 'latihan' && appState.examMode === 'simulasi' && !appState.reviewMode && appState.timerInterval) {
+    if (!confirm(t('confirm_exit_sim'))) return;
+    stopExamTimer();
+  }
+  const prev = viewHistory.pop();
+  _goingBack = true;
+  try { navigateTo(prev || 'beranda'); } finally { _goingBack = false; }
+}
 function navigateTo(view) {
+  if (!_goingBack && view !== appState.currentView) {
+    viewHistory.push(appState.currentView);
+    if (viewHistory.length > 50) viewHistory.shift();
+  }
   toggleNavDrawer(false);
   const needsLogin = ['profil', 'latihan'].includes(view);
   if (needsLogin && !appState.user) {
-    showToast('Masuk dulu untuk membuka ' + (view === 'profil' ? 'Profil' : 'Latihan') + '.');
+    showToast(t('toast_login_first', { page: view === 'profil' ? t('nav_profile') : t('practice') }));
     view = 'auth';
   }
   appState.currentView = view;
@@ -713,33 +1496,39 @@ function navigateTo(view) {
   if (view === 'profil') renderProfile();
   if (view === 'latihan') renderExamWorkspace();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateBackButton();
   saveState();
 }
 function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 function onAuthButton() { if (appState.user) { navigateTo('profil'); } else { navigateTo('auth'); } }
 function onStartCta() {
-  if (!appState.user) { navigateTo('auth'); showToast('Masuk dulu, lalu pilih mata kuliah untuk latihan.'); return; }
+  if (!appState.user) { navigateTo('auth'); showToast(t('toast_start_login')); return; }
   navigateTo('bank-soal');
 }
 function updateAuthUI() {
   const btn = document.getElementById('auth-btn');
   const chip = document.getElementById('user-chip');
   if (appState.user) {
-    btn.textContent = 'Keluar';
+    btn.textContent = t('logout');
     chip.textContent = appState.user.name + ' • ' + (appState.user.nim || '');
     chip.classList.remove('hidden');
+    chip.classList.add('sm:inline-flex');
   } else {
-    btn.textContent = 'Masuk';
+    btn.textContent = t('login');
     chip.textContent = '';
     chip.classList.add('hidden');
+    chip.classList.remove('sm:inline-flex');
   }
+  const ctaNote = document.getElementById('cta-login-note');
+  if (ctaNote) ctaNote.classList.toggle('hidden', !!appState.user);
 }
 
 /* ---------- Auth (NIM + Google via Supabase) ---------- */
 function switchAuthTab(tab) {
   appState.authTab = tab;
   document.getElementById('register-fields').classList.toggle('hidden', tab !== 'register');
-  document.getElementById('auth-submit-btn').textContent = tab === 'register' ? 'Buat Akun' : 'Masuk';
+  document.getElementById('auth-submit-btn').textContent = tab === 'register' ? t('submit_register') : t('login');
+  document.getElementById('auth-heading').textContent = tab === 'register' ? t('auth_create') : t('auth_welcome');
   document.getElementById('tab-login').className = 'py-2 rounded-lg text-sm font-semibold ' + (tab === 'login' ? 'bg-white/[0.09] text-white' : 'text-slate-400 hover:text-white');
   document.getElementById('tab-register').className = 'py-2 rounded-lg text-sm font-medium ' + (tab === 'register' ? 'bg-white/[0.09] text-white' : 'text-slate-400 hover:text-white');
   document.getElementById('auth-error').classList.add('hidden');
@@ -749,40 +1538,40 @@ function handleAuthSubmit(e) {
   const err = document.getElementById('auth-error');
   const nimInput = document.getElementById('auth-nim').value.trim();
   const pw = document.getElementById('auth-password').value;
-  if (pw.length < 6) { err.textContent = 'Kata sandi minimal 6 karakter.'; err.classList.remove('hidden'); return; }
+  if (pw.length < 6) { err.textContent = t('err_pw_short'); err.classList.remove('hidden'); return; }
   const users = getUsers();
   if (appState.authTab === 'register') {
     const name = document.getElementById('auth-name').value.trim();
     const nim = nimInput; // satu kolom NIM: kolom masuk (auth-nim) dipakai juga saat daftar
     const prodi = document.getElementById('auth-prodi').value;
-    if (!name || !nim) { err.textContent = 'Nama dan NIM wajib diisi untuk daftar.'; err.classList.remove('hidden'); return; }
-    if (users.some(u => u.email.toLowerCase() === nimInput.toLowerCase())) { err.textContent = 'NIM ini sudah terdaftar di perangkat ini. Coba masuk.'; err.classList.remove('hidden'); return; }
+    if (!name || !nim) { err.textContent = t('err_name_nim'); err.classList.remove('hidden'); return; }
+    if (users.some(u => u.email.toLowerCase() === nimInput.toLowerCase())) { err.textContent = t('err_nim_exists'); err.classList.remove('hidden'); return; }
     const storedUser = { name, nim, prodi, email: nim }; // kunci pencocokan login = NIM
     users.push(Object.assign({}, storedUser, { pwHash: hashDemo(pw) }));
     saveUsers(users);
     appState.user = { name, nim, prodi, email: '' }; // akun NIM tidak punya email (B1)
-    showToast('Akun dibuat. Selamat datang, ' + name + '!');
+    showToast(t('toast_account_created', { name: name }));
   } else {
     const found = users.find(u => u.email.toLowerCase() === nimInput.toLowerCase() && u.pwHash === hashDemo(pw));
-    if (!found) { err.textContent = 'Akun tidak ditemukan di perangkat ini, atau kata sandi salah. Coba Daftar Baru.'; err.classList.remove('hidden'); return; }
+    if (!found) { err.textContent = t('err_login_fail'); err.classList.remove('hidden'); return; }
     appState.user = { name: found.name, nim: found.nim, prodi: found.prodi, email: '' }; // akun NIM tidak punya email (B1)
-    showToast('Selamat datang kembali, ' + found.name + '!');
+    showToast(t('toast_welcome_back', { name: found.name }));
   }
   saveState(); updateAuthUI(); navigateTo('beranda');
 }
 async function onGoogleLogin() {
   if (!supabaseClient) {
-    showToast('Login Google belum tersedia — coba lagi nanti atau masuk dengan NIM.');
+    showToast(t('toast_google_unavailable'));
     return;
   }
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo: 'https://myuas.vercel.app/' }
   });
-  if (error) { console.warn('Login Google gagal:', error); showToast('Login Google gagal. Periksa koneksi, lalu coba lagi.'); }
+  if (error) { console.warn('Login Google gagal:', error); showToast(t('toast_google_fail')); }
 }
 function onForgotPassword() {
-  showToast('Reset kata sandi belum tersedia. Daftar akun baru jika kamu lupa kata sandinya.');
+  showToast(t('toast_forgot'));
 }
 async function handleLogout() {
   stopExamTimer();
@@ -791,7 +1580,7 @@ async function handleLogout() {
   supabaseSyncedFor = null;
   appState.user = null;
   saveState(); updateAuthUI(); navigateTo('beranda');
-  showToast(wasGoogle ? 'Kamu sudah keluar. Progresmu tersimpan di akunmu.' : 'Kamu sudah keluar.');
+  showToast(wasGoogle ? t('toast_logout_google') : t('toast_logout'));
 }
 
 /* ---------- Supabase Auth (v5) ---------- */
@@ -836,8 +1625,8 @@ async function syncSupabaseUser(sbUser) {
     appState.scoreHistory.sort((a, b) => a.t - b.t);
   } catch (e) { /* riwayat gagal dimuat: skor lokal tetap dipakai */ }
   saveState(); updateAuthUI(); renderProfile(); navigateTo('beranda');
-  if (!nim || nameFromFallback) showToast('Login Google berhasil. Lengkapi nama dan NIM kamu di halaman Profil.');
-  else showToast('Selamat datang kembali, ' + nama + '!');
+  if (!nim || nameFromFallback) showToast(t('toast_google_complete_profile'));
+  else showToast(t('toast_welcome_back', { name: nama }));
 }
 function initSupabaseAuth() {
   if (!supabaseClient) return;
@@ -905,24 +1694,24 @@ function courseStats(code) {
 function renderBeranda() {
   const totalSoal = COURSES_DATA.reduce((n, c) => n + c.seeds.length, 0);
   document.getElementById('hero-stats').innerHTML =
-    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">' + COURSES_DATA.length + '</p><p class="text-[11px] text-slate-400">Mata kuliah</p></div>' +
-    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">' + totalSoal + '</p><p class="text-[11px] text-slate-400">Soal bank soal</p></div>' +
-    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">90<span class="text-sm"> menit</span></p><p class="text-[11px] text-slate-400">Simulasi UAS</p></div>';
+    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">' + COURSES_DATA.length + '</p><p class="text-[11px] text-slate-400">' + t('stat_courses') + '</p></div>' +
+    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">' + totalSoal.toLocaleString('id-ID') + '</p><p class="text-[11px] text-slate-400">' + t('stat_questions') + '</p></div>' +
+    '<div class="exec-card rounded-xl p-2 sm:p-3"><p class="text-lg sm:text-xl font-extrabold text-white">90<span class="text-sm">' + t('minutes') + '</span></p><p class="text-[11px] text-slate-400">' + t('stat_sim') + '</p></div>';
   const _featured = COURSES_DATA.filter(c => c.semester === 'Semester 1').slice(0, 3).concat(COURSES_DATA.filter(c => c.semester === 'Semester 2').slice(0, 3));
   document.getElementById('featured-courses').innerHTML = _featured.map(courseCardHtml).join('');
 }
 function courseCardHtml(c) {
   const st = courseStats(c.code);
   const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+  const _hasData = st.best != null || st.answered > 0;
   return '<article class="exec-card course-card rounded-2xl p-5 space-y-3 flex flex-col">' +
-    '<div class="flex flex-wrap items-start justify-between gap-2"><span class="chip !text-sky-400 min-w-0 truncate">' + esc(c.code) + (c.altCode ? ' / ' + esc(c.altCode) : '') + '</span><span class="chip">Bank Soal • ' + st.total + ' soal</span></div>' +
+    '<div class="flex flex-wrap items-start justify-between gap-2"><span class="chip !text-sky-400 min-w-0 truncate">' + esc(c.code) + (c.altCode ? ' / ' + esc(c.altCode) : '') + '</span><span class="chip">' + t('card_bank_soal', { n: st.total }) + '</span></div>' +
     '<h3 class="font-bold text-white text-lg leading-snug">' + esc(c.title) + '</h3>' +
     '<p class="text-xs text-slate-400">' + esc(c.categoryTag) + '</p>' +
-    '<p class="text-sm text-slate-300">' + st.total + ' soal • Skor terbaik: ' + (st.best == null ? 'Belum ada data' : st.best + '%') + '</p>' +
-    '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-sky-400 rounded-full" style="width:' + pct + '%"></div></div>' +
-    '<p class="text-xs text-slate-500">' + st.answered + ' dari ' + st.total + ' soal sudah dijawab (' + pct + '%)</p>' +
-    '<div class="flex gap-2 pt-1 mt-auto"><button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'belajar\')" class="btn-secondary flex-1 py-2.5 rounded-xl text-sm">📖 Belajar</button>' +
-    '<button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'simulasi\')" class="btn-primary flex-1 py-2.5 rounded-xl text-sm">⏱️ Simulasi</button></div></article>';
+    (st.best != null ? '<p class="text-sm text-slate-300">' + esc(t('card_best', { pct: st.best })) + '</p>' : '') +
+    (_hasData ? '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-sky-400 rounded-full" style="width:' + pct + '%"></div></div><p class="text-xs text-slate-500">' + t('card_answered', { a: st.answered, t: st.total }) + '</p>' : '') +
+    '<div class="flex gap-2 pt-1 mt-auto"><button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'belajar\')" class="btn-secondary flex-1 py-2.5 rounded-xl text-sm">' + (appState.user ? '📖 ' : '🔒 ') + t('card_learn') + '</button>' +
+    '<button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'simulasi\')" class="btn-primary flex-1 py-2.5 rounded-xl text-sm">' + (appState.user ? '⏱️ ' : '🔒 ') + t('card_sim') + '</button></div></article>';
 }
 function setProdiFilter(v) { appState.selectedProdi = v; renderCourseCatalog(); }
 function setSemFilter(v) { appState.selectedSem = v; renderCourseCatalog(); }
@@ -939,8 +1728,8 @@ function renderCourseCatalog() {
   });
   document.querySelectorAll('.prodi-chip').forEach(b => { b.style.borderColor = b.dataset.prodi === appState.selectedProdi ? '#38BDF8' : ''; });
   document.querySelectorAll('.sem-chip').forEach(b => { b.style.borderColor = b.dataset.sem === appState.selectedSem ? '#38BDF8' : ''; });
-  document.getElementById('catalog-count').textContent = list.length + ' mata kuliah ditemukan • ' + list.reduce((n, c) => n + c.seeds.length, 0) + ' soal tersedia.';
-  document.getElementById('course-catalog').innerHTML = list.length ? list.map(courseCardHtml).join('') : '<p class="text-sm text-slate-400 col-span-full">Tidak ada mata kuliah yang cocok. Coba kata kunci atau filter lain.</p>';
+  document.getElementById('catalog-count').textContent = t('catalog_count', { n: list.length, total: list.reduce((n, c) => n + c.seeds.length, 0).toLocaleString('id-ID') });
+  document.getElementById('course-catalog').innerHTML = list.length ? list.map(courseCardHtml).join('') : '<p class="text-sm text-slate-400 col-span-full">' + esc(t('catalog_empty')) + '</p>';
 }
 
 /* ---------- Sesi latihan / simulasi ---------- */
@@ -974,7 +1763,7 @@ function ensureSession(code, wrongOnly) {
   return appState.sessions[code];
 }
 function openPracticeCourse(courseCode, customMode) {
-  if (!appState.user) { navigateTo('auth'); showToast('Masuk dulu untuk mulai latihan.'); return; }
+  if (!appState.user) { navigateTo('auth'); showToast(t('toast_login_first_practice')); return; }
   const course = getCourse(courseCode);
   appState.activeCourseCode = course.code;
   appState.currentQuestionIdx = 0;
@@ -992,6 +1781,28 @@ function setExamMode(mode) {
   if (mode === 'simulasi') startExamTimer(); else stopExamTimer();
   saveState(); renderExamWorkspace();
 }
+/* ---------- FITUR 1: mode jawaban Latihan (Belajar) ----------
+   'langsung' (default): koreksi + pembahasan muncul begitu opsi diklik, opsi lalu
+   dikunci; tombol "Soal Berikutnya" untuk lanjut.
+   'akhir': tanpa koreksi selama latihan; hasil + pembahasan
+   soal yang salah muncul sekaligus setelah Selesai.
+   Ganti mode di tengah latihan = mulai ulang dari soal 1 (konfirmasi
+   bila sudah ada jawaban). Simulasi tidak memakai mode ini. */
+function setAnswerMode(mode) {
+  if (mode !== 'langsung' && mode !== 'akhir') return;
+  if (appState.answerMode === mode) return;
+  if (appState.reviewMode) { appState.answerMode = mode; saveState(); renderExamWorkspace(); return; }
+  const code = appState.activeCourseCode;
+  const ans = appState.userAnswers[code] || {};
+  if (Object.keys(ans).length > 0 && !confirm(t('confirm_switch_answer_mode'))) return;
+  appState.answerMode = mode;
+  appState.userAnswers[code] = {};
+  appState.flaggedQuestions[code] = {};
+  appState.currentQuestionIdx = 0;
+  appState.reviewMode = false;
+  saveState(); renderExamWorkspace();
+  showToast(t('toast_answer_mode'));
+}
 function startExamTimer() {
   stopExamTimer();
   appState.timerSeconds = SIM_DURATION;
@@ -1001,7 +1812,7 @@ function startExamTimer() {
       appState.timerSeconds--;
       const el = document.getElementById('exam-timer');
       if (el) { el.textContent = fmtTime(appState.timerSeconds); el.classList.toggle('timer-low', appState.timerSeconds <= 600); }
-      if (appState.timerSeconds === 0) { showToast('Waktu simulasi habis. Sesi diselesaikan otomatis.'); finishExamSession(); }
+      if (appState.timerSeconds === 0) { showToast(t('toast_time_up')); finishExamSession(); }
     }
   }, 1000);
 }
@@ -1011,7 +1822,7 @@ function sessionQuestions() { const s = ensureSession(appState.activeCourseCode,
 function renderExamWorkspace() {
   const course = getCourse(appState.activeCourseCode);
   const questions = sessionQuestions();
-  if (!questions.length) { document.getElementById('q-text').textContent = 'Belum ada soal untuk mata kuliah ini.'; return; }
+  if (!questions.length) { document.getElementById('q-text').textContent = t('no_questions'); return; }
   const idx = Math.min(appState.currentQuestionIdx, questions.length - 1);
   appState.currentQuestionIdx = idx;
   const q = questions[idx];
@@ -1020,54 +1831,67 @@ function renderExamWorkspace() {
   document.getElementById('exam-course-badge').textContent = course.code + (course.altCode ? ' / ' + course.altCode : '') + ' • ' + course.semester;
   document.getElementById('exam-course-title').textContent = course.title;
   document.getElementById('exam-mode-badge').textContent = appState.examMode === 'simulasi'
-    ? 'Mode Simulasi UAS — 90 menit, pembahasan muncul setelah selesai.'
-    : 'Mode Belajar — pembahasan instan setelah kamu menjawab.';
+    ? t('mode_sim_badge')
+    : t('mode_learn_badge');
   document.getElementById('view-latihan').classList.toggle('exam-simulasi', appState.examMode === 'simulasi');
   const timerEl = document.getElementById('exam-timer');
   timerEl.classList.toggle('hidden', appState.examMode !== 'simulasi');
   timerEl.classList.toggle('timer-big', appState.examMode === 'simulasi');
   timerEl.classList.toggle('timer-low', appState.examMode === 'simulasi' && appState.timerSeconds <= 600);
   if (appState.examMode === 'simulasi') timerEl.textContent = fmtTime(appState.timerSeconds);
-  const finishLabel = appState.examMode === 'simulasi' ? 'Selesai & Lihat Skor' : 'Lihat Hasil & Pembahasan';
+  const finishLabel = appState.examMode === 'simulasi' ? t('finish_sim') : t('finish_learn');
   document.getElementById('btn-finish-exam').textContent = finishLabel;
   const finishPanel = document.getElementById('btn-finish-exam-panel');
   if (finishPanel) finishPanel.textContent = finishLabel;
-  document.getElementById('palette-summary').textContent = 'Dijawab ' + Object.keys(ans).length + ' • Ditandai ' + Object.keys(flagged).length + ' • Belum dijawab ' + (questions.length - Object.keys(ans).length) + ' dari ' + questions.length + ' soal';
+  document.getElementById('palette-summary').textContent = t('palette_summary', { a: Object.keys(ans).length, f: Object.keys(flagged).length, u: questions.length - Object.keys(ans).length, t: questions.length });
   document.getElementById('mode-belajar-btn').className = 'px-4 py-2 rounded-xl text-sm ' + (appState.examMode === 'belajar' ? 'btn-primary' : 'btn-secondary');
   document.getElementById('mode-simulasi-btn').className = 'px-4 py-2 rounded-xl text-sm ' + (appState.examMode === 'simulasi' ? 'btn-primary' : 'btn-secondary');
-  document.getElementById('exam-progress').textContent = 'Soal ' + (idx + 1) + ' / ' + questions.length + ' • Dijawab ' + Object.keys(ans).length + ' • Ditandai ' + Object.keys(flagged).length;
+  document.getElementById('exam-progress').textContent = t('exam_progress', { i: idx + 1, t: questions.length, a: Object.keys(ans).length, f: Object.keys(flagged).length });
   document.getElementById('q-modul').textContent = q.modul;
-  document.getElementById('q-number').textContent = 'Soal ' + (idx + 1) + ' dari ' + questions.length;
+  document.getElementById('q-number').textContent = t('q_number', { i: idx + 1, t: questions.length });
   document.getElementById('q-text').textContent = q.q;
   const letters = ['A', 'B', 'C', 'D'];
   const answered = ans[idx];
-  const showAnswer = appState.reviewMode || (appState.examMode === 'belajar' && answered !== undefined);
+  const instantMode = appState.examMode === 'belajar' && appState.answerMode === 'langsung';
+  const showAnswer = appState.reviewMode || (instantMode && answered !== undefined);
   document.getElementById('q-options-container').innerHTML = q.options.map((opt, i) => {
     let cls = 'opt-btn';
     if (answered === i) cls += ' selected';
     if (showAnswer && i === q.answer) cls += ' correct';
     if (showAnswer && answered === i && answered !== q.answer) cls += ' wrong';
-    const disabled = appState.reviewMode ? ' disabled' : '';
+    const disabled = (appState.reviewMode || (instantMode && answered !== undefined)) ? ' disabled' : '';
     return '<button type="button" class="' + cls + '"' + disabled + ' onclick="selectAnswerOption(' + i + ')"><span class="font-mono font-bold text-sky-400 mr-2">' + letters[i] + '.</span>' + esc(opt) + '</button>';
   }).join('');
   const expl = document.getElementById('q-explanation');
   if (showAnswer) {
     expl.classList.remove('hidden');
-    expl.innerHTML = '<strong>Pembahasan:</strong> ' + esc(q.explanation) + (answered === undefined ? '' : (answered === q.answer ? '<br/><span class="text-emerald-300">✓ Jawabanmu benar.</span>' : '<br/><span class="text-red-300">✗ Jawabanmu ' + letters[answered] + '. Kunci: ' + letters[q.answer] + '.</span>'));
+    expl.innerHTML = '<strong>' + esc(t('explanation_label')) + '</strong> ' + esc(q.explanation) + (answered === undefined ? '' : (answered === q.answer ? '<br/><span class="text-emerald-300">' + esc(t('answer_correct')) + '</span>' : '<br/><span class="text-red-300">' + esc(t('answer_wrong', { a: letters[answered], k: letters[q.answer] })) + '</span>'));
   } else { expl.classList.add('hidden'); expl.textContent = ''; }
-  document.getElementById('btn-flag').textContent = flagged[idx] ? '🚩 Sudah Ditandai — Klik untuk Batal' : '🚩 Tandai Ragu-ragu';
+  document.getElementById('btn-flag').textContent = flagged[idx] ? t('flagged') : t('flag');
   document.getElementById('question-palette').innerHTML = questions.map((_, i) => {
-    let cls = 'py-2 rounded-lg text-xs font-mono font-bold border ';
+    let cls = 'py-2.5 rounded-lg text-xs font-mono font-bold border ';
     if (i === idx) cls += 'bg-sky-500 text-white border-sky-500';
     else if (flagged[i]) cls += 'bg-amber-500/20 text-amber-300 border-amber-500/50';
     else if (ans[i] !== undefined) cls += 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
     else cls += 'bg-white/[0.03] text-slate-300 border-[#232838]';
     return '<button type="button" class="' + cls + '" onclick="jumpToQuestion(' + i + ')">' + (i + 1) + '</button>';
   }).join('');
+  const amRow = document.getElementById('answer-mode-row');
+  if (amRow) amRow.classList.toggle('hidden', appState.examMode !== 'belajar' || appState.reviewMode);
+  const amL = document.getElementById('answer-mode-langsung');
+  const amA = document.getElementById('answer-mode-akhir');
+  if (amL) amL.className = 'px-3 py-2 rounded-lg text-sm font-semibold ' + (appState.answerMode === 'langsung' ? 'btn-primary' : 'text-slate-400 hover:text-white');
+  if (amA) amA.className = 'px-3 py-2 rounded-lg text-sm font-semibold ' + (appState.answerMode === 'akhir' ? 'btn-primary' : 'text-slate-400 hover:text-white');
+  const nextAfter = document.getElementById('btn-next-answer');
+  if (nextAfter) nextAfter.classList.toggle('hidden', !(instantMode && answered !== undefined && !appState.reviewMode));
   if (appState.reviewMode) renderReviewList();
 }
 function selectAnswerOption(optionIdx) {
   if (appState.reviewMode) return;
+  if (appState.examMode === 'belajar' && appState.answerMode === 'langsung') {
+    const _ans0 = appState.userAnswers[appState.activeCourseCode] || {};
+    if (_ans0[appState.currentQuestionIdx] !== undefined) return; // soal sudah dijawab: opsi dikunci
+  }
   const code = appState.activeCourseCode;
   if (!appState.userAnswers[code]) appState.userAnswers[code] = {};
   appState.userAnswers[code][appState.currentQuestionIdx] = optionIdx;
@@ -1088,7 +1912,7 @@ function toggleNavDrawer(open) {
 }
 function jumpToQuestion(i) { appState.currentQuestionIdx = i; saveState(); renderExamWorkspace(); toggleNavDrawer(false); }
 function prevQuestion() { if (appState.currentQuestionIdx > 0) { appState.currentQuestionIdx--; saveState(); renderExamWorkspace(); } }
-function nextQuestion() { const qs = sessionQuestions(); if (appState.currentQuestionIdx < qs.length - 1) { appState.currentQuestionIdx++; saveState(); renderExamWorkspace(); } else { showToast('Ini soal terakhir. Klik tombol Selesai di bawah kartu soal untuk menyelesaikan sesi.'); } }
+function nextQuestion() { const qs = sessionQuestions(); if (appState.currentQuestionIdx < qs.length - 1) { appState.currentQuestionIdx++; saveState(); renderExamWorkspace(); } else { showToast(t('toast_last')); } }
 function finishExamSession() {
   toggleNavDrawer(false);
   const course = getCourse(appState.activeCourseCode);
@@ -1107,12 +1931,12 @@ function finishExamSession() {
   appState.reviewMode = true;
   saveState(); renderExamWorkspace();
   saveAttemptToSupabase(course, questions, ans, correct, pct);
-  const grade = pct >= 85 ? 'Sangat Siap' : pct >= 70 ? 'Siap' : pct >= 55 ? 'Perlu Latihan' : 'Perlu Belajar Lagi';
+  const grade = pct >= 85 ? t('grade_excellent') : pct >= 70 ? t('grade_ready') : pct >= 55 ? t('grade_practice') : t('grade_study');
   document.getElementById('modal-grade-badge').textContent = grade;
   document.getElementById('modal-course-name').textContent = course.code + ' — ' + course.title;
   document.getElementById('modal-score-value').textContent = pct + '%';
-  document.getElementById('modal-score-detail').textContent = correct + ' benar dari ' + questions.length + ' soal • ' + (Object.keys(ans).length - correct) + ' salah • ' + (questions.length - Object.keys(ans).length) + ' belum dijawab';
-  document.getElementById('modal-time-detail').textContent = elapsed == null ? 'Mode Belajar — tanpa batas waktu.' : 'Waktu simulasi terpakai: ' + fmtTime(elapsed) + ' dari 01:30:00.';
+  document.getElementById('modal-score-detail').textContent = t('modal_score_detail', { c: correct, t: questions.length, w: Object.keys(ans).length - correct, u: questions.length - Object.keys(ans).length });
+  document.getElementById('modal-time-detail').textContent = elapsed == null ? t('modal_time_learn') : t('modal_time_sim', { elapsed: fmtTime(elapsed) });
   document.getElementById('score-modal').classList.remove('hidden');
 }
 function closeScoreModal() { document.getElementById('score-modal').classList.add('hidden'); }
@@ -1123,15 +1947,31 @@ function renderReviewList() {
   const ans = appState.userAnswers[course.code] || {};
   const letters = ['A', 'B', 'C', 'D'];
   document.getElementById('exam-review').classList.remove('hidden');
-  document.getElementById('review-list').innerHTML = questions.map((q, i) => {
+  const isEndMode = appState.examMode === 'belajar' && appState.answerMode === 'akhir';
+  const wrongIdx = questions.map((q, i) => i).filter(i => ans[i] !== questions[i].answer);
+  const correctCount = questions.filter((q, i) => ans[i] === q.answer).length;
+  const subEl = document.getElementById('review-subtitle');
+  if (subEl) subEl.textContent = t(isEndMode ? 'review_subtitle_wrong' : 'review_subtitle');
+  const summaryEl = document.getElementById('review-summary');
+  if (summaryEl) {
+    summaryEl.innerHTML = isEndMode
+      ? '<div class="rounded-xl border border-[#232838] bg-[#0B0F19] p-4 space-y-1">' +
+        '<p class="text-base font-bold text-white">' + esc(t('review_summary', { c: correctCount, t: questions.length, w: wrongIdx.length })) + '</p>' +
+        (wrongIdx.length ? '' : '<p class="text-sm text-emerald-300">' + esc(t('review_all_correct')) + '</p>') +
+        '</div>'
+      : '';
+  }
+  const listIdx = isEndMode ? wrongIdx : questions.map((q, i) => i);
+  document.getElementById('review-list').innerHTML = listIdx.map(i => {
+    const q = questions[i];
     const a = ans[i];
     const ok = a === q.answer;
     return '<div class="rounded-xl border ' + (a === undefined ? 'border-[#232838]' : ok ? 'border-emerald-500/40' : 'border-red-500/40') + ' p-4 space-y-2">' +
-      '<p class="text-sm font-semibold text-white">Soal ' + (i + 1) + ' • ' + esc(q.modul) + '</p>' +
+      '<p class="text-sm font-semibold text-white">' + esc(t('q_label', { i: i + 1, modul: q.modul })) + '</p>' +
       '<p class="text-sm text-slate-300">' + esc(q.q) + '</p>' +
-      '<p class="text-sm ' + (a === undefined ? 'text-slate-400' : ok ? 'text-emerald-300' : 'text-red-300') + '">Jawabanmu: ' + (a === undefined ? 'Belum dijawab' : letters[a] + ' — ' + esc(q.options[a])) + '</p>' +
-      '<p class="text-sm text-emerald-300">Kunci: ' + letters[q.answer] + ' — ' + esc(q.options[q.answer]) + '</p>' +
-      '<p class="text-sm text-slate-400"><strong class="text-slate-200">Pembahasan:</strong> ' + esc(q.explanation) + '</p></div>';
+      '<p class="text-sm ' + (a === undefined ? 'text-slate-400' : ok ? 'text-emerald-300' : 'text-red-300') + '">' + esc(t('your_answer')) + ' ' + (a === undefined ? esc(t('not_answered')) : letters[a] + ' — ' + esc(q.options[a])) + '</p>' +
+      '<p class="text-sm text-emerald-300">' + esc(t('key_label')) + ' ' + letters[q.answer] + ' — ' + esc(q.options[q.answer]) + '</p>' +
+      '<p class="text-sm text-slate-400"><strong class="text-slate-200">' + esc(t('explanation_label')) + '</strong> ' + esc(q.explanation) + '</p></div>';
   }).join('');
 }
 function retryWrongQuestions() {
@@ -1140,20 +1980,20 @@ function retryWrongQuestions() {
   const ans = appState.userAnswers[course.code] || {};
   const questions = sessionQuestions();
   const wrongCount = questions.filter((q, i) => ans[i] !== undefined && ans[i] !== q.answer).length;
-  if (!wrongCount) { showToast('Tidak ada soal yang salah di sesi ini.'); return; }
+  if (!wrongCount) { showToast(t('toast_no_wrong')); return; }
   ensureSession(course.code, true);
   appState.currentQuestionIdx = 0; appState.reviewMode = false;
   if (appState.examMode === 'simulasi') startExamTimer(); else stopExamTimer();
   saveState(); renderExamWorkspace();
-  showToast('Mode ulangi: ' + wrongCount + ' soal yang salah.');
+  showToast(t('toast_retry', { n: wrongCount }));
 }
 function resetCourseAttempt() {
   const code = appState.activeCourseCode;
-  if (!confirm('Reset semua jawaban, tanda, dan sesi untuk ' + getCourse(code).title + '? Skor terbaik tetap tersimpan.')) return;
+  if (!confirm(t('confirm_reset', { title: getCourse(code).title }))) return;
   delete appState.userAnswers[code]; delete appState.flaggedQuestions[code]; delete appState.sessions[code];
   appState.currentQuestionIdx = 0; appState.reviewMode = false;
   saveState(); renderExamWorkspace();
-  showToast('Jawaban untuk mata kuliah ini sudah direset.');
+  showToast(t('toast_reset'));
 }
 
 const AVATAR_KEY = 'ujianku_avatar_v5';
@@ -1177,17 +2017,17 @@ function onAvatarSelected(e) {
   const file = e.target && e.target.files ? e.target.files[0] : null;
   if (e.target) e.target.value = '';
   if (!file) return;
-  if (file.type !== 'image/jpeg' && file.type !== 'image/png') { showToast('Pilih foto JPG atau PNG.'); return; }
-  if (file.size > 500 * 1024) { showToast('Foto terlalu besar (maksimal 500 KB).'); return; }
+  if (file.type !== 'image/jpeg' && file.type !== 'image/png') { showToast(t('toast_photo_type')); return; }
+  if (file.size > 500 * 1024) { showToast(t('toast_photo_big')); return; }
   const reader = new FileReader();
   reader.onload = () => {
     try {
       localStorage.setItem(AVATAR_KEY, reader.result);
       renderProfileAvatar();
-      showToast('Foto profil diperbarui. Foto tersimpan di perangkat ini.');
-    } catch (err) { showToast('Foto gagal disimpan di perangkat ini.'); }
+      showToast(t('toast_photo_updated'));
+    } catch (err) { showToast(t('toast_photo_save_fail')); }
   };
-  reader.onerror = () => showToast('Foto gagal dibaca.');
+  reader.onerror = () => showToast(t('toast_photo_read_fail'));
   reader.readAsDataURL(file);
 }
 /* ---------- Profil ---------- */
@@ -1208,7 +2048,7 @@ function profileChartHtml() {
   const pts = h.map((p, i) => xs[i].toFixed(1) + ',' + ys[i].toFixed(1)).join(' ');
   const area = P + ',' + (H - P) + ' ' + pts + ' ' + (W - P) + ',' + (H - P);
   const dots = h.map((p, i) => '<circle cx="' + xs[i].toFixed(1) + '" cy="' + ys[i].toFixed(1) + '" r="3" fill="#3b82f6" stroke="#0B0F19" stroke-width="1"/>').join('');
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full" role="img" aria-label="Grafik riwayat skor">' +
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full" role="img" aria-label="' + t('chart_aria') + '">' +
     '<polygon points="' + area + '" fill="rgba(59,130,246,0.12)"/>' +
     '<polyline points="' + pts + '" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg>' +
     '<div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>' + h[0].score + '%</span><span>' + h[h.length - 1].score + '%</span></div>';
@@ -1234,26 +2074,25 @@ function renderProfile() {
   const avg = bestCount ? Math.round(totalBest / bestCount) : null;
   document.getElementById('profile-avg-value').textContent = avg == null ? '—' : avg + '%';
   document.getElementById('profile-avg-note').textContent = avg == null
-    ? 'Belum ada data'
-    : 'Dari ' + bestCount + ' mata kuliah yang sudah dikerjakan';
+    ? t('no_data')
+    : t('avg_note', { n: bestCount });
   const chartHtml = profileChartHtml();
   document.getElementById('profile-chart').innerHTML = chartHtml;
   document.getElementById('profile-chart-note').textContent = chartHtml
-    ? 'Riwayat skor dari ' + (appState.scoreHistory || []).length + ' sesi yang diselesaikan.'
-    : 'Belum ada data — kerjakan satu sesi latihan atau simulasi untuk melihat grafik skor.';
+    ? t('chart_note', { n: (appState.scoreHistory || []).length })
+    : t('chart_note_empty');
   document.getElementById('profile-stats').innerHTML =
-    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mata kuliah dikerjakan</p><p class="text-2xl font-extrabold text-white mt-1">' + attempted + '</p></div>' +
-    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Soal dijawab</p><p class="text-2xl font-extrabold text-white mt-1">' + answered + '</p></div>' +
-    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Jawaban benar</p><p class="text-2xl font-extrabold text-white mt-1">' + correct + '</p></div>' +
-    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rata-rata skor terbaik</p><p class="text-2xl font-extrabold text-white mt-1">' + (avg == null ? 'Belum ada data' : avg + '%') + '</p></div>';
+    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">' + t('stat_courses_done') + '</p><p class="text-2xl font-extrabold text-white mt-1">' + attempted + '</p></div>' +
+    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">' + t('stat_answered') + '</p><p class="text-2xl font-extrabold text-white mt-1">' + answered + '</p></div>' +
+    '<div class="exec-card rounded-xl p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">' + t('stat_correct') + '</p><p class="text-2xl font-extrabold text-white mt-1">' + correct + '</p></div>';
   document.getElementById('profile-courses').innerHTML = COURSES_DATA.map(c => {
     const st = courseStats(c.code);
     const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
     return '<div class="space-y-1.5">' +
       '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-200">' + esc(c.title) + '</p><p class="text-sm font-semibold text-sky-400 shrink-0">' + pct + '%</p></div>' +
       '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:' + pct + '%"></div></div>' +
-      '<p class="text-xs text-slate-500">' + st.answered + '/' + st.total + ' dijawab • Skor terbaik: ' + (st.best == null ? 'Belum ada data' : st.best + '%') +
-      ' • <button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'belajar\')" class="text-sky-400 hover:text-sky-300">Lanjutkan</button></p></div>';
+      '<p class="text-xs text-slate-500">' + esc(t('course_answered_best', { a: st.answered, t: st.total, best: st.best == null ? t('no_data') : st.best + '%' })) +
+      ' • <button type="button" onclick="openPracticeCourse(\'' + c.code + '\',\'belajar\')" class="text-sky-400 hover:text-sky-300">' + esc(t('continue')) + '</button></p></div>';
   }).join('');
 }
 function toggleProfileEdit() {
@@ -1274,26 +2113,26 @@ function saveProfileEdit(e) {
   saveState(); updateAuthUI(); renderProfile();
   upsertSupabaseProfile();
   document.getElementById('profile-edit-form').classList.add('hidden');
-  showToast('Profil berhasil diperbarui.');
+  showToast(t('toast_profile_saved'));
 }
 function exportProgressReport() {
   if (!appState.user) return;
-  const lines = ['====================================================', 'LAPORAN PROGRES LATIHAN UAS — UJIANKU (MyUAS)', '====================================================', 'Nama: ' + appState.user.name, 'NIM: ' + (appState.user.nim || '-'), 'Prodi: ' + (appState.user.prodi || '-'), ''];
+  const lines = ['====================================================', t('report_title'), '====================================================', t('report_name') + ' ' + appState.user.name, 'NIM: ' + (appState.user.nim || '-'), t('report_prodi') + ' ' + (appState.user.prodi || '-'), ''];
   COURSES_DATA.forEach(c => {
     const st = courseStats(c.code);
-    lines.push(c.code + ' — ' + c.title + ': ' + st.answered + '/' + st.total + ' dijawab, skor terbaik ' + (st.best == null ? '-' : st.best + '%'));
+    lines.push(t('report_course_line', { code: c.code, title: c.title, a: st.answered, t: st.total, best: st.best == null ? '-' : st.best + '%' }));
   });
   const noteParts = Object.keys(VERIFIED).map(sem => {
     const total = semesterTotalSoal(sem);
-    return sem + ': ' + total + ' soal, ' + VERIFIED[sem] + ' terdukung isi BMP UT, ' + (total - VERIFIED[sem]) + ' belum terverifikasi terhadap BMP';
+    return t('report_sem_note', { sem: sem, total: total, v: VERIFIED[sem], u: total - VERIFIED[sem] });
   });
-  lines.push('', 'Catatan: 2.350 soal — ' + noteParts.join('; ') + ' — verifikasi masih berjalan.');
+  lines.push('', t('report_note', { parts: noteParts.join('; ') }));
   const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = 'Laporan_Progres_UJIANKU_' + (appState.user.nim || 'mahasiswa') + '.txt';
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  showToast('Laporan progres latihan berhasil diunduh.');
+  showToast(t('toast_report_downloaded'));
 }
 
 /* ---------- Berbagi tautan ---------- */
@@ -1301,13 +2140,13 @@ function copyTextFallback(text) {
   const ta = document.createElement('textarea');
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); showToast('Tautan berhasil disalin.'); } catch (e) { showToast('Gagal menyalin tautan.'); }
+  try { document.execCommand('copy'); showToast(t('toast_link_copied_generic')); } catch (e) { showToast(t('toast_link_fail')); }
   ta.remove();
 }
 function copyPracticeShareLink(courseCode) {
   const course = getCourse(courseCode);
   const url = location.href.split('#')[0] + '#latihan/' + course.code;
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => showToast('Tautan latihan ' + course.code + ' disalin.')).catch(() => copyTextFallback(url));
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => showToast(t('toast_link_copied', { code: course.code }))).catch(() => copyTextFallback(url));
   else copyTextFallback(url);
 }
 function copyCurrentExamLink() { copyPracticeShareLink(appState.activeCourseCode); }
@@ -1343,7 +2182,7 @@ function initQuantum() {
   const navyMat = new THREE.MeshStandardMaterial({ color: 0x141b2e, metalness: 0.55, roughness: 0.32 });
   const navyMat2 = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.38 });
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.25, emissive: 0x92600a, emissiveIntensity: 0.25 });
-  const pageMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.05, roughness: 0.55 });
+  const pageMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.05, roughness: 0.6 });
 
   // --- Topi wisuda (mortarboard): hero object di tengah ---
   const cap = new THREE.Group(); cap.position.y = 0.55; world.add(cap);
@@ -1381,7 +2220,7 @@ function initQuantum() {
 
   // --- 3 cincin orbit miring, rotasi berbeda ---
   const rings = [];
-  [[2.6, 0x38bdf8, 0.55], [2.95, 0xfbbf24, 0.4], [3.25, 0x2dd4bf, 0.35]].forEach((cfg, i) => {
+  [[2.6, 0x38bdf8, 0.55], [2.95, 0xfbbf24, 0.4], [3.0, 0x2dd4bf, 0.3]].forEach((cfg, i) => {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(cfg[0], 0.022, 8, 96), new THREE.MeshBasicMaterial({ color: cfg[1], transparent: true, opacity: cfg[2] }));
     ring.rotation.x = Math.PI / 2.3 + i * 0.35; ring.rotation.y = i * 0.6;
     world.add(ring); rings.push(ring);
@@ -1494,8 +2333,8 @@ function initQuantum() {
   quantum.explode = () => { quantum.exploded = !quantum.exploded; };
   quantum.reset = () => { camera.position.set(0, 2.4, isMobile ? 8.2 : 6.8); quantum.exploded = false; quantum.explodeFactor = 1; if (controls) controls.reset(); };
 }
-function triggerQuantumPulse() { if (quantum.pulse) quantum.pulse(); else showToast('Visual 3D belum aktif.'); }
-function toggleQuantumExplode() { if (quantum.explode) { quantum.explode(); showToast(quantum.exploded ? 'Mode Sebar aktif.' : 'Mode Sebar mati.'); } }
+function triggerQuantumPulse() { if (quantum.pulse) quantum.pulse(); else showToast(t('toast_3d_inactive')); }
+function toggleQuantumExplode() { if (quantum.explode) { quantum.explode(); showToast(quantum.exploded ? t('toast_explode_on') : t('toast_explode_off')); } }
 function resetQuantumCamera() { if (quantum.reset) quantum.reset(); }
 
 
@@ -1513,8 +2352,7 @@ document.getElementById('score-modal').addEventListener('click', e => { if (e.ta
 
 /* ---------- Init ---------- */
 loadState();
-renderVerifyChips();
-updateAuthUI();
+applyI18n();
 renderProfileAvatar();
 if (appState.user) { /* lanjutkan sesi sebelumnya */ } else { appState.currentView = 'beranda'; }
 navigateTo(appState.user ? (appState.currentView || 'beranda') : 'beranda');
