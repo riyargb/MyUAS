@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>UJIANKU — Platform Latihan Soal UAS</title>
 <meta name="description" content="UJIANKU (MyUAS): platform latihan soal UAS mandiri. 7.200 entri soal tampil (5.650 soal unik) Semester 1 sampai 8 untuk Manajemen, Sistem Informasi, dan Sains Data, Mode Belajar dengan pembahasan instan dan Simulasi UAS 90 menit." />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0B0F19" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="UJIANKU" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -514,7 +521,7 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v16</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v17</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -536,6 +543,18 @@ canvas{display:block}
   </div>
 </div>
 
+<!-- ================= PWA: BANNER INSTALASI ================= -->
+<div id="pwa-install-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-md">
+  <div class="exec-card rounded-2xl p-4 shadow-xl space-y-2">
+    <p class="text-sm font-bold text-white" data-i18n="pwa_install_title">Pasang UJIANKU sebagai aplikasi</p>
+    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="pwa_install_text">Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.</p>
+    <div class="flex gap-2">
+      <button type="button" id="pwa-install-btn" onclick="promptPwaInstall()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="pwa_install_button">Instal Aplikasi</button>
+      <button type="button" onclick="dismissPwaInstall()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="pwa_install_dismiss">Nanti Saja</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= TOAST ================= -->
 <div id="toast-notification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[90vw]">
   <div class="bg-[#181D2B] border border-[#232838] rounded-xl px-4 py-3 text-sm text-white shadow-xl break-words"><span id="toast-message"></span></div>
@@ -543,7 +562,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v16 — v15 + kesiapan migrasi Supabase FST (attempts dikirim dengan prodi + set_id; skor terbaik dibaca per prodi), koreksi kode FSAB4301 (Sains Data S6), Profil per prodi + Total gabungan, basis hitung tampil 7.200 yang konsisten di semua tempat, dan sapu bersih audit v16 (F01–F26). Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v17 — v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -707,7 +726,13 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v16",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v17",
+  "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
+  "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
+  "pwa_install_button": "Instal Aplikasi",
+  "pwa_install_dismiss": "Nanti Saja",
+  "pwa_install_done": "UJIANKU terpasang. Selamat berlatih!",
+  "pwa_offline_note": "Kamu sedang offline. Soal yang sudah dimuat tetap bisa dibuka.",
   "about_questions": "Tentang soal",
   "nav_questions": "Navigasi Soal",
   "nav_questions_btn": "▦ Navigasi Soal",
@@ -957,7 +982,13 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v16",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v17",
+  "pwa_install_title": "UJIANKU를 앱으로 설치",
+  "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
+  "pwa_install_button": "앱 설치",
+  "pwa_install_dismiss": "나중에",
+  "pwa_install_done": "UJIANKU가 설치되었습니다. 즐겁게 연습하세요!",
+  "pwa_offline_note": "현재 오프라인입니다. 이미 불러온 문제는 계속 풀 수 있습니다.",
   "about_questions": "문제에 대해",
   "nav_questions": "문제 이동",
   "nav_questions_btn": "▦ 문제 이동",
@@ -1207,7 +1238,13 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v16",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v17",
+  "pwa_install_title": "UJIANKUをアプリとしてインストール",
+  "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
+  "pwa_install_button": "アプリをインストール",
+  "pwa_install_dismiss": "後で",
+  "pwa_install_done": "UJIANKUをインストールしました。練習を楽しんでください！",
+  "pwa_offline_note": "現在オフラインです。読み込み済みの問題は引き続き解けます。",
   "about_questions": "問題について",
   "nav_questions": "問題ナビゲーション",
   "nav_questions_btn": "▦ 問題ナビゲーション",
@@ -1457,7 +1494,13 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v16",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v17",
+  "pwa_install_title": "将 UJIANKU 安装为应用",
+  "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
+  "pwa_install_button": "安装应用",
+  "pwa_install_dismiss": "稍后",
+  "pwa_install_done": "UJIANKU 已安装。祝练习愉快！",
+  "pwa_offline_note": "您当前处于离线状态。已加载的题目仍可继续作答。",
   "about_questions": "关于题目",
   "nav_questions": "题目导航",
   "nav_questions_btn": "▦ 题目导航",
@@ -2768,6 +2811,52 @@ document.addEventListener('keydown', e => {
 });
 document.getElementById('score-modal').addEventListener('click', e => { if (e.target.id === 'score-modal') closeScoreModal(); });
 
+/* ---------- PWA: instalasi + service worker (v17) ---------- */
+let _pwaDeferredPrompt = null;
+let _pwaInstalled = false;
+function isPwaStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+    || window.navigator.standalone === true;
+}
+function maybeShowPwaInstall() {
+  const banner = document.getElementById('pwa-install-banner');
+  if (!banner) return;
+  if (_pwaInstalled || isPwaStandalone() || !_pwaDeferredPrompt) { banner.classList.add('hidden'); return; }
+  banner.classList.remove('hidden');
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  _pwaDeferredPrompt = e;
+  maybeShowPwaInstall();
+});
+window.addEventListener('appinstalled', () => {
+  _pwaInstalled = true;
+  _pwaDeferredPrompt = null;
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.classList.add('hidden');
+  showToast(t('pwa_install_done'));
+});
+async function promptPwaInstall() {
+  if (!_pwaDeferredPrompt) return;
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.classList.add('hidden');
+  _pwaDeferredPrompt.prompt();
+  try { await _pwaDeferredPrompt.userChoice; } catch (e) {}
+  _pwaDeferredPrompt = null;
+}
+function dismissPwaInstall() {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.classList.add('hidden');
+  _pwaDeferredPrompt = null;
+}
+function registerPwaServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  });
+}
+window.addEventListener('offline', () => showToast(t('pwa_offline_note')));
+
 /* ---------- Init ---------- */
 loadState();
 migrateLegacyCourseKeys();
@@ -2777,6 +2866,7 @@ if (appState.user) { /* lanjutkan sesi sebelumnya */ } else { appState.currentVi
 navigateTo(appState.user ? (appState.currentView || 'beranda') : 'beranda');
 renderBeranda();
 initSupabaseAuth();
+registerPwaServiceWorker();
 try { initQuantum(); } catch (e) { document.getElementById('quantum-fallback').classList.remove('hidden'); }
 </script>
 </body>
