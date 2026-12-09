@@ -123,6 +123,34 @@ canvas{display:block}
   #nav-backdrop{display:none}
   #view-latihan.nav-open #nav-backdrop{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6)}
 }
+/* v22: ANIMASI PROFIL DEVELOPER — disalin dari MesinJurnal "Tentang Developer"
+   (index.html MesinJurnal baris 187-218 + startTyping). Animasi platform
+   video pendek yang dikecualikan TIDAK disalin.
+   Semua animasi hanya transform/opacity (ringan di HP). */
+.dev-name-anim{background:linear-gradient(90deg,#c9a96e,#e8c99a,#38bdf8,#c0392b,#c9a96e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nameColor 6s ease infinite}
+@keyframes nameColor{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.dev-bio{min-height:4.25rem}
+.dev-bio-cursor{animation:blink .8s infinite;color:#c9a96e}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.dev-section-glow{animation:headerGlow 3s ease-in-out infinite}
+@keyframes headerGlow{0%,100%{text-shadow:0 0 0 rgba(201,169,110,0)}50%{text-shadow:0 0 8px rgba(201,169,110,.6)}}
+.dev-slide-in{animation:slideIn .4s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+.dev-tag-float{animation:tagFloat 3s ease-in-out infinite}
+.dev-tag-float:hover{scale:1.08;background:rgba(201,169,110,.25)}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.dev-cert{position:relative}
+.dev-cert::after{content:'\2713';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#c9a96e;font-size:12px;opacity:.6}
+.dev-shimmer{position:relative;overflow:hidden}
+.dev-shimmer::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,169,110,.15),transparent);animation:shimmer 3s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+.dev-built-breathe{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .dev-name-anim,.dev-section-glow,.dev-slide-in,.dev-tag-float,.dev-cert,.dev-built-breathe,.dev-bio-cursor{animation:none !important}
+  .dev-shimmer::before{display:none}
+  .dev-bio-cursor{display:none}
+}
 </style>
 </head>
 <body>
@@ -488,9 +516,9 @@ canvas{display:block}
         </div>
         <div class="min-w-0">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="dev_title">Tentang Developer</p>
-          <h2 class="text-2xl font-bold text-white mt-1">Salman</h2>
+          <h2 class="text-2xl font-bold text-white mt-1 dev-name-anim">Salman</h2>
           <p class="text-sm text-sky-400 font-medium mt-0.5">Mahasiswa Sistem Informasi | AI Engineer Track | Jakarta</p>
-          <p class="text-sm text-slate-400 leading-relaxed mt-2">Mahasiswa aktif Universitas Terbuka (UPBJJ Jakarta Barat) yang passionate di bidang AI Engineering, Web Development, dan Cybersecurity.</p>
+          <p class="text-sm text-slate-400 leading-relaxed mt-2 dev-bio"><span id="dev-typed-bio">Mahasiswa aktif Universitas Terbuka (UPBJJ Jakarta Barat) yang passionate di bidang AI Engineering, Web Development, dan Cybersecurity.</span><span class="dev-bio-cursor" aria-hidden="true">|</span></p>
           <a href="https://www.linkedin.com/in/salman-andreas-1aa7173a7" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm mt-4" data-i18n="dev_linkedin">LinkedIn</a>
         </div>
       </div>
@@ -498,55 +526,56 @@ canvas{display:block}
     <!-- ============ PORTOFOLIO + TECH STACK + SERTIFIKAT (v21) ============ -->
     <div class="exec-card rounded-2xl p-6 space-y-6">
       <div>
-        <h2 class="text-lg font-bold text-white" data-i18n="dev_portfolio">Portofolio</h2>
+        <h2 class="dev-section-glow text-lg font-bold text-white" data-i18n="dev_portfolio">Portofolio</h2>
       </div>
       <div>
-        <h3 class="text-sm font-bold text-white" data-i18n="dev_bots">Bots &amp; AI</h3>
+        <h3 class="dev-section-glow text-sm font-bold text-white" data-i18n="dev_bots">Bots &amp; AI</h3>
         <ul class="space-y-2 text-sm mt-3">
-          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><span class="font-semibold text-white">KontenAI</span><span class="text-slate-400"> — Telegram bot content creation (Groq + Pollinations.ai + Gemini)</span></li>
-          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><a href="https://salman0812.github.io/FraudDetection-ByMe/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-400 hover:text-sky-300 underline">Fraud Detection</a><span class="text-slate-400"> — ML project deteksi transaksi mencurigakan</span></li>
-          <li class="dev-bot-item rounded-xl border border-[#232838] bg-[#111827]/60 p-4"><span class="font-semibold text-white">SalmanHelper</span><span class="text-slate-400"> — Google Gemini Gem dengan 5 modul akademik</span></li>
+          <li class="dev-bot-item dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 p-4" style="animation-delay:0.05s"><span class="font-semibold text-white">KontenAI</span><span class="text-slate-400"> — Telegram bot content creation (Groq + Pollinations.ai + Gemini)</span></li>
+          <li class="dev-bot-item dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 p-4" style="animation-delay:0.1s"><a href="https://salman0812.github.io/FraudDetection-ByMe/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-400 hover:text-sky-300 underline">Fraud Detection</a><span class="text-slate-400"> — ML project deteksi transaksi mencurigakan</span></li>
+          <li class="dev-bot-item dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 p-4" style="animation-delay:0.15s"><span class="font-semibold text-white">SalmanHelper</span><span class="text-slate-400"> — Google Gemini Gem dengan 5 modul akademik</span></li>
         </ul>
       </div>
       <div>
-        <h3 class="text-sm font-bold text-white" data-i18n="dev_web">Web Apps</h3>
+        <h3 class="dev-section-glow text-sm font-bold text-white" data-i18n="dev_web">Web Apps</h3>
         <div id="dev-web-grid" class="grid gap-3 sm:grid-cols-2 mt-3">
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://mesin-jurnal.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Jurnal</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Pencarian &amp; manajemen referensi jurnal ilmiah</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://chiese.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chiese</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Game boosting marketplace</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://kanjime.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">KanjiMe</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">JLPT learning PWA dengan AI + sertifikat</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://mesintugas.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Tugas UT</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">AI academic assistant, Next.js + FastAPI + Groq</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://chuangku.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chuang Ku</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Digital marketplace + Telegram bot</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://businessanalytic.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Business Analytic AI</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Dashboard analitik berbasis AI</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://cliniqu.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">ClinIQ</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Medical analytics app</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://salman0812.github.io/CodingCamp-30Mar26-salman/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Expense &amp; Budget Visualizer</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Budget tracker</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://michisirube.vercel.app/index.html" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Michishirube</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Japanese Learning Journey, kuis Kana/Kanji/kosakata + roadmap English &amp; Python</span></a>
-          <a class="dev-project-card block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" href="https://myuas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">UJIANKU / MyUAS <span class="ml-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300" data-i18n="dev_current">Sedang berjalan</span></span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Platform latihan soal UAS mandiri — bukan soal UAS resmi dan tidak berafiliasi dengan Universitas Terbuka</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.05s" href="https://mesin-jurnal.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Jurnal</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Pencarian &amp; manajemen referensi jurnal ilmiah</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.1s" href="https://chiese.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chiese</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Game boosting marketplace</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.15s" href="https://kanjime.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">KanjiMe</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">JLPT learning PWA dengan AI + sertifikat</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.2s" href="https://mesintugas.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Mesin Tugas UT</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">AI academic assistant, Next.js + FastAPI + Groq</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.25s" href="https://chuangku.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Chuang Ku</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Digital marketplace + Telegram bot</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.3s" href="https://businessanalytic.vercel.app" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Business Analytic AI</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Dashboard analitik berbasis AI</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.35s" href="https://cliniqu.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">ClinIQ</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Medical analytics app</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.4s" href="https://salman0812.github.io/CodingCamp-30Mar26-salman/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Expense &amp; Budget Visualizer</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Budget tracker</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.45s" href="https://michisirube.vercel.app/index.html" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">Michishirube</span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Japanese Learning Journey, kuis Kana/Kanji/kosakata + roadmap English &amp; Python</span></a>
+          <a class="dev-project-card dev-slide-in block rounded-xl border border-[#232838] bg-[#111827]/60 p-4 hover:border-sky-500/60 transition-colors" style="animation-delay:0.5s" href="https://myuas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="flex items-start justify-between gap-2"><span class="font-semibold text-white text-sm">UJIANKU / MyUAS <span class="ml-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300" data-i18n="dev_current">Sedang berjalan</span></span><span class="text-xs text-sky-400 whitespace-nowrap"><span data-i18n="dev_visit">Kunjungi</span> <span aria-hidden="true">&#8599;</span></span></span><span class="block text-xs text-slate-400 leading-relaxed mt-1">Platform latihan soal UAS mandiri — bukan soal UAS resmi dan tidak berafiliasi dengan Universitas Terbuka</span></a>
         </div>
       </div>
       <div>
-        <h3 class="text-sm font-bold text-white" data-i18n="dev_stack">Tech Stack</h3>
+        <h3 class="dev-section-glow text-sm font-bold text-white" data-i18n="dev_stack">Tech Stack</h3>
         <div class="flex flex-wrap gap-2 mt-3">
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Python</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">JavaScript</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">TypeScript</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Next.js</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">FastAPI</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Supabase</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Groq</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Git</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Kali Linux</span>
-          <span class="rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Claude</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Python</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">JavaScript</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">TypeScript</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Next.js</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">FastAPI</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Supabase</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Groq</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Git</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Kali Linux</span>
+          <span class="dev-tag-float rounded-full border border-[#232838] bg-[#111827]/60 px-3 py-1 text-xs text-slate-300">Claude</span>
         </div>
       </div>
       <div>
-        <h3 class="text-sm font-bold text-white" data-i18n="dev_certs">Sertifikat</h3>
-        <ul class="list-disc pl-5 space-y-1 text-sm text-slate-300 mt-3">
-          <li>RevoU Applied AI</li>
-          <li>Microsoft Elevate (Generative AI &amp; ML)</li>
-          <li>Dicoding METC (Microsoft Fabric + Azure Gen AI)</li>
-          <li>DBS Coding Camp AI Engineer Track</li>
+        <h3 class="dev-section-glow text-sm font-bold text-white" data-i18n="dev_certs">Sertifikat</h3>
+        <ul class="space-y-2 mt-3">
+          <li class="dev-cert dev-shimmer dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 px-4 py-3 pr-8 text-sm text-slate-300" style="animation-delay:0s">RevoU Applied AI</li>
+          <li class="dev-cert dev-shimmer dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 px-4 py-3 pr-8 text-sm text-slate-300" style="animation-delay:0.3s">Microsoft Elevate (Generative AI &amp; ML)</li>
+          <li class="dev-cert dev-shimmer dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 px-4 py-3 pr-8 text-sm text-slate-300" style="animation-delay:0.6s">Dicoding METC (Microsoft Fabric + Azure Gen AI)</li>
+          <li class="dev-cert dev-shimmer dev-slide-in rounded-xl border border-[#232838] bg-[#111827]/60 px-4 py-3 pr-8 text-sm text-slate-300" style="animation-delay:0.9s">DBS Coding Camp AI Engineer Track</li>
         </ul>
       </div>
+      <p class="dev-built-breathe text-center text-xs text-slate-500 pt-4 mt-2 border-t border-[#232838]">UJIANKU — Dibangun oleh Salman · 2026</p>
     </div>
   </div>
   <div class="max-w-3xl">
@@ -629,7 +658,7 @@ canvas{display:block}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v21</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v22</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -670,7 +699,7 @@ canvas{display:block}
 
 <script>
 /* ============================================================
-   UJIANKU v21 — v20 + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v21 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v22 — v21 + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v22 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -834,7 +863,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v21",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v22",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -1102,7 +1131,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v21",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v22",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1370,7 +1399,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v21",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v22",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1638,7 +1667,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v21",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v22",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -1964,6 +1993,30 @@ function goBack() {
   _goingBack = true;
   try { navigateTo(prev || 'beranda'); } finally { _goingBack = false; }
 }
+
+/* v22: efek mengetik bio developer — disalin dari MesinJurnal startTyping:
+   ketik 45ms/huruf, jeda 2,5 dtk setelah selesai, hapus, ulangi dari awal.
+   Dimulai tiap kali halaman Tentang dibuka (hook di navigateTo). Bila
+   prefers-reduced-motion aktif, bio langsung tampil penuh tanpa mengetik. */
+const DEV_BIO_TEXT = 'Mahasiswa aktif Universitas Terbuka (UPBJJ Jakarta Barat) yang passionate di bidang AI Engineering, Web Development, dan Cybersecurity.';
+let devTypeTimer = null;
+function devTypingReducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function stopDevTyping() { if (devTypeTimer) { clearTimeout(devTypeTimer); devTypeTimer = null; } }
+function startDevTyping() {
+  const el = document.getElementById('dev-typed-bio');
+  if (!el) return;
+  stopDevTyping();
+  if (devTypingReducedMotion()) { el.textContent = DEV_BIO_TEXT; return; }
+  let i = 0, typing = true;
+  el.textContent = '';
+  function tick() {
+    if (typing) {
+      if (i < DEV_BIO_TEXT.length) { el.textContent += DEV_BIO_TEXT[i++]; devTypeTimer = setTimeout(tick, 45); }
+      else { typing = false; devTypeTimer = setTimeout(tick, 2500); }
+    } else { el.textContent = ''; i = 0; typing = true; devTypeTimer = setTimeout(tick, 400); }
+  }
+  devTypeTimer = setTimeout(tick, 600);
+}
 function navigateTo(view) {
   if (!_goingBack && view !== appState.currentView) {
     viewHistory.push(appState.currentView);
@@ -1983,6 +2036,7 @@ function navigateTo(view) {
   if (view === 'bank-soal') renderCourseCatalog();
   if (view === 'profil') renderProfile();
   if (view === 'latihan') renderExamWorkspace();
+  if (view === 'developer') startDevTyping(); else stopDevTyping();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   updateBackButton();
   saveState();
