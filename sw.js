@@ -1,9 +1,9 @@
-/* UJIANKU PWA — service worker v26.
+/* UJIANKU PWA — service worker v27.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
    lama, hamburger tanpa label "Menu") padahal v19 sudah live.
-   v20 memperbaikinya (dipertahankan di v26):
+   v20 memperbaikinya (dipertahankan di v27):
    - CACHE_VERSION naik ke 'v20' -> browser mengunduh SW baru ini, lalu
      skipWaiting + clients.claim mengaktifkannya segera dan activate
      menghapus SEMUA cache lama (ujianku-app-v17 dst).
@@ -14,7 +14,7 @@
    - Aset shell lain (manifest, ikon, og-image, CDN Tailwind/Three.js/
      Supabase-JS, font): tetap cache-first + perbarui cache di latar belakang.
    - Data dinamis Supabase: network-only, TIDAK di-cache (auth/API). */
-const CACHE_VERSION = 'v26';
+const CACHE_VERSION = 'v27';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
@@ -83,7 +83,7 @@ self.addEventListener('fetch', (event) => {
   /* 1. Supabase (auth/API/data dinamis): network-only, jangan di-cache. */
   if (isSupabaseRequest(url)) { event.respondWith(fetch(req)); return; }
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
-  /* 2. NAVIGASI (v26, dulu cache-first): NETWORK-FIRST + fallback cache.
+  /* 2. NAVIGASI (v27, dulu cache-first): NETWORK-FIRST + fallback cache.
      Online -> selalu versi terbaru dari server (dan simpan ke cache).
      Offline -> sajikan cache; bila belum ada cache -> halaman offline. */
   if (isNav) {

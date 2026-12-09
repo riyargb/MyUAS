@@ -113,10 +113,26 @@ canvas{display:block}
 @media (max-width:767px){ #bottom-nav{display:block} }
 .bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.55rem .25rem calc(.55rem + env(safe-area-inset-bottom, 0px));font-size:11px;line-height:1.2;color:#94a3b8;min-height:3.5rem}
 .bottom-nav-item.active{color:#38bdf8}
-/* v26: dropdown filter Bank Soal (select native, picker native di HP) + Dashboard Pengunjung */
-.filter-select{appearance:none;-webkit-appearance:none;background-color:#121623;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right .8rem center;border:1px solid #232838;border-radius:.75rem;padding:.65rem 2rem .65rem .8rem;font-size:.875rem;line-height:1.25;color:#fff;min-height:2.75rem;max-width:100%}
-.filter-select:focus{outline:none;border-color:#3b82f6}
-.filter-select option{background:#121623;color:#fff}
+/* v26: Dashboard Pengunjung */
+/* v27: dropdown kustom compact (ganti select native v26 — picker native memenuhi layar HP).
+   Tombol + menu popup kecil: max-height 240px (45vh di layar pendek) + overflow-y:auto,
+   jadi daftar panjang di-scroll DI DALAM menu. Menu membuka ke atas (.open-up) bila ruang bawah kurang. */
+.filter-dd{position:relative}
+.filter-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;background-color:#121623;border:1px solid #232838;border-radius:.75rem;padding:.65rem .8rem;font-size:.875rem;line-height:1.25;color:#fff;min-height:2.75rem;text-align:left;cursor:pointer}
+.filter-dd-btn:hover{border-color:#3b82f6}
+.filter-dd-btn:focus-visible{outline:none;border-color:#3b82f6;box-shadow:0 0 0 2px rgba(59,130,246,.35)}
+.filter-dd-btn[aria-expanded="true"]{border-color:#3b82f6}
+.filter-dd-chevron{display:flex;flex-shrink:0;color:#94a3b8;transition:transform .15s ease}
+.filter-dd-btn[aria-expanded="true"] .filter-dd-chevron{transform:rotate(180deg)}
+.filter-dd-menu{display:none;position:absolute;left:0;top:calc(100% + 4px);z-index:50;width:100%;max-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#121623;border:1px solid #232838;border-radius:.75rem;padding:.25rem;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.filter-dd-menu.open{display:block}
+.filter-dd-menu.open-up{top:auto;bottom:calc(100% + 4px)}
+@media (max-height:533px){.filter-dd-menu{max-height:45vh}}
+.filter-dd-item{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;padding:.55rem .6rem;border-radius:.5rem;font-size:.875rem;line-height:1.25;color:#e2e8f0;background:transparent;border:0;cursor:pointer}
+.filter-dd-item:hover,.filter-dd-item:focus-visible{background:rgba(56,189,248,.1);outline:none;color:#fff}
+.filter-dd-item.is-active{background:rgba(56,189,248,.14);color:#fff;font-weight:600}
+.filter-dd-check{flex-shrink:0;width:1rem;color:#38bdf8;visibility:hidden;font-weight:800}
+.filter-dd-item.is-active .filter-dd-check{visibility:visible}
 .dash-avatar{width:2.5rem;height:2.5rem;border-radius:9999px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563EB,#38BDF8);color:#fff;font-weight:800;font-size:1rem;border:2px solid #232838}
 .dash-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .dash-row{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.65rem .75rem;border-radius:.75rem;border:1px solid transparent}
@@ -337,29 +353,35 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     </div>
   </div>
   <div class="flex flex-wrap gap-3 items-end">
-    <label class="flex flex-col gap-1.5 min-w-0 flex-1 sm:flex-none">
-      <span class="text-xs text-slate-400" data-i18n="filter_prodi">Fakultas / Prodi</span>
-      <select id="filter-prodi" onchange="setProdiFilter(this.value)" class="filter-select w-full sm:w-64" aria-label="Fakultas / Prodi">
-        <option value="ALL" data-i18n="prodi_all">Semua Prodi</option>
-        <option value="manajemen">Manajemen (FEB)</option>
-        <option value="si">Sistem Informasi (FST)</option>
-        <option value="sd">Sains Data (FST)</option>
-      </select>
-    </label>
-    <label class="flex flex-col gap-1.5 min-w-0 flex-1 sm:flex-none">
-      <span class="text-xs text-slate-400" data-i18n="filter_sem">Semester</span>
-      <select id="filter-semester" onchange="setSemFilter(this.value)" class="filter-select w-full sm:w-56" aria-label="Semester">
-        <option value="ALL" data-i18n="sem_all">Semua Semester</option>
-        <option value="Semester 1" data-i18n="sem_1">Semester 1</option>
-        <option value="Semester 2" data-i18n="sem_2">Semester 2</option>
-        <option value="Semester 3" data-i18n="sem_3">Semester 3</option>
-        <option value="Semester 4" data-i18n="sem_4">Semester 4</option>
-        <option value="Semester 5" data-i18n="sem_5">Semester 5</option>
-        <option value="Semester 6" data-i18n="sem_6">Semester 6</option>
-        <option value="Semester 7" data-i18n="sem_7">Semester 7</option>
-        <option value="Semester 8" data-i18n="sem_8">Semester 8</option>
-      </select>
-    </label>
+    <div class="filter-dd min-w-0 flex-1 sm:flex-none sm:w-64" id="dd-prodi">
+      <span class="text-xs text-slate-400 block mb-1.5" data-i18n="filter_prodi">Fakultas / Prodi</span>
+      <button type="button" id="filter-prodi" class="filter-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-prodi-menu" onclick="toggleFilterDropdown('prodi')">
+        <span id="filter-prodi-label" class="truncate">Semua Prodi</span><span class="filter-dd-chevron" aria-hidden="true"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div id="filter-prodi-menu" class="filter-dd-menu" role="listbox" aria-label="Fakultas / Prodi">
+        <button type="button" role="option" class="filter-dd-item" data-value="ALL" aria-selected="true" onclick="pickFilterOption('prodi','ALL')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="prodi_all">Semua Prodi</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="manajemen" aria-selected="false" onclick="pickFilterOption('prodi','manajemen')"><span class="filter-dd-check" aria-hidden="true">✓</span><span>Manajemen (FEB)</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="si" aria-selected="false" onclick="pickFilterOption('prodi','si')"><span class="filter-dd-check" aria-hidden="true">✓</span><span>Sistem Informasi (FST)</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="sd" aria-selected="false" onclick="pickFilterOption('prodi','sd')"><span class="filter-dd-check" aria-hidden="true">✓</span><span>Sains Data (FST)</span></button>
+      </div>
+    </div>
+    <div class="filter-dd min-w-0 flex-1 sm:flex-none sm:w-56" id="dd-semester">
+      <span class="text-xs text-slate-400 block mb-1.5" data-i18n="filter_sem">Semester</span>
+      <button type="button" id="filter-semester" class="filter-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-semester-menu" onclick="toggleFilterDropdown('semester')">
+        <span id="filter-semester-label" class="truncate">Semua Semester</span><span class="filter-dd-chevron" aria-hidden="true"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div id="filter-semester-menu" class="filter-dd-menu" role="listbox" aria-label="Semester">
+        <button type="button" role="option" class="filter-dd-item" data-value="ALL" aria-selected="true" onclick="pickFilterOption('semester','ALL')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_all">Semua Semester</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 1" aria-selected="false" onclick="pickFilterOption('semester','Semester 1')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_1">Semester 1</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 2" aria-selected="false" onclick="pickFilterOption('semester','Semester 2')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_2">Semester 2</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 3" aria-selected="false" onclick="pickFilterOption('semester','Semester 3')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_3">Semester 3</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 4" aria-selected="false" onclick="pickFilterOption('semester','Semester 4')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_4">Semester 4</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 5" aria-selected="false" onclick="pickFilterOption('semester','Semester 5')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_5">Semester 5</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 6" aria-selected="false" onclick="pickFilterOption('semester','Semester 6')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_6">Semester 6</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 7" aria-selected="false" onclick="pickFilterOption('semester','Semester 7')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_7">Semester 7</span></button>
+        <button type="button" role="option" class="filter-dd-item" data-value="Semester 8" aria-selected="false" onclick="pickFilterOption('semester','Semester 8')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="sem_8">Semester 8</span></button>
+      </div>
+    </div>
   </div>
   <p class="text-xs text-slate-400 leading-relaxed" data-i18n="bank_modes_note">Mode jawaban di Latihan: Jawaban Langsung — pilih jawaban, lalu ketuk Periksa Jawaban (jawaban salah merah, kunci hijau); pembahasan lengkap di akhir. Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Pilih mode jawaban sebelum mulai, untuk Belajar maupun Simulasi.</p>
   <p id="catalog-count" class="text-sm text-slate-400"></p>
@@ -708,7 +730,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v26</span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v27</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
   </div>
 </footer>
@@ -808,7 +830,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <script>
 /* ============================================================
-   UJIANKU v26 — v25 + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v27 — v26 + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -1000,7 +1022,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v26",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v27",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
   "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
   "pwa_install_button": "Instal Aplikasi",
@@ -1307,7 +1329,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v26",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v27",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1614,7 +1636,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v26",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v27",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -1921,7 +1943,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v26",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v27",
   "pwa_install_title": "将 UJIANKU 安装为应用",
   "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -2146,6 +2168,7 @@ function applyI18n() {
   else if (appState.currentView === 'latihan' && appState.user) renderExamWorkspace();
   const _ch = document.getElementById('mode-chooser-modal');
   if (_ch && !_ch.classList.contains('hidden')) renderChooser();
+  syncFilterDropdowns(); // v27: label tombol dropdown ikut bahasa aktif (bukan hanya saat di Bank Soal)
 }
 function semesterTotalSoal(pk, sem) {
   if (sem === undefined) { sem = pk; pk = 'manajemen'; }
@@ -2289,6 +2312,7 @@ function startDevTyping() {
   devTypeTimer = setTimeout(tick, 600);
 }
 function navigateTo(view) {
+  closeFilterDropdowns(); // v27: menu dropdown tidak ikut terbawa pindah halaman
   if (!_goingBack && view !== appState.currentView) {
     viewHistory.push(appState.currentView);
     if (viewHistory.length > 50) viewHistory.shift();
@@ -2603,16 +2627,136 @@ function renderCourseCatalog() {
     if (q && (c.code + ' ' + c.altCode + ' ' + c.title + ' ' + c.categoryTag).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
-  /* v26: dropdown native — pilihan aktif ditampilkan lewat value select,
-     jadi tetap terlihat setelah filter diterapkan dan setelah pindah halaman
-     kembali (renderCourseCatalog dipanggil tiap navigateTo('bank-soal')). */
-  const _fp = document.getElementById('filter-prodi');
-  if (_fp) _fp.value = appState.selectedProdi;
-  const _fs = document.getElementById('filter-semester');
-  if (_fs) _fs.value = appState.selectedSem;
+  /* v27: dropdown kustom — label tombol + tanda aktif di menu disinkronkan
+     lewat syncFilterDropdowns, jadi tetap terlihat setelah filter diterapkan
+     dan setelah pindah halaman kembali (renderCourseCatalog dipanggil tiap
+     navigateTo('bank-soal')). */
+  syncFilterDropdowns();
   document.getElementById('catalog-count').textContent = t('catalog_count', { n: list.length, total: list.reduce((n, c) => n + c.seeds.length, 0).toLocaleString('id-ID'), unique: uniqueCountOf(list).toLocaleString('id-ID') });
   document.getElementById('course-catalog').innerHTML = list.length ? list.map(courseCardHtml).join('') : '<p class="text-sm text-slate-400 col-span-full">' + esc(t('catalog_empty')) + '</p>';
 }
+
+/* ---------- v27: DROPDOWN KUSTOM COMPACT (ganti select native v26) ----------
+   Keluhan pengguna (screenshot HP 21:49 WIB): picker native memenuhi hampir
+   seluruh layar. Dropdown ini: tombol + menu popup kecil di bawah tombol,
+   max-height 240px (45vh di layar pendek) + overflow-y:auto sehingga daftar
+   panjang (Semester, 9 item) DI-SCROLL di dalam menu. Menu membuka ke atas
+   bila ruang di bawah tombol tidak cukup (dikurangi tinggi bottom nav HP).
+   Menutup saat: memilih opsi, ketuk di luar menu, atau Escape (fokus kembali
+   ke tombol). Pilihan aktif ditandai ✓ + sorotan. Filter tetap memakai
+   setProdiFilter/setSemFilter + renderCourseCatalog yang sama. */
+const FILTER_DD_MAX_HEIGHT = 240; // px — sinkron dengan CSS .filter-dd-menu
+function filterDdIds(which) {
+  return { btn: 'filter-' + which, label: 'filter-' + which + '-label', menu: 'filter-' + which + '-menu' };
+}
+function filterDdLabel(which, value) {
+  if (which === 'prodi') {
+    if (value === 'ALL') return t('prodi_all');
+    if (value === 'manajemen') return 'Manajemen (FEB)';
+    if (value === 'si') return 'Sistem Informasi (FST)';
+    if (value === 'sd') return 'Sains Data (FST)';
+    return t('prodi_all');
+  }
+  if (value === 'ALL') return t('sem_all');
+  /* kunci sem_N eksplisit supaya analisis statis kamus i18n tetap bisa
+     menemukan semua key yang dipakai (tanpa kunci dinamis). */
+  const semKey = { 'Semester 1': 'sem_1', 'Semester 2': 'sem_2', 'Semester 3': 'sem_3',
+    'Semester 4': 'sem_4', 'Semester 5': 'sem_5', 'Semester 6': 'sem_6',
+    'Semester 7': 'sem_7', 'Semester 8': 'sem_8' };
+  return t(semKey[value] || 'sem_all');
+}
+function syncFilterDropdowns() {
+  [['prodi', appState.selectedProdi], ['semester', appState.selectedSem]].forEach(pair => {
+    const which = pair[0]; const value = pair[1];
+    const ids = filterDdIds(which);
+    const label = document.getElementById(ids.label);
+    if (label) label.textContent = filterDdLabel(which, value);
+    const menu = document.getElementById(ids.menu);
+    if (menu) menu.querySelectorAll('.filter-dd-item').forEach(item => {
+      const on = item.getAttribute('data-value') === value;
+      item.classList.toggle('is-active', on);
+      item.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  });
+}
+function closeFilterDropdowns(focusWhich) {
+  ['prodi', 'semester'].forEach(which => {
+    const ids = filterDdIds(which);
+    const menu = document.getElementById(ids.menu);
+    const btn = document.getElementById(ids.btn);
+    if (menu) menu.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+  if (focusWhich) { const b = document.getElementById(filterDdIds(focusWhich).btn); if (b) b.focus(); }
+}
+function isFilterDropdownOpen(which) {
+  const menu = document.getElementById(filterDdIds(which).menu);
+  return !!(menu && menu.classList.contains('open'));
+}
+function positionFilterMenu(which) {
+  const ids = filterDdIds(which);
+  const menu = document.getElementById(ids.menu);
+  const btn = document.getElementById(ids.btn);
+  if (!menu || !btn) return;
+  let openUp = false;
+  try {
+    const r = btn.getBoundingClientRect();
+    const vh = window.innerHeight || 0;
+    const bottomNav = (window.innerWidth || 0) < 768 ? 72 : 0; // bottom nav HP + safe-area
+    const need = Math.min(menu.scrollHeight || 0, FILTER_DD_MAX_HEIGHT) + 8; // tinggi menu + celah
+    const below = vh - r.bottom - bottomNav;
+    const above = r.top;
+    if (below < need && above > below) openUp = true;
+  } catch (e) {}
+  menu.classList.toggle('open-up', openUp);
+}
+function toggleFilterDropdown(which) {
+  const ids = filterDdIds(which);
+  const menu = document.getElementById(ids.menu);
+  const btn = document.getElementById(ids.btn);
+  if (!menu || !btn) return;
+  const willOpen = !menu.classList.contains('open');
+  closeFilterDropdowns();
+  if (willOpen) {
+    positionFilterMenu(which);
+    menu.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+function pickFilterOption(which, value) {
+  if (which === 'prodi') setProdiFilter(value); else setSemFilter(value);
+  closeFilterDropdowns(which); // kembalikan fokus ke tombol (ramah keyboard)
+}
+document.addEventListener('click', e => {
+  if (e.target && e.target.closest && e.target.closest('.filter-dd')) return; // klik di dalam dropdown: tombol/item yang urus
+  closeFilterDropdowns();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { // tutup menu yang terbuka (bila ada), kembalikan fokus ke tombolnya
+    const open = ['prodi', 'semester'].find(isFilterDropdownOpen);
+    if (open) { closeFilterDropdowns(open); e.stopPropagation(); }
+    return;
+  }
+  if (!e.target || !e.target.closest) return;
+  const dd = e.target.closest('.filter-dd');
+  if (!dd) return;
+  const which = dd.id === 'dd-prodi' ? 'prodi' : 'semester';
+  const menu = document.getElementById(filterDdIds(which).menu);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!isFilterDropdownOpen(which)) {
+      toggleFilterDropdown(which);
+      const items = menu.querySelectorAll('.filter-dd-item');
+      if (items.length) (e.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
+      return;
+    }
+    const items = Array.prototype.slice.call(menu.querySelectorAll('.filter-dd-item'));
+    const idx = items.indexOf(document.activeElement);
+    const next = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    if (items[next]) items[next].focus();
+  }
+});
+
 
 
 /* ---------- v26: DASHBOARD PENGUNJUNG ----------
@@ -3592,7 +3736,7 @@ document.getElementById('score-modal').addEventListener('click', e => { if (e.ta
 document.getElementById('mode-chooser-modal').addEventListener('click', e => { if (e.target.id === 'mode-chooser-modal') cancelChooser(); });
 document.getElementById('visitor-modal').addEventListener('click', e => { if (e.target.id === 'visitor-modal') closeVisitorModal(); });
 
-/* ---------- PWA: instalasi + service worker (v26) ---------- */
+/* ---------- PWA: instalasi + service worker (v27) ---------- */
 let _pwaDeferredPrompt = null;
 let _pwaInstalled = false;
 function isPwaStandalone() {
