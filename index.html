@@ -192,6 +192,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       <button type="button" class="nav-link" data-nav="dashboard" onclick="navigateTo('dashboard')" data-i18n="nav_dashboard">Dashboard</button>
       <button type="button" class="nav-link" data-nav="profil" onclick="navigateTo('profil')" data-i18n="nav_profile">Profil</button>
       <button type="button" class="nav-link" data-nav="developer" onclick="navigateTo('developer')" data-i18n="nav_about">Tentang</button>
+      <button type="button" class="nav-link" data-nav="panduan" onclick="navigateTo('panduan')" data-i18n="nav_panduan">Panduan</button>
     </nav>
     <div class="flex items-center gap-2">
       <span id="user-chip" class="hidden chip"></span>
@@ -212,6 +213,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('dashboard')" data-i18n="nav_dashboard">Dashboard</button>
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('profil')" data-i18n="nav_profile">Profil</button>
     <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('developer')" data-i18n="nav_about">Tentang</button>
+    <button type="button" class="nav-link block w-full text-left" onclick="navigateTo('panduan')" data-i18n="nav_panduan">Panduan</button>
     <button type="button" id="auth-btn-m" onclick="toggleMobileMenu();onAuthButton()" class="btn-primary block w-full text-left px-4 py-2.5 rounded-xl text-sm mt-1" data-i18n="login">Masuk</button>
     <div class="mobile-menu-row items-center gap-2 pt-2 mt-1 border-t border-[#232838]">
       <button type="button" id="nav-back-btn-m" onclick="goBack()" class="btn-secondary px-3 py-2 rounded-xl text-sm" data-i18n="back">← Kembali</button>
@@ -236,7 +238,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       <div class="space-y-4">
         <span class="chip !text-blue-400 !border-blue-500/30 !bg-blue-500/15" data-i18n="auth_chip">LATIHAN UAS • SEMESTER 1–8</span>
         <h2 id="auth-heading" class="text-2xl font-bold text-white leading-snug" data-i18n="auth_welcome">Selamat datang kembali</h2>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="auth_intro">Masuk untuk menyimpan progres di semua perangkat. Kamu bisa masuk dengan NIM atau dengan Google.</p>
+        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="auth_intro">Masuk untuk menyimpan progres di semua perangkat — dengan NIM atau Google.</p>
       </div>
       <div class="rounded-xl border border-[#232838] bg-[#0B0F19] p-4 space-y-3">
         <p class="text-xs font-mono uppercase tracking-wider text-sky-400" data-i18n="auth_whats_inside">Yang ada di platform ini</p>
@@ -245,7 +247,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
           <div><p class="text-base sm:text-lg font-extrabold text-white">7.200</p><p class="text-[11px] text-slate-400" data-i18n="stat_questions">Soal latihan</p></div>
           <div><p class="text-base sm:text-lg font-extrabold text-white">90<span class="text-xs" data-i18n="minutes"> menit</span></p><p class="text-[11px] text-slate-400" data-i18n="stat_sim">Simulasi UAS</p></div>
         </div>
-        <p class="text-xs text-slate-400 pt-1 border-t border-[#232838]" data-i18n-html="auth_courses_note">144 entri mata kuliah di 3 prodi (Manajemen, Sistem Informasi, Sains Data), Semester 1–8 — daftar lengkap ada di <button type="button" onclick="navigateTo('bank-soal')" class="text-sky-400 hover:text-sky-300 underline">Bank Soal</button>.</p>
       </div>
     </div>
     <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
@@ -332,11 +333,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <div id="featured-courses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </div>
 
-  <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
-    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: latihan santai tanpa timer — pilih Jawaban Langsung (pilih jawaban, lalu ketuk Periksa Jawaban untuk melihat benar/salah; pembahasan lengkap di akhir) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: ujian seperti UAS asli, timer 90 menit — pilih juga mode jawaban sebelum mulai.</p></div>
-    <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
-  </div>
 </section>
 
 <!-- ================= VIEW: BANK SOAL ================= -->
@@ -345,8 +341,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <div>
       <p class="text-xs font-mono uppercase tracking-wider text-blue-400" data-i18n="nav_bank">Bank Soal</p>
       <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="bank_title">Bank Soal per Semester &amp; Prodi</h1>
-      <p class="text-sm text-slate-400 mt-1" data-i18n="bank_sub">Pilih mata kuliah untuk latihan atau simulasi — 50 soal per mata kuliah; set soal bersama tampil di tiap prodi yang memakainya. Pilih prodi lalu semester. Semester 1 Manajemen dari Bank Soal Latihan UAS; Semester 2–8 merujuk BMP UT.</p>
-    </div>
+      </div>
     <div class="w-full md:w-72">
       <label class="sr-only" for="course-search">Cari mata kuliah</label>
       <input id="course-search" oninput="renderCourseCatalog()" type="text" data-i18n-ph="search_courses_ph" placeholder="Cari kode atau nama mata kuliah" class="w-full px-3.5 py-2.5 rounded-xl bg-[#121623] border border-[#232838] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
@@ -383,7 +378,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       </div>
     </div>
   </div>
-  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="bank_modes_note">Mode jawaban di Latihan: Jawaban Langsung — pilih jawaban, lalu ketuk Periksa Jawaban (jawaban salah merah, kunci hijau); pembahasan lengkap di akhir. Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Pilih mode jawaban sebelum mulai, untuk Belajar maupun Simulasi.</p>
   <p id="catalog-count" class="text-sm text-slate-400"></p>
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
@@ -391,7 +385,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <p class="text-sm text-slate-400 leading-relaxed" data-i18n="source_p1">7.200 entri soal tampil — 144 mata kuliah di 3 prodi (Manajemen, Sistem Informasi, Sains Data) × 50 soal; set soal yang sama dipakai bersama dihitung sekali menjadi 5.650 soal unik, lengkap dengan kunci dan pembahasan.</p>
     <p class="text-sm text-slate-400 leading-relaxed" data-i18n-html="source_p2">Semester 1 Manajemen dari Bank Soal Latihan UAS. Semester 2–8 Manajemen dan semua semester FST disusun dengan merujuk BMP UT — daftar BMP per mata kuliah dan status verifikasi ada di <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline">Tentang</button>.</p>
     <p class="text-xs text-slate-400 leading-relaxed" data-verify-chips></p>
-    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="source_p3">Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini soal latihan, bukan soal UAS resmi.</p>
+    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="source_p3">Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A.</p>
   </div>
 </section>
 
@@ -400,7 +394,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
   <div class="border-b border-[#232838] pb-6">
     <p class="text-xs font-mono uppercase tracking-wider text-blue-400" data-i18n="nav_dashboard">Dashboard</p>
     <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="dash_title">Dashboard Pengunjung</h1>
-    <p class="text-sm text-slate-400 mt-1" data-i18n="dash_sub">Siapa saja yang mampir ke UJIANKU — kunjungan dihitung setiap sesi baru, termasuk kunjungan berulang dari orang yang sama.</p>
+    <p class="text-sm text-slate-400 mt-1" data-i18n="dash_sub">Kunjungan dihitung setiap sesi baru, termasuk kunjungan berulang.</p>
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <div class="exec-card rounded-2xl p-5">
@@ -420,7 +414,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
   <div id="dash-visits-wrap" class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
     <h2 class="font-bold text-white" data-i18n="dash_recent">Kunjungan Terbaru</h2>
     <div id="dash-visits"></div>
-    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="dash_note">Kunjungan dicatat sekali per sesi browser. Nama dan foto hanya tampil untuk pengunjung yang login Google.</p>
+    <p class="text-xs text-slate-500 leading-relaxed" data-i18n="dash_note">Nama dan foto hanya tampil untuk pengunjung yang login Google.</p>
   </div>
 </section>
 
@@ -451,8 +445,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
         <button type="button" id="answer-mode-langsung" onclick="setAnswerMode('langsung')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_instant">Jawaban Langsung</button>
         <button type="button" id="answer-mode-akhir" onclick="setAnswerMode('akhir')" class="px-3 py-2 rounded-lg text-sm font-semibold" data-i18n="answer_mode_end">Jawaban di Akhir</button>
       </div>
-      <span class="text-xs text-slate-500" data-i18n="answer_mode_note">Jawaban Langsung: pilih jawaban dulu, lalu ketuk Periksa Jawaban untuk melihat benar/salah; pembahasan lengkap di akhir. Jawaban di Akhir: hasil &amp; pembahasan muncul setelah Selesai.</span>
-      <p class="text-xs text-slate-400 w-full" data-i18n="answer_mode_how">Jawaban Langsung: ketuk sebuah pilihan untuk memilihnya (boleh diganti sebelum diperiksa), lalu ketuk Periksa Jawaban — pilihan salah merah, kunci hijau. Pembahasan lengkap muncul setelah Selesai. Jawaban di Akhir menyimpan koreksi sampai kamu klik Selesai.</p>
       <span class="text-xs text-slate-500" data-i18n="lang_note">Soal tetap Bahasa Indonesia.</span>
     </div>
   </div>
@@ -480,7 +472,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       </div>
       <div id="exam-review" class="hidden exec-card rounded-2xl p-5 sm:p-6 space-y-4">
         <h2 class="font-bold text-white text-lg" data-i18n="review_title">Pembahasan — Jawabanmu vs Kunci</h2>
-        <p id="review-subtitle" class="text-sm text-slate-400" data-i18n="review_subtitle">Pembahasan semua soal di sesi ini.</p>
         <div id="review-summary" class="space-y-3"></div>
         <div id="review-list" class="space-y-4"></div>
       </div>
@@ -499,13 +490,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
         <button type="button" onclick="retryWrongQuestions()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="modal_retry">Ulangi Soal yang Salah</button>
         <button type="button" onclick="resetCourseAttempt()" class="btn-danger w-full py-2.5 rounded-xl text-sm" data-i18n="reset_course">Reset Jawaban Mata Kuliah Ini</button>
       </div>
-      <div class="exec-card rounded-2xl p-5 space-y-2">
-        <h2 class="font-bold text-white text-sm" data-i18n="howto_title">Cara mengerjakan</h2>
-        <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
-          <li data-i18n-html="howto_li1">Keyboard: <span class="font-mono text-slate-200">A / B / C / D</span> menjawab, <span class="font-mono text-slate-200">← →</span> pindah soal.</li>
-          <li data-i18n="howto_li2">Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.</li>
-        </ul>
-      </div>
     </aside>
   </div>
 </section>
@@ -515,7 +499,6 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
       <h1 class="text-3xl font-bold text-white" data-i18n="nav_profile">Profil</h1>
-      <p class="text-sm text-slate-400 mt-1" data-i18n="profile_sub">Ringkasan aktivitas dan capaian belajarmu.</p>
     </div>
     <div id="profile-avatar" class="profile-avatar" aria-label="Foto profil">—</div>
   </div>
@@ -709,10 +692,30 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       </ul>
       <h2 class="font-bold text-white pt-4 mt-1 border-t border-[#232838]" data-i18n="about_progress_title">Progres &amp; akun</h2>
       <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
-        <li data-i18n="about_progress_li1">Masuk dengan Google agar progres tersimpan di semua perangkat. Tanpa Google, progres hanya di perangkat ini.</li>
+        <li data-i18n="about_progress_li1">Dengan Google, progres tersimpan di semua perangkat; tanpa Google, hanya di perangkat ini.</li>
         <li data-i18n="about_progress_li2">Foto profil yang kamu unggah hanya tersimpan di perangkat ini.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ================= VIEW: PANDUAN ================= -->
+<section id="view-panduan" class="page-view space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-white" data-i18n="panduan_title">Panduan Memakai UJIANKU</h1>
+    <p class="text-sm text-slate-400 mt-1" data-i18n="panduan_intro">Semua cara memakai UJIANKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.</p>
+  </div>
+  <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-6">
+    <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step2_text">Belajar: latihan santai tanpa timer — pilih Jawaban Langsung (pilih jawaban, lalu ketuk Periksa Jawaban untuk melihat benar/salah; pembahasan lengkap di akhir) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: ujian seperti UAS asli, timer 90 menit — pilih juga mode jawaban sebelum mulai.</p></div>
+    <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-slate-400 mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
+  </div>
+  <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-2">
+    <h2 class="font-bold text-white" data-i18n="howto_title">Cara mengerjakan</h2>
+    <ul class="text-sm text-slate-400 space-y-1.5 list-disc pl-5">
+      <li data-i18n-html="howto_li1">Keyboard: <span class="font-mono text-slate-200">A / B / C / D</span> menjawab, <span class="font-mono text-slate-200">← →</span> pindah soal.</li>
+      <li data-i18n="howto_li2">Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.</li>
+    </ul>
   </div>
 </section>
 </main>
@@ -730,8 +733,8 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <footer class="border-t border-[#232838] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v27</span>
-    <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button></span>
+    <span data-i18n="footer_brand">UJIANKU (MyUAS) — Platform Latihan Soal UAS • v28</span>
+    <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="about_questions">Tentang soal</button> • <button type="button" onclick="navigateTo('panduan')" class="text-sky-400 hover:text-sky-300 underline" data-i18n="nav_panduan">Panduan</button></span>
   </div>
 </footer>
 
@@ -763,7 +766,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
     <div class="grid sm:grid-cols-2 gap-3">
       <div id="chooser-card-learn" class="rounded-xl border border-[#232838] bg-[#0B0F19] p-3">
         <p class="text-sm font-bold text-white" data-i18n="card_learn">Belajar</p>
-        <p class="text-xs text-slate-400 leading-relaxed mt-1" data-i18n="chooser_learn_desc">Latihan santai tanpa timer. Jawab soal satu per satu dan ulangi yang salah kapan saja.</p>
+        <p class="text-xs text-slate-400 leading-relaxed mt-1" data-i18n="chooser_learn_desc">Latihan santai tanpa timer.</p>
       </div>
       <div id="chooser-card-sim" class="rounded-xl border border-[#232838] bg-[#0B0F19] p-3">
         <p class="text-sm font-bold text-white" data-i18n="card_sim">Simulasi</p>
@@ -775,7 +778,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <button type="button" id="chooser-mode-langsung" onclick="setChooserAnswerMode('langsung')" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-left">
           <span class="block" data-i18n="answer_mode_instant">Jawaban Langsung</span>
-          <span class="block text-xs font-normal text-slate-400 mt-1" data-i18n="chooser_instant_desc">Pilih jawaban dulu, lalu ketuk Periksa Jawaban — jawaban salah merah, kunci hijau. Pembahasan lengkap di akhir.</span>
+          <span class="block text-xs font-normal text-slate-400 mt-1" data-i18n="chooser_instant_desc">Pilih jawaban, lalu ketuk Periksa Jawaban — salah merah, kunci hijau. Pembahasan lengkap di akhir.</span>
         </button>
         <button type="button" id="chooser-mode-akhir" onclick="setChooserAnswerMode('akhir')" class="px-3 py-2.5 rounded-xl text-sm font-semibold text-left">
           <span class="block" data-i18n="answer_mode_end">Jawaban di Akhir</span>
@@ -815,7 +818,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 <div id="pwa-install-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-md">
   <div class="exec-card rounded-2xl p-4 shadow-xl space-y-2">
     <p class="text-sm font-bold text-white" data-i18n="pwa_install_title">Pasang UJIANKU sebagai aplikasi</p>
-    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="pwa_install_text">Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.</p>
+    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="pwa_install_text">Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.</p>
     <div class="flex gap-2">
       <button type="button" id="pwa-install-btn" onclick="promptPwaInstall()" class="btn-primary px-4 py-2 rounded-xl text-sm" data-i18n="pwa_install_button">Instal Aplikasi</button>
       <button type="button" onclick="dismissPwaInstall()" class="btn-secondary px-4 py-2 rounded-xl text-sm" data-i18n="pwa_install_dismiss">Nanti Saja</button>
@@ -830,7 +833,7 @@ button.dash-row:hover{border-color:#38BDF8;background:rgba(56,189,248,.06)}
 
 <script>
 /* ============================================================
-   UJIANKU v27 — v26 + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
+   UJIANKU v28 — v27 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD PENGUNJUNG (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu Periksa Jawaban: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi TIDAK berubah (total tampil 7.200 soal, 5.650 soal unik; terverifikasi BMP 2.591 unik / 3.420 tampil).
    Data soal: 2.350 soal Manajemen (300 Semester 1 dari bank-soal-nyata.json + 300 Semester 2 dari bank-soal-semester2.json + 1.750 Semester 3-8 dari bank-soal-semester3-8.json) + 3.300 soal baru FST dari bank-soal-fst.json (66 file fst/*.json) + 350 soal pakai-ulang Manajemen di FST. 7 mata kuliah FST pakai-ulang soal Manajemen (tidak dibuat soal baru). Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -911,6 +914,9 @@ const I18N = {
   "nav_profile": "Profil",
   "nav_about": "Tentang",
   "nav_dashboard": "Dashboard",
+  "nav_panduan": "Panduan",
+  "panduan_title": "Panduan Memakai UJIANKU",
+  "panduan_intro": "Semua cara memakai UJIANKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.",
   "back": "← Kembali",
   "login": "Masuk",
   "logout": "Keluar",
@@ -923,13 +929,12 @@ const I18N = {
   "auth_chip": "LATIHAN UAS • SEMESTER 1–8",
   "auth_welcome": "Selamat datang kembali",
   "auth_create": "Buat akun baru",
-  "auth_intro": "Masuk untuk menyimpan progres di semua perangkat. Kamu bisa masuk dengan NIM atau dengan Google.",
+  "auth_intro": "Masuk untuk menyimpan progres di semua perangkat — dengan NIM atau Google.",
   "auth_whats_inside": "Yang ada di platform ini",
   "stat_courses": "Mata kuliah",
   "stat_questions": "Soal latihan",
   "stat_sim": "Simulasi UAS",
   "minutes": " menit",
-  "auth_courses_note": "144 entri mata kuliah di 3 prodi (Manajemen, Sistem Informasi, Sains Data), Semester 1–8 — daftar lengkap ada di <button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">Bank Soal</button>.",
   "tab_register": "Daftar Baru",
   "label_full_name": "Nama lengkap",
   "label_prodi": "Program Studi",
@@ -954,7 +959,7 @@ const I18N = {
   "toast_logout": "Kamu sudah keluar.",
   "toast_google_complete_profile": "Login Google berhasil. Lengkapi nama dan NIM kamu di halaman Profil.",
   "toast_login_first": "Masuk dulu untuk membuka {page}.",
-  "toast_login_first_practice": "Masuk dulu — di dalam Latihan kamu bisa pilih Jawaban Langsung atau Jawaban di Akhir.",
+  "toast_login_first_practice": "Masuk dulu — lalu pilih Jawaban Langsung atau Jawaban di Akhir.",
   "toast_start_login": "Masuk dulu, lalu pilih mata kuliah untuk latihan.",
   "hero_chip": "LATIHAN SOAL UAS",
   "hero_title": "Latihan Soal UAS per Mata Kuliah — Manajemen, Sistem Informasi, Sains Data.",
@@ -981,7 +986,6 @@ const I18N = {
   "toast_explode_on": "Mode Sebar aktif.",
   "toast_explode_off": "Mode Sebar mati.",
   "bank_title": "Bank Soal per Semester & Prodi",
-  "bank_sub": "Pilih mata kuliah untuk latihan atau simulasi — 50 soal per mata kuliah; set soal bersama tampil di tiap prodi yang memakainya. Pilih prodi lalu semester. Semester 1 Manajemen dari Bank Soal Latihan UAS; Semester 2–8 merujuk BMP UT.",
   "filter_prodi": "Fakultas / Prodi",
   "filter_sem": "Semester",
   "prodi_all": "Semua Prodi",
@@ -995,7 +999,7 @@ const I18N = {
   "sem_7": "Semester 7",
   "sem_8": "Semester 8",
   "dash_title": "Dashboard Pengunjung",
-  "dash_sub": "Siapa saja yang mampir ke UJIANKU — kunjungan dihitung setiap sesi baru, termasuk kunjungan berulang dari orang yang sama.",
+  "dash_sub": "Kunjungan dihitung setiap sesi baru, termasuk kunjungan berulang.",
   "dash_total_visits": "Total Kunjungan",
   "dash_unique": "Pengunjung Unik",
   "dash_today": "Kunjungan Hari Ini",
@@ -1007,13 +1011,13 @@ const I18N = {
   "dash_best": "Skor Terbaik",
   "dash_no_sessions": "Belum ada latihan",
   "dash_sessions_detail": "{b} latihan • {s} simulasi",
-  "dash_note": "Kunjungan dicatat sekali per sesi browser. Nama dan foto hanya tampil untuk pengunjung yang login Google.",
+  "dash_note": "Nama dan foto hanya tampil untuk pengunjung yang login Google.",
   "catalog_count": "{n} entri mata kuliah • {total} soal tampil ({unique} soal unik).",
   "catalog_empty": "Tidak ada mata kuliah yang cocok. Coba kata kunci atau filter lain.",
   "source_title": "📚 Sumber soal",
   "source_p1": "7.200 entri soal tampil — 144 mata kuliah di 3 prodi (Manajemen, Sistem Informasi, Sains Data) × 50 soal; set soal yang sama dipakai bersama dihitung sekali menjadi 5.650 soal unik, lengkap dengan kunci dan pembahasan.",
   "source_p2": "Semester 1 Manajemen dari Bank Soal Latihan UAS. Semester 2–8 Manajemen dan semua semester FST disusun dengan merujuk BMP UT — daftar BMP per mata kuliah dan status verifikasi ada di <button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">Tentang</button>.",
-  "source_p3": "Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A. Ini soal latihan, bukan soal UAS resmi.",
+  "source_p3": "Opsi jawaban diacak setiap sesi, jadi kunci tidak selalu di A.",
   "card_bank_soal": "Bank Soal • {n} soal",
   "card_best": "Skor terbaik: {pct}%",
   "card_answered": "{a} dari {t} soal dijawab",
@@ -1022,9 +1026,9 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 2.591 dari 5.650 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v27",
+  "footer_brand": "UJIANKU (MyUAS) — Platform Latihan Soal UAS • v28",
   "pwa_install_title": "Pasang UJIANKU sebagai aplikasi",
-  "pwa_install_text": "Buka latihan dari layar utama dan tetap bisa berlatih setelah kunjungan pertama, walau sedang offline.",
+  "pwa_install_text": "Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.",
   "pwa_install_button": "Instal Aplikasi",
   "pwa_install_dismiss": "Nanti Saja",
   "pwa_install_done": "UJIANKU terpasang. Selamat berlatih!",
@@ -1036,22 +1040,19 @@ const I18N = {
   "back_to_bank": "← Bank Soal",
   "mode_learn": "📖 Mode Belajar",
   "mode_sim": "⏱️ Simulasi UAS • 90 menit",
-  "mode_learn_badge": "Mode Belajar • Pilih jawaban, lalu ketuk Periksa Jawaban.",
+  "mode_learn_badge": "Mode Belajar • Jawaban Langsung",
   "mode_sim_badge": "Simulasi UAS • 90 menit • Pembahasan setelah selesai.",
   "mode_learn_badge_end": "Mode Belajar • Hasil & pembahasan setelah Selesai.",
-  "mode_sim_badge_instant": "Simulasi UAS • 90 menit • Pilih jawaban, lalu periksa tiap soal.",
+  "mode_sim_badge_instant": "Simulasi UAS • 90 menit • Jawaban Langsung",
   "answer_mode_label": "Mode jawaban:",
   "answer_mode_instant": "Jawaban Langsung",
   "answer_mode_end": "Jawaban di Akhir",
-  "answer_mode_note": "Jawaban Langsung: pilih jawaban dulu, lalu ketuk Periksa Jawaban untuk melihat benar/salah; pembahasan lengkap di akhir. Jawaban di Akhir: hasil & pembahasan muncul setelah Selesai.",
-  "bank_modes_note": "Mode jawaban di Latihan: Jawaban Langsung — pilih jawaban, lalu ketuk Periksa Jawaban (jawaban salah merah, kunci hijau); pembahasan lengkap di akhir. Jawaban di Akhir — hasil dan pembahasan setelah Selesai. Pilih mode jawaban sebelum mulai, untuk Belajar maupun Simulasi.",
-  "answer_mode_how": "Jawaban Langsung: ketuk sebuah pilihan untuk memilihnya (boleh diganti sebelum diperiksa), lalu ketuk Periksa Jawaban — pilihan salah merah, kunci hijau. Pembahasan lengkap muncul setelah Selesai. Jawaban di Akhir menyimpan koreksi sampai kamu klik Selesai.",
   "chooser_title_learn": "Belajar — pilih mode jawaban",
   "chooser_title_sim": "Simulasi UAS — pilih mode jawaban",
-  "chooser_learn_desc": "Latihan santai tanpa timer. Jawab soal satu per satu dan ulangi yang salah kapan saja.",
+  "chooser_learn_desc": "Latihan santai tanpa timer.",
   "chooser_sim_desc": "Ujian seperti UAS asli: 50 soal, timer 90 menit, tanpa jeda.",
   "chooser_answer_label": "Pilih mode jawaban",
-  "chooser_instant_desc": "Pilih jawaban dulu, lalu ketuk Periksa Jawaban — jawaban salah merah, kunci hijau. Pembahasan lengkap di akhir.",
+  "chooser_instant_desc": "Pilih jawaban, lalu ketuk Periksa Jawaban — salah merah, kunci hijau. Pembahasan lengkap di akhir.",
   "chooser_end_desc": "Hasil + pembahasan muncul sekaligus setelah kamu klik Selesai.",
   "chooser_exam_recommended": "Mode ujian (disarankan)",
   "chooser_start": "Mulai",
@@ -1070,8 +1071,6 @@ const I18N = {
   "howto_li1": "Keyboard: <span class=\"font-mono text-slate-200\">A / B / C / D</span> menjawab, <span class=\"font-mono text-slate-200\">← →</span> pindah soal.",
   "howto_li2": "Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.",
   "review_title": "Pembahasan — Jawabanmu vs Kunci",
-  "review_subtitle": "Pembahasan semua soal di sesi ini.",
-  "review_subtitle_wrong": "Soal yang salah di sesi ini — jawabanmu vs kunci dan pembahasan.",
   "review_summary": "{c} benar dari {t} soal • {w} salah",
   "review_all_correct": "Semua jawaban benar. Bagus sekali!",
   "explanation_label": "Pembahasan:",
@@ -1110,7 +1109,6 @@ const I18N = {
   "modal_review": "Lihat Pembahasan",
   "modal_retry": "Ulangi Soal yang Salah",
   "reset_course": "Reset Jawaban Mata Kuliah Ini",
-  "profile_sub": "Ringkasan aktivitas dan capaian belajarmu.",
   "profile_data": "Data Mahasiswa",
   "label_faculty": "Fakultas",
   "label_email": "Email",
@@ -1166,7 +1164,7 @@ const I18N = {
   "dev_current": "Sedang berjalan",
   "dev_linkedin": "LinkedIn",
   "about_progress_title": "Progres & akun",
-  "about_progress_li1": "Masuk dengan Google agar progres tersimpan di semua perangkat. Tanpa Google, progres hanya di perangkat ini.",
+  "about_progress_li1": "Dengan Google, progres tersimpan di semua perangkat; tanpa Google, hanya di perangkat ini.",
   "about_progress_li2": "Foto profil yang kamu unggah hanya tersimpan di perangkat ini.",
   "search_courses_ph": "Cari kode atau nama mata kuliah",
   "verify_chip_prodi": "{prodi} • {v}/{total} terverifikasi BMP UT • {displayed}",
@@ -1218,6 +1216,9 @@ const I18N = {
   "nav_profile": "프로필",
   "nav_about": "소개",
   "nav_dashboard": "대시보드",
+  "nav_panduan": "이용 안내",
+  "panduan_title": "UJIANKU 이용 안내",
+  "panduan_intro": "UJIANKU 사용 방법은 모두 여기에 있습니다 — 다른 페이지는 설명 없이 깔끔하게 유지됩니다.",
   "back": "← 뒤로",
   "login": "로그인",
   "logout": "로그아웃",
@@ -1230,13 +1231,12 @@ const I18N = {
   "auth_chip": "UAS 연습 • 1–8학기",
   "auth_welcome": "다시 오신 것을 환영합니다",
   "auth_create": "새 계정 만들기",
-  "auth_intro": "모든 기기에서 학습 진도를 저장하려면 로그인하세요. 학번(NIM) 또는 Google로 로그인할 수 있습니다.",
+  "auth_intro": "모든 기기에서 학습 진도를 저장하려면 NIM 또는 Google로 로그인하세요.",
   "auth_whats_inside": "이 플랫폼의 내용",
   "stat_courses": "과목",
   "stat_questions": "연습 문제",
   "stat_sim": "UAS 모의고사",
   "minutes": "분",
-  "auth_courses_note": "3개 전공(경영학, 시스템 정보, 데이터 과학) 1–8학기 과목 144개 — 전체 목록은 <button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">문제은행</button>에서 확인하세요.",
   "tab_register": "회원가입",
   "label_full_name": "이름",
   "label_prodi": "전공",
@@ -1261,7 +1261,7 @@ const I18N = {
   "toast_logout": "로그아웃했습니다.",
   "toast_google_complete_profile": "Google 로그인에 성공했습니다. 프로필 페이지에서 이름과 학번을 입력해 주세요.",
   "toast_login_first": "{page}을(를) 열려면 먼저 로그인하세요.",
-  "toast_login_first_practice": "먼저 로그인하세요 — 연습에서 직접 답변 또는 마지막에 답변을 선택할 수 있습니다.",
+  "toast_login_first_practice": "먼저 로그인하세요 — 그런 다음 바로 확인 또는 마지막에 답변을 선택하세요.",
   "toast_start_login": "먼저 로그인한 후 연습할 과목을 선택하세요.",
   "hero_chip": "UAS 연습 문제",
   "hero_title": "전공별 UAS 연습 문제 — 경영학, 시스템 정보, 데이터 과학.",
@@ -1288,7 +1288,6 @@ const I18N = {
   "toast_explode_on": "펼치기 모드가 켜졌습니다.",
   "toast_explode_off": "펼치기 모드가 꺼졌습니다.",
   "bank_title": "학기 및 전공별 문제은행",
-  "bank_sub": "연습 또는 모의고사를 할 과목을 선택하세요 — 과목당 50문항이며, 공통 문제 세트는 해당 전공마다 표시됩니다. 전공을 고른 뒤 학기를 고르세요. 경영학 1학기는 UAS 연습 문제은행에서, 2–8학기는 UT BMP를 참조합니다.",
   "filter_prodi": "학부 / 전공",
   "filter_sem": "학기",
   "prodi_all": "모든 전공",
@@ -1302,7 +1301,7 @@ const I18N = {
   "sem_7": "7학기",
   "sem_8": "8학기",
   "dash_title": "방문자 대시보드",
-  "dash_sub": "UJIANKU를 방문한 사람 — 새 세션마다 방문이 기록되며, 같은 사람의 재방문도 포함됩니다.",
+  "dash_sub": "새 세션마다 방문이 기록되며, 재방문도 포함됩니다.",
   "dash_total_visits": "총 방문 수",
   "dash_unique": "순 방문자 수",
   "dash_today": "오늘 방문",
@@ -1314,13 +1313,13 @@ const I18N = {
   "dash_best": "최고 점수",
   "dash_no_sessions": "아직 연습 기록이 없습니다",
   "dash_sessions_detail": "연습 {b}회 • 모의고사 {s}회",
-  "dash_note": "방문은 브라우저 세션당 한 번 기록됩니다. 이름과 사진은 Google로 로그인한 방문자에게만 표시됩니다.",
+  "dash_note": "이름과 사진은 Google로 로그인한 방문자에게만 표시됩니다.",
   "catalog_count": "과목 {n}개 • 표시 문제 {total}개(고유 문제 {unique}개).",
   "catalog_empty": "일치하는 과목이 없습니다. 다른 검색어나 필터를 시도해 보세요.",
   "source_title": "📚 문제 출처",
   "source_p1": "7,200개 표시 문제 — 3개 전공(경영학, 시스템 정보, 데이터 과학) 144개 과목 × 50문항. 공통 문제 세트를 한 번만 세면 5,650개 고유 문제이며, 정답과 해설이 포함됩니다.",
   "source_p2": "경영학 1학기는 UAS 연습 문제은행에서 가져왔습니다. 경영학 2–8학기와 FST 전 학기는 UT의 BMP를 참조하여 구성했습니다 — 과목별 BMP 목록과 검증 상태는 <button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">소개</button>에서 확인할 수 있습니다.",
-  "source_p3": "답안 선택지는 세션마다 섞이므로 정답이 항상 A는 아닙니다. 이것은 연습 문제이며 공식 UAS 문제가 아닙니다.",
+  "source_p3": "답안 선택지는 세션마다 섞이므로 정답이 항상 A는 아닙니다.",
   "card_bank_soal": "문제은행 • {n}문항",
   "card_best": "최고 점수: {pct}%",
   "card_answered": "{t}문항 중 {a}문항 답변 완료",
@@ -1329,9 +1328,9 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 5,650문항 중 2,591문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v27",
+  "footer_brand": "UJIANKU (MyUAS) — UAS 연습 문제 플랫폼 • v28",
   "pwa_install_title": "UJIANKU를 앱으로 설치",
-  "pwa_install_text": "홈 화면에서 연습을 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
+  "pwa_install_text": "홈 화면에서 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
   "pwa_install_dismiss": "나중에",
   "pwa_install_done": "UJIANKU가 설치되었습니다. 즐겁게 연습하세요!",
@@ -1343,19 +1342,16 @@ const I18N = {
   "back_to_bank": "← 문제은행",
   "mode_learn": "📖 학습 모드",
   "mode_sim": "⏱️ UAS 모의고사 • 90분",
-  "mode_learn_badge": "학습 모드 • 답을 고른 뒤 정답 확인을 누르세요.",
+  "mode_learn_badge": "학습 모드 • 바로 확인",
   "mode_sim_badge": "UAS 모의고사 • 90분 • 종료 후 해설을 봅니다.",
   "mode_learn_badge_end": "학습 모드 • 완료 후 결과와 해설을 봅니다.",
-  "mode_sim_badge_instant": "UAS 모의고사 • 90분 • 답을 고른 뒤 문제마다 확인합니다.",
+  "mode_sim_badge_instant": "UAS 모의고사 • 90분 • 바로 확인",
   "answer_mode_label": "답안 모드:",
   "answer_mode_instant": "바로 정답 확인",
   "answer_mode_end": "마지막에 정답 확인",
-  "answer_mode_note": "바로 확인: 답을 먼저 고른 뒤 정답 확인을 눌러 정답과 오답을 확인합니다. 자세한 해설은 마지막에 봅니다. 마지막에 확인: 완료 후 결과와 해설이 한 번에 표시됩니다.",
-  "bank_modes_note": "연습의 답안 모드: 바로 확인 — 답을 고른 뒤 확인을 누르면 오답은 빨간색, 정답은 초록색으로 표시되고 자세한 해설은 마지막에 봅니다. 마지막에 답변 — 완료 후 결과와 해설을 표시합니다. 학습과 모의고사 모두 시작 전에 답안 모드를 선택하세요.",
-  "answer_mode_how": "바로 확인은 답을 고른 뒤 정답 확인을 눌러 정답과 오답을 표시합니다(오답은 빨간색, 정답은 초록색). 확인하기 전에는 답을 바꿀 수 있습니다. 자세한 해설은 완료 후에 봅니다. 마지막에 답변은 완료를 누를 때까지 정답 확인을 미룹니다.",
   "chooser_title_learn": "학습 — 답안 모드 선택",
   "chooser_title_sim": "UAS 모의고사 — 답안 모드 선택",
-  "chooser_learn_desc": "타이머 없는 편안한 연습. 문제를 하나씩 풀고 틀린 문제는 언제든 다시 풀 수 있습니다.",
+  "chooser_learn_desc": "타이머 없는 편안한 연습.",
   "chooser_sim_desc": "실제 UAS와 같은 시험: 50문제, 90분 타이머, 쉬는 시간 없음.",
   "chooser_answer_label": "답안 모드 선택",
   "chooser_instant_desc": "답을 고른 뒤 정답 확인을 누르면 오답은 빨간색, 정답은 초록색으로 표시됩니다. 자세한 해설은 마지막에 봅니다.",
@@ -1377,8 +1373,6 @@ const I18N = {
   "howto_li1": "키보드: <span class=\"font-mono text-slate-200\">A / B / C / D</span>로 답하고, <span class=\"font-mono text-slate-200\">← →</span>로 문제를 이동합니다.",
   "howto_li2": "모의고사: 90분 타이머, 시간 종료 시 세션이 자동으로 끝납니다.",
   "review_title": "해설 — 내 답안 vs 정답",
-  "review_subtitle": "이 세션의 모든 문제에 대한 해설입니다.",
-  "review_subtitle_wrong": "이 세션에서 틀린 문제 — 내 답안 vs 정답 및 해설.",
   "review_summary": "{t}문항 중 {c}문항 정답 • {w}문항 오답",
   "review_all_correct": "모든 답이 정답입니다. 훌륭합니다!",
   "explanation_label": "해설:",
@@ -1417,7 +1411,6 @@ const I18N = {
   "modal_review": "해설 보기",
   "modal_retry": "틀린 문제 다시 풀기",
   "reset_course": "이 과목 답안 초기화",
-  "profile_sub": "활동 및 학습 성과 요약입니다.",
   "profile_data": "학생 정보",
   "label_faculty": "학부",
   "label_email": "이메일",
@@ -1525,6 +1518,9 @@ const I18N = {
   "nav_profile": "プロフィール",
   "nav_about": "概要",
   "nav_dashboard": "ダッシュボード",
+  "nav_panduan": "使い方ガイド",
+  "panduan_title": "UJIANKU の使い方",
+  "panduan_intro": "UJIANKU の使い方はすべてここにあります — 他のページは説明なしですっきりさせています。",
   "back": "← 戻る",
   "login": "ログイン",
   "logout": "ログアウト",
@@ -1537,13 +1533,12 @@ const I18N = {
   "auth_chip": "UAS 練習 • 第1〜8学期",
   "auth_welcome": "おかえりなさい",
   "auth_create": "新しいアカウントを作成",
-  "auth_intro": "すべてのデバイスで学習の進捗を保存するにはログインしてください。学籍番号（NIM）または Google でログインできます。",
+  "auth_intro": "すべてのデバイスで学習の進捗を保存するには、学籍番号（NIM）または Google でログインしてください。",
   "auth_whats_inside": "このプラットフォームの内容",
   "stat_courses": "科目",
   "stat_questions": "練習問題",
   "stat_sim": "UAS 模擬試験",
   "minutes": "分",
-  "auth_courses_note": "3専攻（経営学、システム情報、データサイエンス）第1〜8学期の科目144科目 — 一覧は<button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">問題バンク</button>でご確認ください。",
   "tab_register": "新規登録",
   "label_full_name": "氏名",
   "label_prodi": "プログラム",
@@ -1568,7 +1563,7 @@ const I18N = {
   "toast_logout": "ログアウトしました。",
   "toast_google_complete_profile": "Google ログインに成功しました。プロフィールページで氏名と学籍番号を入力してください。",
   "toast_login_first": "{page}を開くにはまずログインしてください。",
-  "toast_login_first_practice": "まずログインしてください — 練習では「直接回答」または「最後に回答」を選べます。",
+  "toast_login_first_practice": "まずログインしてください — その後「直接回答」または「最後に回答」を選んでください。",
   "toast_start_login": "まずログインしてから、練習する科目を選んでください。",
   "hero_chip": "UAS 練習問題",
   "hero_title": "科目別 UAS 練習問題 — 経営学、システム情報、データサイエンス。",
@@ -1595,7 +1590,6 @@ const I18N = {
   "toast_explode_on": "広げるモードがオンです。",
   "toast_explode_off": "広げるモードがオフです。",
   "bank_title": "学期・プログラム別問題バンク",
-  "bank_sub": "練習または模擬試験の科目を選んでください — 科目あたり50問。共通の問題セットは該当する専攻ごとに表示されます。専攻を選んでから学期を選んでください。経営学の第1学期は UAS 練習問題バンクから、第2〜8学期は UT の BMP を参照しています。",
   "filter_prodi": "学部 / プログラム",
   "filter_sem": "学期",
   "prodi_all": "すべてのプログラム",
@@ -1609,7 +1603,7 @@ const I18N = {
   "sem_7": "第7学期",
   "sem_8": "第8学期",
   "dash_title": "訪問者ダッシュボード",
-  "dash_sub": "UJIANKUへの訪問者 — 新しいセッションごとに訪問を記録し、同じ人の再訪問も数えます。",
+  "dash_sub": "新しいセッションごとに訪問を記録し、再訪問も数えます。",
   "dash_total_visits": "総訪問数",
   "dash_unique": "ユニーク訪問者",
   "dash_today": "今日の訪問",
@@ -1621,13 +1615,13 @@ const I18N = {
   "dash_best": "最高スコア",
   "dash_no_sessions": "まだ練習記録がありません",
   "dash_sessions_detail": "練習{b}回 • 模擬試験{s}回",
-  "dash_note": "訪問はブラウザーセッションごとに1回記録されます。名前と写真はGoogleでログインした訪問者にのみ表示されます。",
+  "dash_note": "名前と写真はGoogleでログインした訪問者にのみ表示されます。",
   "catalog_count": "{n}科目 • 表示{total}問（独自{unique}問）。",
   "catalog_empty": "一致する科目がありません。別のキーワードやフィルターをお試しください。",
   "source_title": "📚 問題の出典",
   "source_p1": "表示7,200問 — 3専攻（経営学、システム情報、データサイエンス）144科目 × 50問。共通の問題セットを1回だけ数えると5,650の独自問題で、解答と解説付きです。",
   "source_p2": "経営学の第1学期は UAS 練習問題バンクから、経営学の第2〜8学期と FST の全学期は UT の BMP を参照して作成しました — 科目別の BMP 一覧と検証状況は<button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">概要</button>でご確認ください。",
-  "source_p3": "選択肢はセッションごとにシャッフルされるため、正解が常に A とは限りません。これは練習問題であり、公式の UAS 問題ではありません。",
+  "source_p3": "選択肢はセッションごとにシャッフルされるため、正解が常に A とは限りません。",
   "card_bank_soal": "問題バンク • {n}問",
   "card_best": "ベストスコア：{pct}%",
   "card_answered": "{t}問中 {a}問に回答済み",
@@ -1636,9 +1630,9 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：5,650問中2,591問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v27",
+  "footer_brand": "UJIANKU（MyUAS）— UAS 練習問題プラットフォーム • v28",
   "pwa_install_title": "UJIANKUをアプリとしてインストール",
-  "pwa_install_text": "ホーム画面から練習を開き、初回訪問以降はオフラインでも練習できます。",
+  "pwa_install_text": "ホーム画面から開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
   "pwa_install_dismiss": "後で",
   "pwa_install_done": "UJIANKUをインストールしました。練習を楽しんでください！",
@@ -1650,19 +1644,16 @@ const I18N = {
   "back_to_bank": "← 問題バンク",
   "mode_learn": "📖 学習モード",
   "mode_sim": "⏱️ UAS 模擬試験 • 90分",
-  "mode_learn_badge": "学習モード • 答えを選んでから確認します。",
+  "mode_learn_badge": "学習モード • すぐに確認",
   "mode_sim_badge": "UAS 模擬試験 • 90分 • 終了後に解説を表示します。",
   "mode_learn_badge_end": "学習モード • 完了後に結果と解説を表示します。",
-  "mode_sim_badge_instant": "UAS 模擬試験 • 90分 • 答えを選んでから問題ごとに確認します。",
+  "mode_sim_badge_instant": "UAS 模擬試験 • 90分 • すぐに確認",
   "answer_mode_label": "回答モード：",
   "answer_mode_instant": "すぐに正解を確認",
   "answer_mode_end": "最後にまとめて確認",
-  "answer_mode_note": "すぐに確認：まず答えを選び、「答えを確認」を押すと正誤が表示されます。詳しい解説は最後に表示されます。最後に確認：完了後に結果と解説がまとめて表示されます。",
-  "bank_modes_note": "練習の回答モード：すぐに確認 — 答えを選んでから確認を押すと誤答は赤、正解は緑で表示され、詳しい解説は最後に表示します。最後に確認 — 完了後に結果と解説を表示します。学習と模擬試験のどちらも、開始前に回答モードを選びます。",
-  "answer_mode_how": "すぐに確認は答えを選んでから「答えを確認」を押して正誤を表示します（誤答は赤、正解は緑）。確認する前は答えを変えられます。詳しい解説は完了後に表示されます。最後に確認は「完了」を押すまで正誤確認を保留します。",
   "chooser_title_learn": "学習 — 回答モードを選ぶ",
   "chooser_title_sim": "UAS 模擬試験 — 回答モードを選ぶ",
-  "chooser_learn_desc": "タイマーなしの気軽な練習。1問ずつ解いて、間違えた問題はいつでも復習できます。",
+  "chooser_learn_desc": "タイマーなしの気軽な練習。",
   "chooser_sim_desc": "本物のUASと同じ試験：50問、90分のタイマー、休憩なし。",
   "chooser_answer_label": "回答モードを選ぶ",
   "chooser_instant_desc": "答えを選んでから「答えを確認」を押すと、誤答は赤、正解は緑で表示されます。詳しい解説は最後に表示されます。",
@@ -1684,8 +1675,6 @@ const I18N = {
   "howto_li1": "キーボード：<span class=\"font-mono text-slate-200\">A / B / C / D</span>で回答、<span class=\"font-mono text-slate-200\">← →</span>で問題を移動。",
   "howto_li2": "模擬試験：90分のタイマー、時間切れでセッションは自動終了します。",
   "review_title": "解説 — あなたの回答 vs 正解",
-  "review_subtitle": "このセッションの全問題の解説です。",
-  "review_subtitle_wrong": "このセッションで間違えた問題 — あなたの回答 vs 正解と解説。",
   "review_summary": "{t}問中 {c}問正解 • {w}問不正解",
   "review_all_correct": "全問正解です。素晴らしい！",
   "explanation_label": "解説：",
@@ -1724,7 +1713,6 @@ const I18N = {
   "modal_review": "解説を見る",
   "modal_retry": "間違えた問題を復習",
   "reset_course": "この科目の回答をリセット",
-  "profile_sub": "活動と学習成果の概要です。",
   "profile_data": "学生情報",
   "label_faculty": "学部",
   "label_email": "メール",
@@ -1832,6 +1820,9 @@ const I18N = {
   "nav_profile": "个人资料",
   "nav_about": "关于",
   "nav_dashboard": "仪表盘",
+  "nav_panduan": "使用指南",
+  "panduan_title": "UJIANKU 使用指南",
+  "panduan_intro": "UJIANKU 的使用方法都在这里——其他页面特意保持简洁，不带冗长说明。",
   "back": "← 返回",
   "login": "登录",
   "logout": "退出",
@@ -1844,13 +1835,12 @@ const I18N = {
   "auth_chip": "UAS 练习 • 第 1–8 学期",
   "auth_welcome": "欢迎回来",
   "auth_create": "创建新帐户",
-  "auth_intro": "登录后可在所有设备上保存学习进度。您可以使用学号（NIM）或 Google 登录。",
+  "auth_intro": "使用学号（NIM）或 Google 登录，即可在所有设备上保存学习进度。",
   "auth_whats_inside": "本平台内容",
   "stat_courses": "课程",
   "stat_questions": "练习题",
   "stat_sim": "期末模拟考试",
   "minutes": "分钟",
-  "auth_courses_note": "3 个专业（管理学、信息系统、数据科学）第 1–8 学期共 144 门课程——完整列表见<button type=\"button\" onclick=\"navigateTo('bank-soal')\" class=\"text-sky-400 hover:text-sky-300 underline\">题库</button>。",
   "tab_register": "注册",
   "label_full_name": "姓名",
   "label_prodi": "专业",
@@ -1875,7 +1865,7 @@ const I18N = {
   "toast_logout": "您已退出。",
   "toast_google_complete_profile": "Google 登录成功，请在个人资料页面完善姓名和学号。",
   "toast_login_first": "请先登录再打开{page}。",
-  "toast_login_first_practice": "请先登录——进入练习后，你可以选择“直接作答”或“最后作答”。",
+  "toast_login_first_practice": "请先登录——然后选择“直接作答”或“最后作答”。",
   "toast_start_login": "请先登录，然后选择要练习的课程。",
   "hero_chip": "UAS 练习题",
   "hero_title": "按科目练习 UAS——管理学、信息系统、数据科学。",
@@ -1902,7 +1892,6 @@ const I18N = {
   "toast_explode_on": "展开模式已开启。",
   "toast_explode_off": "展开模式已关闭。",
   "bank_title": "按学期与专业划分的题库",
-  "bank_sub": "请选择要练习或模拟考试的课程——每门课程 50 道题；共用题库会在使用它的每个专业中显示。请先选专业，再选学期。管理学第 1 学期来自 UAS 练习题库；第 2–8 学期参考 UT 的 BMP。",
   "filter_prodi": "学院 / 专业",
   "filter_sem": "学期",
   "prodi_all": "全部专业",
@@ -1916,7 +1905,7 @@ const I18N = {
   "sem_7": "第7学期",
   "sem_8": "第8学期",
   "dash_title": "访客仪表盘",
-  "dash_sub": "谁来过 UJIANKU——每次新会话都会记录一次访问，包括同一人的重复访问。",
+  "dash_sub": "每次新会话都会记录一次访问，包括重复访问。",
   "dash_total_visits": "总访问量",
   "dash_unique": "独立访客",
   "dash_today": "今日访问",
@@ -1928,13 +1917,13 @@ const I18N = {
   "dash_best": "最高分",
   "dash_no_sessions": "暂无练习记录",
   "dash_sessions_detail": "练习 {b} 次 • 模拟考试 {s} 次",
-  "dash_note": "每次浏览器会话只记录一次访问。仅显示使用 Google 登录的访客姓名与照片。",
+  "dash_note": "仅显示使用 Google 登录的访客姓名与照片。",
   "catalog_count": "{n} 门课程 • 显示 {total} 道题（独立 {unique} 道）。",
   "catalog_empty": "没有匹配的课程，请尝试其他关键词或筛选条件。",
   "source_title": "📚 题目来源",
   "source_p1": "显示 7200 道题——3 个专业（管理学、信息系统、数据科学）共 144 门课程 × 50 道题；共用题库只计一次，共 5650 道独立题目，附答案与解析。",
   "source_p2": "管理学第 1 学期来自 UAS 练习题库，管理学第 2–8 学期和 FST 所有学期参考 UT 的 BMP 编写——各课程的 BMP 清单与验证状态见<button type=\"button\" onclick=\"navigateTo('developer')\" class=\"text-sky-400 hover:text-sky-300 underline\">关于</button>。",
-  "source_p3": "每场练习的选项顺序都会打乱，因此正确答案并不总在 A。这是练习题，不是正式的期末考试题。",
+  "source_p3": "每场练习的选项顺序都会打乱，因此正确答案并不总在 A。",
   "card_bank_soal": "题库 • {n} 道题",
   "card_best": "最佳分数：{pct}%",
   "card_answered": "已作答 {a}/{t} 道题",
@@ -1943,9 +1932,9 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：5650 道中有 2591 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v27",
+  "footer_brand": "UJIANKU（MyUAS）——期末考试练习平台 • v28",
   "pwa_install_title": "将 UJIANKU 安装为应用",
-  "pwa_install_text": "从主屏幕打开练习，首次访问后即使离线也能继续练习。",
+  "pwa_install_text": "从主屏幕打开，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
   "pwa_install_dismiss": "稍后",
   "pwa_install_done": "UJIANKU 已安装。祝练习愉快！",
@@ -1957,19 +1946,16 @@ const I18N = {
   "back_to_bank": "← 返回题库",
   "mode_learn": "📖 学习模式",
   "mode_sim": "⏱️ 期末模拟考试 • 90 分钟",
-  "mode_learn_badge": "学习模式 • 先选答案，再点击检查。",
+  "mode_learn_badge": "学习模式 • 即时对答案",
   "mode_sim_badge": "期末模拟考试 • 90 分钟 • 结束后查看解析。",
   "mode_learn_badge_end": "学习模式 • 完成后显示结果与解析。",
-  "mode_sim_badge_instant": "期末模拟考试 • 90 分钟 • 先选答案，再逐题检查。",
+  "mode_sim_badge_instant": "期末模拟考试 • 90 分钟 • 即时对答案",
   "answer_mode_label": "答题模式：",
   "answer_mode_instant": "即时对答案",
   "answer_mode_end": "最后统一对答案",
-  "answer_mode_note": "即时对答案：先选答案，再点击“检查答案”查看正误，完整解析在最后查看。最后统一对答案：点击完成后统一显示结果与解析。",
-  "bank_modes_note": "练习答题模式：即时对答案——先选答案再检查（答错标红，正确答案标绿），完整解析在最后查看；最后作答——完成后显示结果与解析。学习和模拟考试都需要在开始前选择答题模式。",
-  "answer_mode_how": "即时对答案是先选一个答案（检查前可以更换），再点击“检查答案”标出正误（答错红色，正确答案绿色），完整解析在完成后查看。最后作答则等到你点击“完成”后才批改。",
   "chooser_title_learn": "学习——选择答题模式",
   "chooser_title_sim": "期末模拟考试——选择答题模式",
-  "chooser_learn_desc": "没有计时的轻松练习。逐题作答，错题随时可以重练。",
+  "chooser_learn_desc": "没有计时的轻松练习。",
   "chooser_sim_desc": "如同真实期末考试：50 道题，90 分钟计时，没有暂停。",
   "chooser_answer_label": "选择答题模式",
   "chooser_instant_desc": "先选答案，再点击“检查答案”，答错标红，正确答案标绿。完整解析在最后查看。",
@@ -1991,8 +1977,6 @@ const I18N = {
   "howto_li1": "键盘：按 <span class=\"font-mono text-slate-200\">A / B / C / D</span> 作答，按 <span class=\"font-mono text-slate-200\">← →</span> 切换题目。",
   "howto_li2": "模拟考试：90 分钟计时，时间到自动结束。",
   "review_title": "解析——你的答案与正确答案",
-  "review_subtitle": "本场练习所有题目的解析。",
-  "review_subtitle_wrong": "本场练习的错题——你的答案与正确答案及解析。",
   "review_summary": "共 {t} 道题，答对 {c} 道，答错 {w} 道",
   "review_all_correct": "全部答对了，太棒了！",
   "explanation_label": "解析：",
@@ -2031,7 +2015,6 @@ const I18N = {
   "modal_review": "查看解析",
   "modal_retry": "重做错题",
   "reset_course": "重置本课程答案",
-  "profile_sub": "你的活动与学习成果摘要。",
   "profile_data": "学生信息",
   "label_faculty": "学院",
   "label_email": "邮箱",
@@ -3262,8 +3245,6 @@ function renderReviewList() {
   const isEndMode = appState.answerMode === 'akhir';
   const wrongIdx = questions.map((q, i) => i).filter(i => ans[i] !== questions[i].answer);
   const correctCount = questions.filter((q, i) => ans[i] === q.answer).length;
-  const subEl = document.getElementById('review-subtitle');
-  if (subEl) subEl.textContent = t(isEndMode ? 'review_subtitle_wrong' : 'review_subtitle');
   const summaryEl = document.getElementById('review-summary');
   if (summaryEl) {
     summaryEl.innerHTML = isEndMode
@@ -3736,7 +3717,7 @@ document.getElementById('score-modal').addEventListener('click', e => { if (e.ta
 document.getElementById('mode-chooser-modal').addEventListener('click', e => { if (e.target.id === 'mode-chooser-modal') cancelChooser(); });
 document.getElementById('visitor-modal').addEventListener('click', e => { if (e.target.id === 'visitor-modal') closeVisitorModal(); });
 
-/* ---------- PWA: instalasi + service worker (v27) ---------- */
+/* ---------- PWA: instalasi + service worker (v28) ---------- */
 let _pwaDeferredPrompt = null;
 let _pwaInstalled = false;
 function isPwaStandalone() {
