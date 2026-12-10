@@ -2984,6 +2984,16 @@ function confirmChooserStart() {
   appState.reviewMode = false;
   appState.examMode = chooserState.examMode;
   appState.answerMode = chooserState.answerMode;
+  /* v33-fix: sesi baru via chooser = mulai dari nol — jawaban/flag/
+     periksa/silent sesi lama mata kuliah ini dihapus, supaya soal tidak
+     tampil sudah-merah/hijau sebelum pengguna mengeklik apa pun.
+     (Sebelumnya state lama ikut terbawa: timer direset tapi jawaban +
+     checkedQuestions lama tetap ada, jadi soal 1 langsung tampil
+     terungkap padahal pengguna belum mengeklik.) */
+  appState.userAnswers[course.uid] = {};
+  appState.flaggedQuestions[course.uid] = {};
+  appState.checkedQuestions[course.uid] = {};
+  appState.silentAnswers[course.uid] = {};
   ensureSession(course.uid, false);
   if (appState.examMode === 'simulasi') startExamTimer(); else stopExamTimer();
   saveState();
