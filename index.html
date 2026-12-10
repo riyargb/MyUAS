@@ -18,16 +18,16 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="UASKU" />
 <meta property="og:title" content="UASKU — Platform Latihan Soal UAS" />
-<meta property="og:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 46.577 soal untuk 15 program studi FEB & FST, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta property="og:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 76.466 soal tampil (46.577 soal unik) untuk 15 program studi FEB & FST, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
 <meta property="og:url" content="https://myuas.vercel.app/" />
 <meta property="og:image" content="https://myuas.vercel.app/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="UASKU — Latihan Soal UAS: 46.577 soal, 15 prodi" />
+<meta property="og:image:alt" content="UASKU — Latihan Soal UAS: 76.466 soal, 15 prodi" />
 <meta property="og:locale" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="UASKU — Platform Latihan Soal UAS" />
-<meta name="twitter:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 46.577 soal untuk 15 program studi FEB & FST, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
+<meta name="twitter:description" content="UASKU (MyUAS): platform latihan soal UAS mandiri — 76.466 soal tampil (46.577 soal unik) untuk 15 program studi FEB & FST, Semester 1–8, dengan Mode Belajar dan Simulasi UAS 90 menit." />
 <meta name="twitter:image" content="https://myuas.vercel.app/og-image.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -3772,7 +3772,17 @@ loadState();
 migrateLegacyCourseKeys();
 applyI18n();
 renderProfileAvatar();
-if (appState.user) { /* lanjutkan sesi sebelumnya */ } else { appState.currentView = 'beranda'; }
+/* v33-fix #2: jangan pulihkan langsung ke halaman ujian saat reload/buka
+   ulang — sesi lama (jawaban + soal yang sudah diperiksa) akan tampil
+   sudah-merah/hijau tanpa pengguna mengeklik, dan timer Simulasi beku
+   (timerInterval tidak tersimpan). Ujian hanya dimasuki lewat chooser
+   (yang mereset state), jadi pulihkan ke Bank Soal bila view tersimpan
+   adalah 'latihan' dan bukan tinjauan akhir. Login/profil tetap
+   dipulihkan seperti biasa; tinjauan akhir (reviewMode) tetap boleh
+   dipulihkan karena di sana semua jawaban memang ditampilkan. */
+if (appState.user) {
+  if (appState.currentView === 'latihan' && !appState.reviewMode) appState.currentView = 'bank-soal';
+} else { appState.currentView = 'beranda'; }
 navigateTo(appState.user ? (appState.currentView || 'beranda') : 'beranda');
 renderBeranda();
 initSupabaseAuth();
