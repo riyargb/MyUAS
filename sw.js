@@ -1,4 +1,4 @@
-/* UASKU PWA — service worker v37.
+/* UASKU PWA — service worker v40.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -20,8 +20,9 @@
    APP_SHELL (36 file, ~100 MB total — tidak di-precache).
    v37: CACHE_VERSION naik ke 'v37' (Dashboard + Leaderboard di index-v37.html).
    v38: CACHE_VERSION naik ke 'v38' (perbaikan identity loop akun Google di index-v38.html).
-   v39: CACHE_VERSION naik ke 'v39' (perbaikan boot applyI18n di index-v39.html). */
-const CACHE_VERSION = 'v39';
+   v39: CACHE_VERSION naik ke 'v39' (perbaikan boot applyI18n di index-v39.html).
+   v40: CACHE_VERSION naik ke 'v40' (isolasi data per-akun di index-v40.html). */
+const CACHE_VERSION = 'v40';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
