@@ -314,6 +314,33 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
   </div>
 </section>
 
+<!-- ================= VIEW: LENGKAPI IDENTITAS ================= -->
+<section id="view-identitas" class="page-view">
+  <div class="max-w-xl mx-auto exec-card rounded-2xl p-6 sm:p-8 space-y-5">
+    <div class="space-y-2">
+      <h1 class="text-2xl font-bold text-white" data-i18n="identity_title">Lengkapi Identitas</h1>
+      <p class="text-sm text-[#9C95BA] leading-relaxed" data-i18n="identity_intro">Isi nama, NIM, fakultas, dan program studimu sebelum lanjut.</p>
+    </div>
+    <form onsubmit="saveIdentity(event)" class="space-y-4" novalidate>
+      <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-name" data-i18n="label_full_name">Nama lengkap</label>
+      <input id="id-name" type="text" data-i18n-ph="label_full_name" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white placeholder-[#9C95BA] focus:outline-none focus:border-blue-500" /></div>
+      <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-nim">NIM</label>
+      <input id="id-nim" type="text" data-i18n-ph="nim_ph" placeholder="Masukkan NIM Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white placeholder-[#9C95BA] focus:outline-none focus:border-blue-500" /></div>
+      <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-fakultas" data-i18n="label_faculty">Fakultas</label>
+        <select id="id-fakultas" onchange="onIdentityFacultyChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white focus:outline-none focus:border-blue-500">
+          <option value="" selected disabled hidden data-i18n="identity_faculty_ph">Pilih fakultas</option><option value="FEB">FEB</option><option value="FST">FST</option><option value="FHISIP">FHISIP</option><option value="FKIP">FKIP</option><option value="Umum">Umum</option>
+        </select></div>
+      <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-prodi" data-i18n="label_prodi">Program Studi</label>
+        <select id="id-prodi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white focus:outline-none focus:border-blue-500">
+          <option value="" selected disabled hidden data-i18n="select_prodi_ph">Pilih program studi</option>
+        </select></div>
+      <p id="id-error" class="hidden text-sm text-red-300"></p>
+      <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="identity_save">Simpan &amp; Lanjut</button>
+    </form>
+    <button type="button" onclick="handleLogout()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="logout">Keluar</button>
+  </div>
+</section>
+
 <!-- ================= VIEW: BERANDA ================= -->
 <section id="view-beranda" class="page-view active space-y-10 sm:space-y-14 hero-glow rounded-2xl">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -415,6 +442,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
   </div>
   <p id="catalog-count" class="text-sm text-[#9C95BA]"></p>
   <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <button type="button" id="catalog-show-more" onclick="showMoreCatalog()" class="btn-secondary w-full mt-4 py-2.5 rounded-xl text-sm hidden"></button>
   <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-3">
     <h2 class="font-bold text-white" data-i18n="source_title">📚 Sumber soal</h2>
     <p class="text-sm text-[#9C95BA] leading-relaxed" data-i18n="source_p1">Semua soal lengkap dengan kunci dan pembahasan.</p>
@@ -585,7 +613,9 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
     </div>
     <div class="lg:col-span-5 exec-card rounded-2xl p-6">
       <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C95BA]" data-i18n="profile_courses">Progres per Mata Kuliah</p>
+      <p class="text-xs text-[#9C95BA] mt-1" data-i18n="profile_retention_note">Progres mata kuliah di luar prodimu hanya tersimpan 7 hari.</p>
       <div id="profile-courses" class="space-y-4 mt-4"></div>
+      <button type="button" id="profile-show-more" onclick="showMoreProfileCourses()" class="btn-secondary w-full mt-4 py-2.5 rounded-xl text-sm hidden"></button>
     </div>
   </div>
   <div id="profile-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
@@ -894,7 +924,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <script>
 /* ============================================================
-   UASKU v37 — v36 + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; source_p1 + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
+   UASKU v37 — v36 + IDENTITY GATE (halaman Lengkapi Identitas wajib setelah login NIM/Google sebelum Beranda; fakultas di user.fakultas + kolom profiles.fakultas di migrasi v37 §6; retensi "MKU / Umum" = tanpa prodi tetap berlaku) + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; source_p1 + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
    Data soal v35: bank-soal-v35.json — merge v34 + fhisip-lanjutan (242 entri, 17.424 soal tampil) + delta verifikasi Track 3 (103 baris: 78 TERDUKUNG, 25 TIDAK DITEMUKAN); 1.710 entri, 158.463 soal tampil / 81.680 soal unik, 955 set, 36 prodi FEB, FST, FHISIP & FKIP; FHISIP LENGKAP (EACC4102 dilewati: praktikum, bukan MK UAS); 1 alias FSDP3308→FSSP4204; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal. Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -1079,7 +1109,8 @@ const I18N = {
   "err_pw_short": "Kata sandi minimal 6 karakter.",
   "err_name_nim": "Nama dan NIM wajib diisi untuk daftar.",
   "err_nim_exists": "NIM ini sudah terdaftar di perangkat ini. Coba masuk.",
-  "err_login_fail": "Akun tidak ditemukan di perangkat ini, atau kata sandi salah. Coba Daftar Baru.",
+  "err_nim_not_found": "NIM ini tidak ditemukan di perangkat ini. Akun NIM hanya tersimpan di perangkat tempat kamu mendaftar. Coba masuk dengan Google untuk lintas perangkat, atau daftar ulang di perangkat ini.",
+  "err_pw_wrong": "Kata sandi salah. Coba lagi.",
   "toast_account_created": "Akun dibuat. Selamat datang, {name}!",
   "toast_welcome_back": "Selamat datang kembali, {name}!",
   "toast_google_unavailable": "Login Google belum tersedia — coba lagi nanti atau masuk dengan NIM.",
@@ -1088,6 +1119,15 @@ const I18N = {
   "toast_logout_google": "Kamu sudah keluar. Progresmu tersimpan di akunmu.",
   "toast_logout": "Kamu sudah keluar.",
   "toast_google_complete_profile": "Login Google berhasil. Lengkapi nama dan NIM kamu di halaman Profil.",
+  "identity_title": "Lengkapi Identitas",
+  "identity_intro": "Isi nama, NIM, fakultas, dan program studimu sebelum lanjut.",
+  "identity_faculty_ph": "Pilih fakultas",
+  "identity_save": "Simpan & Lanjut",
+  "identity_err_incomplete": "Lengkapi semua kolom: nama, NIM, fakultas, dan program studi.",
+  "identity_err_prodi_mismatch": "Program studi tidak sesuai dengan fakultas yang dipilih.",
+  "toast_identity_saved": "Identitas tersimpan. Selamat datang!",
+  "toast_identity_required": "Lengkapi identitasmu dulu untuk lanjut.",
+  "profile_edit_err_prodi": "Program studi tidak boleh kosong.",
   "toast_login_first": "Masuk dulu untuk membuka {page}.",
   "toast_login_first_practice": "Masuk dulu — lalu pilih Jawaban Langsung atau Jawaban di Akhir.",
   "toast_start_login": "Masuk dulu, lalu pilih mata kuliah untuk latihan.",
@@ -1250,6 +1290,9 @@ const I18N = {
   "course_answered_best": "{a}/{t} dijawab • Skor terbaik: {best}",
   "continue": "Lanjutkan",
   "download_report": "Unduh Laporan Progres (.txt)",
+  "show_more": "Tampilkan lebih banyak ({n} lagi)",
+  "profile_retention_note": "Progres mata kuliah di luar prodimu hanya tersimpan 7 hari.",
+  "profile_temp_chip": "sementara",
   "toast_photo_type": "Pilih foto JPG atau PNG.",
   "toast_photo_big": "Foto terlalu besar (maksimal 500 KB).",
   "toast_photo_updated": "Foto profil diperbarui. Foto tersimpan di perangkat ini.",
@@ -1407,7 +1450,8 @@ const I18N = {
   "err_pw_short": "비밀번호는 최소 6자여야 합니다.",
   "err_name_nim": "가입하려면 이름과 학번이 필요합니다.",
   "err_nim_exists": "이 학번은 이 기기에 이미 등록되어 있습니다. 로그인을 시도해 보세요.",
-  "err_login_fail": "이 기기에 계정이 없거나 비밀번호가 틀렸습니다. 신규 등록을 시도해 보세요.",
+  "err_nim_not_found": "이 기기에 해당 학번이 없습니다. NIM 계정은 가입한 기기에만 저장됩니다. 기기를 넘나들며 이용하려면 Google 로그인을 사용하거나 이 기기에서 다시 가입하세요.",
+  "err_pw_wrong": "비밀번호가 틀렸습니다. 다시 시도해 보세요.",
   "toast_account_created": "계정이 생성되었습니다. 환영합니다, {name}님!",
   "toast_welcome_back": "다시 오신 것을 환영합니다, {name}님!",
   "toast_google_unavailable": "Google 로그인을 아직 사용할 수 없습니다. 나중에 다시 시도하거나 학번으로 로그인하세요.",
@@ -1416,6 +1460,15 @@ const I18N = {
   "toast_logout_google": "로그아웃했습니다. 학습 진도는 계정에 저장되어 있습니다.",
   "toast_logout": "로그아웃했습니다.",
   "toast_google_complete_profile": "Google 로그인에 성공했습니다. 프로필 페이지에서 이름과 학번을 입력해 주세요.",
+  "identity_title": "신원 정보 입력",
+  "identity_intro": "계속하기 전에 이름, 학번, 학부, 전공을 입력해 주세요.",
+  "identity_faculty_ph": "학부 선택",
+  "identity_save": "저장하고 계속하기",
+  "identity_err_incomplete": "이름, 학번, 학부, 전공을 모두 입력해 주세요.",
+  "identity_err_prodi_mismatch": "전공이 선택한 학부와 일치하지 않습니다.",
+  "toast_identity_saved": "신원 정보가 저장되었습니다. 환영합니다!",
+  "toast_identity_required": "계속하려면 신원 정보를 먼저 입력해 주세요.",
+  "profile_edit_err_prodi": "전공을 비워둘 수 없습니다.",
   "toast_login_first": "{page}을(를) 열려면 먼저 로그인하세요.",
   "toast_login_first_practice": "먼저 로그인하세요 — 그런 다음 바로 확인 또는 마지막에 답변을 선택하세요.",
   "toast_start_login": "먼저 로그인한 후 연습할 과목을 선택하세요.",
@@ -1578,6 +1631,9 @@ const I18N = {
   "course_answered_best": "{a}/{t} 답변 완료 • 최고 점수: {best}",
   "continue": "계속하기",
   "download_report": "진도 보고서 다운로드 (.txt)",
+  "show_more": "더 보기 ({n}개 더)",
+  "profile_retention_note": "내 전공이 아닌 과목의 진도는 7일만 저장됩니다.",
+  "profile_temp_chip": "임시",
   "toast_photo_type": "JPG 또는 PNG 사진을 선택하세요.",
   "toast_photo_big": "사진이 너무 큽니다(최대 500KB).",
   "toast_photo_updated": "프로필 사진이 업데이트되었습니다. 사진은 이 기기에 저장됩니다.",
@@ -1735,7 +1791,8 @@ const I18N = {
   "err_pw_short": "パスワードは6文字以上である必要があります。",
   "err_name_nim": "登録には氏名と学籍番号が必要です。",
   "err_nim_exists": "この学籍番号はこのデバイスに登録済みです。ログインしてみてください。",
-  "err_login_fail": "このデバイスにアカウントが見つからないか、パスワードが間違っています。新規登録をお試しください。",
+  "err_nim_not_found": "このデバイスにその学籍番号は見つかりません。NIMアカウントは登録したデバイスにのみ保存されます。デバイスをまたいで使うにはGoogleログインを使うか、このデバイスで再登録してください。",
+  "err_pw_wrong": "パスワードが間違っています。もう一度お試しください。",
   "toast_account_created": "アカウントを作成しました。ようこそ、{name}さん！",
   "toast_welcome_back": "おかえりなさい、{name}さん！",
   "toast_google_unavailable": "Google ログインはまだ利用できません。後でもう一度試すか、学籍番号でログインしてください。",
@@ -1744,6 +1801,15 @@ const I18N = {
   "toast_logout_google": "ログアウトしました。進捗はアカウントに保存されています。",
   "toast_logout": "ログアウトしました。",
   "toast_google_complete_profile": "Google ログインに成功しました。プロフィールページで氏名と学籍番号を入力してください。",
+  "identity_title": "本人情報を入力",
+  "identity_intro": "続ける前に、氏名・学籍番号・学部・プログラムを入力してください。",
+  "identity_faculty_ph": "学部を選択",
+  "identity_save": "保存して進む",
+  "identity_err_incomplete": "氏名・学籍番号・学部・プログラムをすべて入力してください。",
+  "identity_err_prodi_mismatch": "プログラムが選択した学部と一致しません。",
+  "toast_identity_saved": "本人情報を保存しました。ようこそ！",
+  "toast_identity_required": "先に本人情報を入力してください。",
+  "profile_edit_err_prodi": "プログラムを空にすることはできません。",
   "toast_login_first": "{page}を開くにはまずログインしてください。",
   "toast_login_first_practice": "まずログインしてください — その後「直接回答」または「最後に回答」を選んでください。",
   "toast_start_login": "まずログインしてから、練習する科目を選んでください。",
@@ -1906,6 +1972,9 @@ const I18N = {
   "course_answered_best": "{a}/{t} 回答済み • ベストスコア：{best}",
   "continue": "続ける",
   "download_report": "進捗レポートをダウンロード（.txt）",
+  "show_more": "もっと見る（あと{n}件）",
+  "profile_retention_note": "自分の専攻以外の科目の進捗は7日間のみ保存されます。",
+  "profile_temp_chip": "一時的",
   "toast_photo_type": "JPG または PNG の写真を選んでください。",
   "toast_photo_big": "写真が大きすぎます（最大 500KB）。",
   "toast_photo_updated": "プロフィール写真を更新しました。写真はこのデバイスに保存されます。",
@@ -2063,7 +2132,8 @@ const I18N = {
   "err_pw_short": "密码至少需要6个字符。",
   "err_name_nim": "注册需要填写姓名和学号。",
   "err_nim_exists": "该学号已在此设备上注册，请尝试登录。",
-  "err_login_fail": "在此设备上找不到帐户或密码错误，请尝试注册新帐户。",
+  "err_nim_not_found": "在此设备上找不到该学号。NIM 帐户仅保存在注册时使用的设备上。如需跨设备使用，请使用 Google 登录，或在此设备上重新注册。",
+  "err_pw_wrong": "密码错误，请重试。",
   "toast_account_created": "帐户已创建，欢迎，{name}！",
   "toast_welcome_back": "欢迎回来，{name}！",
   "toast_google_unavailable": "Google 登录暂不可用，请稍后再试或使用学号登录。",
@@ -2072,6 +2142,15 @@ const I18N = {
   "toast_logout_google": "您已退出，学习进度已保存在您的帐户中。",
   "toast_logout": "您已退出。",
   "toast_google_complete_profile": "Google 登录成功，请在个人资料页面完善姓名和学号。",
+  "identity_title": "完善身份信息",
+  "identity_intro": "继续之前，请填写姓名、学号、学院和专业。",
+  "identity_faculty_ph": "选择学院",
+  "identity_save": "保存并继续",
+  "identity_err_incomplete": "请填写全部内容：姓名、学号、学院和专业。",
+  "identity_err_prodi_mismatch": "所选专业与学院不匹配。",
+  "toast_identity_saved": "身份信息已保存，欢迎！",
+  "toast_identity_required": "请先完善身份信息再继续。",
+  "profile_edit_err_prodi": "专业不能为空。",
   "toast_login_first": "请先登录再打开{page}。",
   "toast_login_first_practice": "请先登录——然后选择“直接作答”或“最后作答”。",
   "toast_start_login": "请先登录，然后选择要练习的课程。",
@@ -2234,6 +2313,9 @@ const I18N = {
   "course_answered_best": "已答 {a}/{t} • 最佳分数：{best}",
   "continue": "继续",
   "download_report": "下载进度报告（.txt）",
+  "show_more": "显示更多（还有{n}个）",
+  "profile_retention_note": "非本专业的课程进度仅保存 7 天。",
+  "profile_temp_chip": "临时",
   "toast_photo_type": "请选择 JPG 或 PNG 照片。",
   "toast_photo_big": "照片太大（最大 500 KB）。",
   "toast_photo_updated": "头像已更新，照片仅保存在本设备上。",
@@ -2383,7 +2465,15 @@ function applyI18n() {
   else if (appState.currentView === 'bank-soal') renderCourseCatalog();
   else if (appState.currentView === 'dashboard') { renderDashboard(); if (_leaderboardLoaded) { _leaderboardLoaded = false; const _lbTab = document.getElementById('dash-tab-leaderboard'); if (_lbTab && !_lbTab.classList.contains('hidden')) loadLeaderboard(); } }
   else if (appState.currentView === 'profil' && appState.user) renderProfile();
-  else if (appState.currentView === 'latihan' && appState.user) renderExamWorkspace();
+  else if (view === 'latihan' && appState.user) renderExamWorkspace();
+  else if (appState.currentView === 'identitas' && appState.user) {
+    /* v37-identity: ganti bahasa di halaman identitas — segarkan opsi prodi
+       saja (bukan renderIdentity penuh) supaya isian nama/NIM yang sudah
+       diketik tidak hilang. */
+    const _fak = document.getElementById('id-fakultas');
+    const _pro = document.getElementById('id-prodi');
+    if (_fak && _pro) renderIdentityProdiOptions(_fak.value, _pro.value);
+  }
   const _ch = document.getElementById('mode-chooser-modal');
   if (_ch && !_ch.classList.contains('hidden')) renderChooser();
   renderProdiMenu(); // v36: menu prodi ikut bahasa aktif (label 'Semua Prodi')
@@ -2461,6 +2551,7 @@ let appState = {
 };
 
 function saveState() {
+  pruneProgress(); // v37-retensi: simpan hanya progres yang masih berlaku
   try {
     const s = Object.assign({}, appState, { timerInterval: null });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
@@ -2475,12 +2566,94 @@ function loadState() {
   } catch (e) { /* abaikan state rusak, mulai dari awal */ }
 }
 function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; } }
+function normNim(s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); } // v37-fix: normalisasi NIM (hapus spasi, huruf kecil) untuk pencocokan
 function saveUsers(u) { try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {} }
 function hashNum(pw) { let h = 0; for (let i = 0; i < pw.length; i++) { h = ((h << 5) - h + pw.charCodeAt(i)) | 0; } return h; }
 function hashLocalPw(pw) { return 'local-' + hashNum(pw); } // v16: hash akun NIM lokal (dulu 'demo-')
 function hashLegacyDemo(pw) { return 'demo-' + hashNum(pw); } // hash lama v15 ke bawah — diterima saat login, lalu dimutakhirkan
 function getCourse(key) { return COURSES_DATA.find(c => c.uid === key) || COURSES_DATA.find(c => c.code === key) || COURSES_DATA[0]; }
 function prodiKeyOfUser() { const p = (appState.user && appState.user.prodi) || ''; const m = p.match(/^(?:FEB|FST|FHISIP|FKIP) — (.+)$/); if (m && PRODI_KEY_BY_LABEL[m[1]]) return PRODI_KEY_BY_LABEL[m[1]]; return 'manajemen'; }
+/* ---------- v37-retensi: progres belajar hanya permanen untuk prodi sendiri ----------
+   Aturan (Kakaze): progres mata kuliah dari prodi yang tercantum di profil user
+   bersifat PERMANEN; progres mata kuliah di LUAR prodi itu bersifat SEMENTARA
+   dan HILANG setelah 7 hari (supaya tidak menumpuk). Berlaku untuk Belajar
+   maupun Simulasi. Prodi belum diisi (mis. login Google yang belum melengkapi
+   profil, atau "MKU / Umum") = tidak ada patokan permanen -> SEMUA progres
+   sementara (kedaluwarsa 7 hari). Baris attempts di Supabase TIDAK dihapus;
+   entri lama luar-prodi hanya difilter saat dimuat (lihat syncSupabaseUser)
+   + di-prune lokal sesudah sync, jadi tidak bangkit lagi. Leaderboard /
+   sim_sessions TIDAK tersentuh (aturan ini soal progres belajar, bukan
+   kunjungan). */
+const RETENTION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
+function prodiKeyOfUserOrNull() {
+  const p = (appState.user && appState.user.prodi) || '';
+  const m = p.match(/^(?:FEB|FST|FHISIP|FKIP) — (.+)$/);
+  if (m && PRODI_KEY_BY_LABEL[m[1]]) return PRODI_KEY_BY_LABEL[m[1]];
+  return null; // prodi belum diisi / tidak dikenal: semua progres sementara
+}
+function prodiKeyOfUid(uid) {
+  if (!uid) return null;
+  const s = String(uid);
+  const i = s.indexOf(':');
+  if (i > 0) return s.slice(0, i);
+  const c = COURSES_DATA.find(x => x.code === s); // kode polos lama (pra-v15)
+  return c ? c.prodiKey : null;
+}
+function pruneProgress(nowMs) {
+  const now = (typeof nowMs === 'number' && !isNaN(nowMs)) ? nowMs : Date.now();
+  const own = prodiKeyOfUserOrNull();
+  const hist = Array.isArray(appState.scoreHistory) ? appState.scoreHistory : [];
+  /* Aktivitas terakhir per uid — dari riwayat + stempel sesi baru (sesi lama
+     tanpa stempel tidak menyumbang; umur yang tak bisa dipastikan TIDAK
+     dihapus). */
+  const lastByUid = {};
+  hist.forEach(h => {
+    if (h && h.course && typeof h.t === 'number' && !isNaN(h.t)) {
+      if (!lastByUid[h.course] || h.t > lastByUid[h.course]) lastByUid[h.course] = h.t;
+    }
+  });
+  Object.keys(appState.sessions || {}).forEach(uid => {
+    const s = appState.sessions[uid];
+    if (s && typeof s.startedAt === 'number' && !isNaN(s.startedAt)) {
+      if (!lastByUid[uid] || s.startedAt > lastByUid[uid]) lastByUid[uid] = s.startedAt;
+    }
+  });
+  function isOwnProdi(uid) {
+    const pk = prodiKeyOfUid(uid);
+    return !!(pk && own && pk === own);
+  }
+  function isExpired(uid) {
+    if (isOwnProdi(uid)) return false;
+    const last = lastByUid[uid];
+    if (last == null) return false; // umur tak bisa dipastikan -> pertahankan
+    return (now - last) > RETENTION_TTL_MS;
+  }
+  /* 1) Riwayat skor: buang entri luar-prodi yang berumur > 7 hari. Entri
+     prodi sendiri dipertahankan selamanya; entri tanpa tanggal (rusak)
+     dipertahankan (fail-safe). */
+  appState.scoreHistory = hist.filter(h => {
+    if (!h || !h.course) return false;
+    if (isOwnProdi(h.course)) return true;
+    if (typeof h.t !== 'number' || isNaN(h.t)) return true;
+    return (now - h.t) <= RETENTION_TTL_MS;
+  });
+  /* 2) Skor terbaik per matkul: buang bila aktivitas terakhirnya kedaluwarsa. */
+  Object.keys(appState.bestScores || {}).forEach(uid => {
+    if (isExpired(uid)) delete appState.bestScores[uid];
+  });
+  /* 3) Jawaban/sesi berjalan per matkul: buang bila aktivitas terakhirnya
+     kedaluwarsa (stempel startedAt melindungi sesi baru yang dimulai setelah
+     sesi lama selesai; sesi yang sedang dibuka tidak pernah dihapus). */
+  const activeUid = appState.activeCourseCode;
+  ['userAnswers', 'flaggedQuestions', 'checkedQuestions', 'silentAnswers', 'sessions'].forEach(k => {
+    const obj = appState[k];
+    if (!obj || typeof obj !== 'object') return;
+    Object.keys(obj).forEach(uid => {
+      if (uid === activeUid) return;
+      if (isExpired(uid)) delete obj[uid];
+    });
+  });
+}
 function uidForSupabaseCode(code) { const pref = COURSES_DATA.find(c => c.code === code && c.prodiKey === prodiKeyOfUser()); if (pref) return pref.uid; const only = COURSES_DATA.filter(c => c.code === code); return only.length ? only[0].uid : undefined; }
 /* v16: petakan satu baris attempts ke uid dari (course_code, prodi, set_id) —
    BUKAN dari prodi user saat ini (prodi bisa diganti di Profil). Baris lama
@@ -2512,6 +2685,95 @@ function showToast(msg) {
   showToast._t = setTimeout(() => t.classList.add('hidden'), 3200);
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* ---------- v37-identity: halaman Lengkapi Identitas (gate) ----------
+   Setelah login (NIM maupun Google), user WAJIB melengkapi identitas
+   (nama + NIM + fakultas + prodi) sebelum masuk Beranda. Prodi disimpan
+   sebagai string tampilan "FAKULTAS — Label" (mis. "FST — Sistem
+   Informasi") seperti sebelumnya, supaya kompatibel dengan retensi
+   (prodiKeyOfUserOrNull) dan kode lain; fakultas disimpan terpisah di
+   user.fakultas dan di kolom profiles.fakultas (migrasi v37, §6) bila
+   sudah diterapkan. "MKU / Umum" (fakultas Umum) tetap dianggap tanpa
+   prodi untuk retensi — aturan retensi TIDAK diubah di sini. */
+function facultyCodeOfProdi(prodi) {
+  const p = String(prodi || '');
+  if (p === 'MKU / Umum') return 'Umum';
+  const m = p.match(/^(FEB|FST|FHISIP|FKIP) — /);
+  return m ? m[1] : '';
+}
+function identityComplete(user) {
+  if (!user) return false;
+  if (!String(user.name || '').trim()) return false;
+  if (!String(user.nim || '').trim()) return false;
+  if (!String(user.prodi || '').trim()) return false;
+  return !!facultyCodeOfProdi(user.prodi);
+}
+function identityProdiOptions(fakultas) {
+  if (fakultas === 'Umum') return ['MKU / Umum'];
+  if (!fakultas) return [];
+  return Object.keys(FAC_OF_PRODI).filter(pk => FAC_OF_PRODI[pk] === fakultas)
+    .map(pk => fakultas + ' — ' + PRODI_LABELS[pk]);
+}
+function renderIdentity() {
+  if (!appState.user) { navigateTo('auth'); return; }
+  const u = appState.user;
+  const errEl = document.getElementById('id-error');
+  if (errEl) errEl.classList.add('hidden');
+  const nameEl = document.getElementById('id-name');
+  const nimEl = document.getElementById('id-nim');
+  const fakEl = document.getElementById('id-fakultas');
+  if (nameEl) nameEl.value = u.name || '';
+  if (nimEl) nimEl.value = u.nim || '';
+  const fak = u.fakultas || facultyCodeOfProdi(u.prodi) || '';
+  if (fakEl) fakEl.value = fak;
+  renderIdentityProdiOptions(fak, u.prodi || '');
+}
+function renderIdentityProdiOptions(fakultas, selectedProdi) {
+  const prodiEl = document.getElementById('id-prodi');
+  if (!prodiEl) return;
+  const opts = identityProdiOptions(fakultas);
+  let html = '<option value="" selected disabled hidden>' + esc(t('select_prodi_ph')) + '</option>';
+  opts.forEach(o => { html += '<option' + (o === selectedProdi ? ' selected' : '') + '>' + esc(o) + '</option>'; });
+  prodiEl.innerHTML = html;
+  if (selectedProdi && opts.indexOf(selectedProdi) !== -1) prodiEl.value = selectedProdi;
+  else prodiEl.value = '';
+}
+function onIdentityFacultyChange() {
+  const fakEl = document.getElementById('id-fakultas');
+  renderIdentityProdiOptions(fakEl ? fakEl.value : '', '');
+  const errEl = document.getElementById('id-error');
+  if (errEl) errEl.classList.add('hidden');
+}
+function saveIdentity(e) {
+  if (e) e.preventDefault();
+  if (!appState.user) { navigateTo('auth'); return; }
+  const errEl = document.getElementById('id-error');
+  const name = document.getElementById('id-name').value.trim();
+  const nim = document.getElementById('id-nim').value.trim().replace(/\s+/g, '');
+  const fakultas = document.getElementById('id-fakultas').value;
+  const prodi = document.getElementById('id-prodi').value;
+  function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); } }
+  if (!name || !nim || !fakultas || !prodi) { fail(t('identity_err_incomplete')); return; }
+  if (fakultas === 'Umum') {
+    if (prodi !== 'MKU / Umum') { fail(t('identity_err_prodi_mismatch')); return; }
+  } else if (facultyCodeOfProdi(prodi) !== fakultas) { fail(t('identity_err_prodi_mismatch')); return; }
+  /* Akun NIM tersimpan lokal: identitas baru ikut tersimpan agar login
+     berikutnya di perangkat ini langsung lengkap (dicari lewat NIM lama,
+     karena NIM bisa saja diubah di halaman ini). */
+  const oldNim = appState.user.nim || '';
+  appState.user.name = name;
+  appState.user.nim = nim;
+  appState.user.fakultas = fakultas;
+  appState.user.prodi = prodi;
+  if (!appState.user.supabaseId) {
+    const users = getUsers();
+    const me = users.find(u => normNim(u.email) === normNim(oldNim));
+    if (me) { me.name = name; me.nim = nim; me.prodi = prodi; me.fakultas = fakultas; saveUsers(users); }
+  }
+  saveState(); updateAuthUI(); upsertSupabaseProfile();
+  showToast(t('toast_identity_saved'));
+  navigateTo('beranda');
+}
 
 /* ---------- Navigasi ---------- */
 let viewHistory = [];
@@ -2563,6 +2825,12 @@ function navigateTo(view) {
     if (viewHistory.length > 50) viewHistory.shift();
   }
   toggleNavDrawer(false);
+  /* v37-identity: selama identitas belum lengkap, semua halaman kecuali
+     identitas diblokir — bottom nav / menu / tombol header / goBack tidak
+     bisa jadi jalan pintas. Logout tetap bisa dari halaman identitas. */
+  if (appState.user && !identityComplete(appState.user) && view !== 'identitas') {
+    view = 'identitas';
+  }
   const needsLogin = ['profil', 'latihan'].includes(view);
   if (needsLogin && !appState.user) {
     showToast(t('toast_login_first', { page: view === 'profil' ? t('nav_profile') : t('practice') }));
@@ -2577,6 +2845,7 @@ function navigateTo(view) {
   if (view === 'bank-soal') renderCourseCatalog();
   if (view === 'dashboard') { switchDashTab('visits'); renderDashboard(); }
   if (view === 'profil') renderProfile();
+  if (view === 'identitas') renderIdentity();
   if (view === 'latihan') renderExamWorkspace();
   if (view === 'developer') startDevTyping(); else stopDevTyping();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2594,8 +2863,12 @@ function updateAuthUI() {
   const btnM = document.getElementById('auth-btn-m');
   const chip = document.getElementById('user-chip');   const chipM = document.getElementById('user-chip-m');
   if (appState.user) {
-    btn.textContent = t('logout');
-    if (btnM) btnM.textContent = t('logout');
+    /* v37-fix: tombol header ini membuka Profil (onAuthButton), bukan
+       langsung logout — label "Keluar" menyesatkan dan ikut dilaporkan
+       sebagai "logout tidak berfungsi". Tombol Keluar yang asli tetap
+       ada di halaman Profil. */
+    btn.textContent = t('nav_profile');
+    if (btnM) btnM.textContent = t('nav_profile');
     chip.textContent = appState.user.name + ' • ' + (appState.user.nim || '');     if (chipM) { chipM.textContent = chip.textContent; chipM.classList.remove('hidden'); }
     chip.classList.remove('hidden');
     chip.classList.add('sm:inline-flex');
@@ -2623,7 +2896,7 @@ function switchAuthTab(tab) {
 function handleAuthSubmit(e) {
   e.preventDefault();
   const err = document.getElementById('auth-error');
-  const nimInput = document.getElementById('auth-nim').value.trim();
+  const nimInput = document.getElementById('auth-nim').value.trim().replace(/\s+/g, ''); // v37-fix: NIM dinormalisasi (spasi dihapus) agar "0531 12116" sama dengan "053112116"
   const pw = document.getElementById('auth-password').value;
   if (pw.length < 6) { err.textContent = t('err_pw_short'); err.classList.remove('hidden'); return; }
   const users = getUsers();
@@ -2632,18 +2905,22 @@ function handleAuthSubmit(e) {
     const nim = nimInput; // satu kolom NIM: kolom masuk (auth-nim) dipakai juga saat daftar
     const prodi = document.getElementById('auth-prodi').value;
     if (!name || !nim) { err.textContent = t('err_name_nim'); err.classList.remove('hidden'); return; }
-    if (users.some(u => u.email.toLowerCase() === nimInput.toLowerCase())) { err.textContent = t('err_nim_exists'); err.classList.remove('hidden'); return; }
-    const storedUser = { name, nim, prodi, email: nim }; // kunci pencocokan login = NIM
+    if (users.some(u => normNim(u.email) === normNim(nimInput))) { err.textContent = t('err_nim_exists'); err.classList.remove('hidden'); return; }
+    const storedUser = { name, nim, prodi, fakultas: facultyCodeOfProdi(prodi), email: nim }; // kunci pencocokan login = NIM
     users.push(Object.assign({}, storedUser, { pwHash: hashLocalPw(pw) }));
     saveUsers(users);
-    appState.user = { name, nim, prodi, email: '' }; // akun NIM tidak punya email (B1)
+    appState.user = { name, nim, prodi, fakultas: facultyCodeOfProdi(prodi), email: '' }; // akun NIM tidak punya email (B1)
     showToast(t('toast_account_created', { name: name }));
   } else {
-    const found = users.find(u => u.email.toLowerCase() === nimInput.toLowerCase() && (u.pwHash === hashLocalPw(pw) || u.pwHash === hashLegacyDemo(pw)));
-    if (found && found.pwHash === hashLegacyDemo(pw)) { found.pwHash = hashLocalPw(pw); saveUsers(users); } // mutakhirkan hash lama
-    if (!found) { err.textContent = t('err_login_fail'); err.classList.remove('hidden'); return; }
-    appState.user = { name: found.name, nim: found.nim, prodi: found.prodi, email: '' }; // akun NIM tidak punya email (B1)
-    showToast(t('toast_welcome_back', { name: found.name }));
+    /* v37-fix: bedakan "NIM tidak ditemukan di perangkat ini" dari "kata
+       sandi salah" — pesan gabungan sebelumnya menyesatkan, karena akun NIM
+       hanya tersimpan di perangkat tempat mendaftar (localStorage per origin). */
+    const byNim = users.find(u => normNim(u.email) === normNim(nimInput));
+    if (!byNim) { err.textContent = t('err_nim_not_found'); err.classList.remove('hidden'); return; }
+    if (!(byNim.pwHash === hashLocalPw(pw) || byNim.pwHash === hashLegacyDemo(pw))) { err.textContent = t('err_pw_wrong'); err.classList.remove('hidden'); return; }
+    if (byNim.pwHash === hashLegacyDemo(pw)) { byNim.pwHash = hashLocalPw(pw); saveUsers(users); } // mutakhirkan hash lama
+    appState.user = { name: byNim.name, nim: byNim.nim, prodi: byNim.prodi, fakultas: byNim.fakultas || facultyCodeOfProdi(byNim.prodi), email: '' }; // akun NIM tidak punya email (B1)
+    showToast(t('toast_welcome_back', { name: byNim.name }));
   }
   saveState(); updateAuthUI(); navigateTo('beranda');
 }
@@ -2661,14 +2938,26 @@ async function onGoogleLogin() {
 function onForgotPassword() {
   showToast(t('toast_forgot'));
 }
-async function handleLogout() {
+/* v37-fix: logout lokal dulu secara sinkron — signOut Supabase yang di-await
+   sebelumnya bisa menggantung (offline / koneksi lambat) sehingga logout
+   terlihat tidak jalan. signOut kini fire-and-forget dengan race timeout
+   3 detik; sesi lokal sudah keluar apa pun yang terjadi di jaringan. */
+function handleLogout() {
   stopExamTimer();
-  if (supabaseClient) { try { await supabaseClient.auth.signOut(); } catch (e) { /* sesi sudah berakhir / offline: lanjut logout lokal */ } }
   const wasGoogle = !!(appState.user && appState.user.supabaseId);
   supabaseSyncedFor = null;
   appState.user = null;
   saveState(); updateAuthUI(); navigateTo('beranda');
   showToast(wasGoogle ? t('toast_logout_google') : t('toast_logout'));
+  if (supabaseClient) {
+    try {
+      const p = supabaseClient.auth.signOut();
+      if (p && typeof p.then === 'function') {
+        p.catch(() => {});
+        Promise.race([p, new Promise(r => setTimeout(r, 3000))]).catch(() => {});
+      }
+    } catch (e) { /* SDK error: sesi lokal sudah keluar */ }
+  }
 }
 
 /* ---------- Supabase Auth (v5) ---------- */
@@ -2696,6 +2985,9 @@ async function syncSupabaseUser(sbUser) {
   const nama = (profile && profile.nama) || googleName;
   const nim = (profile && profile.nim) || '';
   const prodi = (profile && profile.prodi) || '';
+  /* v37-identity: fakultas dari kolom profiles.fakultas (migrasi v37 §6)
+     bila sudah ada; bila belum, diturunkan dari awalan string prodi. */
+  const fakultas = (profile && profile.fakultas) || facultyCodeOfProdi(prodi);
   /* v26: simpan foto Google ke profiles.avatar_url (kolom dari migrasi
      visits) agar Dashboard bisa menampilkan foto pengunjung. Best-effort
      dan terpisah dari insert profil: bila kolom belum ada (migrasi belum
@@ -2703,7 +2995,7 @@ async function syncSupabaseUser(sbUser) {
   if (googleAvatar) {
     try { await supabaseClient.from('profiles').update({ avatar_url: googleAvatar }).eq('id', sbUser.id); } catch (e) {}
   }
-  appState.user = { name: nama, nim, prodi, email: sbUser.email || '', supabaseId: sbUser.id, avatarUrl: googleAvatar || (profile && profile.avatar_url) || '' };
+  appState.user = { name: nama, nim, prodi, fakultas, email: sbUser.email || '', supabaseId: sbUser.id, avatarUrl: googleAvatar || (profile && profile.avatar_url) || '' };
   // Muat skor terbaik dari Supabase, gabung dengan skor lokal (ambil yang tertinggi).
   try {
     const { data: rows } = await supabaseClient.from('attempts')
@@ -2712,10 +3004,21 @@ async function syncSupabaseUser(sbUser) {
     (rows || []).forEach(r => {
       if (!r || !r.course_code || r.score == null) return;
       const _uid = uidForSupabaseRow(r.course_code, r.prodi, r.set_id);
-      const local = _uid ? appState.bestScores[_uid] : undefined;
-      if (_uid && (local == null || r.score > local)) appState.bestScores[_uid] = r.score;
+      if (!_uid) return;
       const t = r.finished_at ? Date.parse(r.finished_at) : NaN;
-      if (!isNaN(t) && _uid) {
+      /* v37-retensi: entri luar-prodi yang sudah berumur > 7 hari TIDAK
+         dibangkitkan dari server — progresnya sudah kedaluwarsa; entri
+         prodi sendiri (permanen) dan entri luar-prodi yang masih <= 7 hari
+         tetap dimuat. Baris attempts di server TIDAK dihapus (hanya
+         difilter saat dimuat; prune sesudah sync jadi jaring pengaman). */
+      if (!isNaN(t)) {
+        const _pk = prodiKeyOfUid(_uid);
+        const _own = prodiKeyOfUserOrNull();
+        if (!(_pk && _own && _pk === _own) && (Date.now() - t) > RETENTION_TTL_MS) return;
+      }
+      const local = appState.bestScores[_uid];
+      if (local == null || r.score > local) appState.bestScores[_uid] = r.score;
+      if (!isNaN(t)) {
         // Dedupe v16: attempt yang sama dikenali lewat attempt.id; bila entri
         // lokal lama belum punya attemptId, pakai toleransi waktu 120 detik +
         // (mata kuliah, skor) yang sama, lalu tempelkan attemptId-nya.
@@ -2730,9 +3033,13 @@ async function syncSupabaseUser(sbUser) {
     });
     appState.scoreHistory.sort((a, b) => a.t - b.t);
   } catch (e) { /* riwayat gagal dimuat: skor lokal tetap dipakai */ }
-  saveState(); updateAuthUI(); renderProfile(); navigateTo('beranda');
+  saveState(); updateAuthUI();
+  const _idComplete = identityComplete(appState.user);
+  if (_idComplete) renderProfile();
+  navigateTo('beranda'); // gate di navigateTo mengarahkan ke identitas bila belum lengkap
   recordVisit(); // v26: kunjungan sesi ini tercatat dengan user_id Google
-  if (!nim || nameFromFallback) showToast(t('toast_google_complete_profile'));
+  if (!_idComplete) showToast(t('toast_identity_required'));
+  else if (!nim || nameFromFallback) showToast(t('toast_google_complete_profile'));
   else showToast(t('toast_welcome_back', { name: nama }));
 }
 function initSupabaseAuth() {
@@ -2741,7 +3048,12 @@ function initSupabaseAuth() {
     if (event === 'SIGNED_IN' && session && session.user) await syncSupabaseUser(session.user);
     if (event === 'SIGNED_OUT') {
       supabaseSyncedFor = null;
-      appState.user = null; saveState(); updateAuthUI(); navigateTo('beranda');
+      /* v37-fix: jangan bersihkan sesi yang sudah berganti (mis. login NIM
+         setelah logout Google sementara signOut masih dalam perjalanan). */
+      if (!appState.user || appState.user.supabaseId) {
+        appState.user = null; saveState(); updateAuthUI();
+        if (appState.currentView !== 'beranda') navigateTo('beranda');
+      }
     }
   });
   // Pulihkan sesi saat halaman dimuat (refresh tidak logout).
@@ -2760,15 +3072,28 @@ function initSupabaseAuth() {
 }
 async function upsertSupabaseProfile() {
   if (!supabaseClient || !appState.user || !appState.user.supabaseId) return;
+  /* v37-identity: fakultas dikirim ke kolom profiles.fakultas (migrasi
+     v37 §6). Bila migrasi belum dijalankan, upsert dengan fakultas ditolak
+     PostgREST — ulangi sekali TANPA fakultas supaya nama/NIM/prodi tetap
+     tersinkron seperti sebelum migrasi. */
+  const _payload = {
+    id: appState.user.supabaseId, email: appState.user.email || '',
+    nama: appState.user.name || '', nim: appState.user.nim || '', prodi: appState.user.prodi || '',
+    fakultas: appState.user.fakultas || facultyCodeOfProdi(appState.user.prodi) || ''
+  };
   try {
-    await supabaseClient.from('profiles').upsert({
-      id: appState.user.supabaseId, email: appState.user.email || '',
-      nama: appState.user.name || '', nim: appState.user.nim || '', prodi: appState.user.prodi || ''
-    });
-  } catch (e) { console.warn('Gagal menyimpan profil ke Supabase, profil tetap tersimpan lokal.', e); }
+    await supabaseClient.from('profiles').upsert(_payload);
+  } catch (e) {
+    try {
+      const _fallback = Object.assign({}, _payload); delete _fallback.fakultas;
+      await supabaseClient.from('profiles').upsert(_fallback);
+    } catch (e2) { console.warn('Gagal menyimpan profil ke Supabase, profil tetap tersimpan lokal.', e2); }
+  }
   /* v26: foto Google disimpan terpisah (best-effort) supaya kegagalan kolom
      avatar_url (migrasi belum dijalankan) tidak menggagalkan upsert profil. */
-  if (appState.user.avatarUrl) {
+  /* v37-identity: user bisa saja logout selagi upsert di atas menunggu —
+     jaga dari null supaya tidak jadi unhandled rejection. */
+  if (appState.user && appState.user.avatarUrl) {
     try { await supabaseClient.from('profiles').update({ avatar_url: appState.user.avatarUrl }).eq('id', appState.user.supabaseId); } catch (e) {}
   }
 }
@@ -2890,7 +3215,35 @@ function renderCourseCatalog() {
   renderProdiMenu(); // v36: menu prodi dibangun ulang per fakultas terpilih
   syncFilterDropdowns();
   document.getElementById('catalog-count').textContent = t('catalog_count', { n: list.length, total: list.reduce((n, c) => n + c.totalSoal, 0).toLocaleString('id-ID'), unique: uniqueCountOf(list).toLocaleString('id-ID') });
-  document.getElementById('course-catalog').innerHTML = list.length ? list.map(courseCardHtml).join('') : '<p class="text-sm text-[#9C95BA] col-span-full">' + esc(t('catalog_empty')) + '</p>';
+  /* v37-fix: katalog dibatasi per chunk (awal 50 kartu) — sebelumnya seluruh
+     hasil filter (s.d. 1.710 kartu) dirender sekaligus ke DOM. Filter /
+     pencarian memanggil renderCourseCatalog lagi dan mereset ke awal. */
+  _catalogList = list;
+  _catalogShown = 0;
+  const _grid = document.getElementById('course-catalog');
+  if (!list.length) { _grid.innerHTML = '<p class="text-sm text-[#9C95BA] col-span-full">' + esc(t('catalog_empty')) + '</p>'; }
+  else _grid.innerHTML = '';
+  showMoreCatalog();
+}
+/* v37-fix: katalog Bank Soal dibatasi per chunk (50 kartu) — sebelumnya
+   seluruh hasil filter (s.d. 1.710 kartu) dirender sekaligus ke DOM.
+   Filter/pencarian memanggil renderCourseCatalog lagi dan mereset ke awal. */
+const CATALOG_CHUNK = 50;
+let _catalogList = [];
+let _catalogShown = 0;
+function showMoreCatalog() {
+  const grid = document.getElementById('course-catalog');
+  const btn = document.getElementById('catalog-show-more');
+  if (!grid || !_catalogList.length) { if (btn) btn.classList.add('hidden'); return; }
+  const next = _catalogList.slice(_catalogShown, _catalogShown + CATALOG_CHUNK);
+  if (!next.length) { if (btn) btn.classList.add('hidden'); return; }
+  grid.insertAdjacentHTML('beforeend', next.map(courseCardHtml).join(''));
+  _catalogShown += next.length;
+  const rest = _catalogList.length - _catalogShown;
+  if (btn) {
+    if (rest > 0) { btn.textContent = t('show_more', { n: rest }); btn.classList.remove('hidden'); }
+    else btn.classList.add('hidden');
+  }
 }
 
 /* ---------- v27: DROPDOWN KUSTOM COMPACT (ganti select native v26) ----------
@@ -3256,7 +3609,7 @@ function ensureSession(code, wrongOnly) {
     if (!base) return null; // v36: soal prodi belum dimuat & tidak ada sesi tersimpan
     const wrong = base.filter((q, i) => ans[i] !== undefined && ans[i] !== q.answer);
     if (!wrong.length) return null;
-    appState.sessions[code] = { questions: wrong, wrongOnly: true };
+    appState.sessions[code] = { questions: wrong, wrongOnly: true, startedAt: Date.now() };
     appState.userAnswers[code] = {};
     appState.flaggedQuestions[code] = {};
     appState.checkedQuestions[code] = {};
@@ -3280,7 +3633,7 @@ function ensureSession(code, wrongOnly) {
       for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
       qs = idx.slice(0, 50).sort((a, b) => a - b).map(i => allQs[i]);
     }
-    appState.sessions[code] = { wrongOnly: false, questions: qs };
+    appState.sessions[code] = { wrongOnly: false, questions: qs, startedAt: Date.now() };
   }
   return appState.sessions[code];
 }
@@ -3722,6 +4075,7 @@ function facultyOf(prodi) {
   if (prodi.indexOf('MKU') === 0) return t('faculty_mku');
   if (prodi.indexOf('FST') === 0) return t('faculty_fst');
   if (prodi.indexOf('FHISIP') === 0) return t('faculty_fhisip');
+  if (prodi.indexOf('FKIP') === 0) return t('faculty_fkip');
   return '—';
 }
 /* v16 (F25): statistik utama Profil memakai SET UNIK — set soal bersama
@@ -3763,8 +4117,61 @@ function profileChartHtml() {
     '<polyline points="' + pts + '" fill="none" stroke="#7A5CF6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg>' +
     '<div class="flex justify-between text-[11px] text-[#9C95BA] mt-1"><span>' + h[0].score + '%</span><span>' + h[h.length - 1].score + '%</span></div>';
 }
+/* v37-fix: riwayat progres Profil dibatasi per chunk — render awal maks 20
+   baris (mata kuliah yang sudah dikerjakan dulu, urut aktivitas terbaru /
+   progres tertinggi); sisanya di balik "Tampilkan lebih banyak" (+20 per
+   klik). Sebelumnya seluruh 1.710 entri dirender sekaligus ke DOM (lag).
+   Export .txt tetap mencakup semua (file, bukan DOM). */
+const PROFILE_CHUNK = 20;
+let _profileCourseList = [];
+let _profileShown = 0;
+function profileCourseRowHtml(c) {
+  const st = courseStats(c.uid);
+  const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
+  /* v37-retensi: tandai halus baris progres sementara (luar prodi, masih hidup). */
+  const _ownPk = prodiKeyOfUserOrNull();
+  const _isTemp = !!(_ownPk && c.prodiKey !== _ownPk && (st.answered > 0 || st.best != null));
+  const _chip = _isTemp ? ' <span class="ml-1 inline-block align-middle rounded-full border border-amber-300/40 bg-amber-300/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200">' + esc(t('profile_temp_chip')) + '</span>' : '';
+return '<div class="space-y-1.5">' +
+    '<div class="flex items-center justify-between gap-2"><p class="text-sm text-[#EEEAF8]">' + esc(c.code) + ' — ' + esc(c.title) + ' • ' + esc(t('profile_prodi_' + c.prodiKey)) + _chip + '</p><p class="text-sm font-semibold text-violet-300 shrink-0">' + pct + '%</p></div>' +
+    '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:' + pct + '%"></div></div>' +
+    '<p class="text-xs text-[#9C95BA]">' + esc(t('course_answered_best', { a: st.answered, t: st.total, best: st.best == null ? t('no_data') : st.best + '%' })) +
+    ' • <button type="button" onclick="openPracticeCourse(\'' + c.uid + '\',\'belajar\')" class="text-violet-300 hover:text-violet-300">' + esc(t('continue')) + '</button></p></div>';
+}
+function renderProfileCourses() {
+  const lastByUid = {};
+  (appState.scoreHistory || []).forEach(h => { if (h.course && (!lastByUid[h.course] || h.t > lastByUid[h.course])) lastByUid[h.course] = h.t; });
+  const rows = COURSES_DATA.map(c => {
+    const st = courseStats(c.uid);
+    return { c, answered: st.answered, pct: st.total ? st.answered / st.total : 0, last: lastByUid[c.uid] || 0 };
+  });
+  const attempted = rows.filter(r => r.answered > 0);
+  const untouched = rows.filter(r => r.answered === 0);
+  const byCode = (a, b) => a.c.code < b.c.code ? -1 : a.c.code > b.c.code ? 1 : (a.c.uid < b.c.uid ? -1 : 1);
+  attempted.sort((a, b) => (b.last - a.last) || (b.pct - a.pct) || byCode(a, b));
+  untouched.sort(byCode);
+  _profileCourseList = attempted.concat(untouched).map(r => r.c);
+  _profileShown = 0;
+  document.getElementById('profile-courses').innerHTML = '';
+  showMoreProfileCourses();
+}
+function showMoreProfileCourses() {
+  const el = document.getElementById('profile-courses');
+  const btn = document.getElementById('profile-show-more');
+  if (!el || !_profileCourseList.length) { if (btn) btn.classList.add('hidden'); return; }
+  const next = _profileCourseList.slice(_profileShown, _profileShown + PROFILE_CHUNK);
+  if (!next.length) { if (btn) btn.classList.add('hidden'); return; }
+  el.insertAdjacentHTML('beforeend', next.map(profileCourseRowHtml).join(''));
+  _profileShown += next.length;
+  const rest = _profileCourseList.length - _profileShown;
+  if (btn) {
+    if (rest > 0) { btn.textContent = t('show_more', { n: rest }); btn.classList.remove('hidden'); }
+    else btn.classList.add('hidden');
+  }
+}
 function renderProfile() {
   if (!appState.user) { navigateTo('auth'); return; }
+  pruneProgress(); // v37-retensi: tampilkan hanya progres yang masih berlaku
   renderProfileAvatar();
   const u = appState.user;
   document.getElementById('profile-name').textContent = u.name || '—';
@@ -3814,15 +4221,7 @@ function renderProfile() {
     if (pend) { syncNoteEl.textContent = t('profile_sync_pending', { n: pend }); syncNoteEl.classList.remove('hidden'); }
     else syncNoteEl.classList.add('hidden');
   }
-  document.getElementById('profile-courses').innerHTML = COURSES_DATA.map(c => {
-    const st = courseStats(c.uid);
-    const pct = st.total ? Math.round((st.answered / st.total) * 100) : 0;
-    return '<div class="space-y-1.5">' +
-      '<div class="flex items-center justify-between gap-2"><p class="text-sm text-[#EEEAF8]">' + esc(c.code) + ' — ' + esc(c.title) + ' • ' + esc(t('profile_prodi_' + c.prodiKey)) + '</p><p class="text-sm font-semibold text-violet-300 shrink-0">' + pct + '%</p></div>' +
-      '<div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:' + pct + '%"></div></div>' +
-      '<p class="text-xs text-[#9C95BA]">' + esc(t('course_answered_best', { a: st.answered, t: st.total, best: st.best == null ? t('no_data') : st.best + '%' })) +
-      ' • <button type="button" onclick="openPracticeCourse(\'' + c.uid + '\',\'belajar\')" class="text-violet-300 hover:text-violet-300">' + esc(t('continue')) + '</button></p></div>';
-  }).join('');
+  renderProfileCourses();
 }
 function toggleProfileEdit() {
   const f = document.getElementById('profile-edit-form');
@@ -3836,9 +4235,15 @@ function toggleProfileEdit() {
 function saveProfileEdit(e) {
   e.preventDefault();
   if (!appState.user) return;
+  /* v37-identity: edit profil TIDAK BOLEH mengosongkan prodi/fakultas —
+     bila prodi baru kosong (mis. akun lama yang prodinya memang kosong),
+     tolak dan pertahankan nilai lama, bukan menimpa jadi ''. */
+  const newProdi = document.getElementById('edit-prodi').value;
+  if (!newProdi) { showToast(t('profile_edit_err_prodi')); return; }
   appState.user.name = document.getElementById('edit-name').value.trim() || appState.user.name;
   appState.user.nim = document.getElementById('edit-nim').value.trim() || appState.user.nim;
-  appState.user.prodi = document.getElementById('edit-prodi').value;
+  appState.user.prodi = newProdi;
+  appState.user.fakultas = facultyCodeOfProdi(newProdi);
   saveState(); updateAuthUI(); renderProfile();
   upsertSupabaseProfile();
   document.getElementById('profile-edit-form').classList.add('hidden');
@@ -4156,9 +4561,7 @@ function registerPwaServiceWorker() {
 window.addEventListener('offline', () => showToast(t('pwa_offline_note')));
 
 /* ---------- Init ---------- */
-loadState();
-migrateLegacyCourseKeys();
-applyI18n();
+loadState(); migrateLegacyCourseKeys(); pruneProgress(); saveState(); applyI18n();
 renderProfileAvatar();
 /* v33-fix #2: jangan pulihkan langsung ke halaman ujian saat reload/buka
    ulang — sesi lama (jawaban + soal yang sudah diperiksa) akan tampil
