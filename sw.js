@@ -1,4 +1,4 @@
-/* UASKU PWA — service worker v36.
+/* UASKU PWA — service worker v37.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -17,8 +17,9 @@
    v36: data soal per prodi (data/<prodiKey>.json) di-cache RUNTIME setelah
    pertama kali dimuat (cache-first + perbarui di latar belakang), supaya
    prodi yang pernah dibuka tetap bisa dipakai offline. Data TIDAK masuk
-   APP_SHELL (36 file, ~100 MB total — tidak di-precache). */
-const CACHE_VERSION = 'v36';
+   APP_SHELL (36 file, ~100 MB total — tidak di-precache).
+   v37: CACHE_VERSION naik ke 'v37' (Dashboard + Leaderboard di index-v37.html). */
+const CACHE_VERSION = 'v37';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
