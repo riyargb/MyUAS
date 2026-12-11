@@ -1,4 +1,4 @@
-/* UASKU PWA — service worker v33.
+/* UASKU PWA — service worker v34.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -14,7 +14,7 @@
    - Aset shell lain (manifest, ikon, og-image, CDN Tailwind/Three.js/
      Supabase-JS, font): tetap cache-first + perbarui cache di latar belakang.
    - Data dinamis Supabase: network-only, TIDAK di-cache (auth/API). */
-const CACHE_VERSION = 'v33';
+const CACHE_VERSION = 'v34';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
