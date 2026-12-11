@@ -18,8 +18,9 @@
    pertama kali dimuat (cache-first + perbarui di latar belakang), supaya
    prodi yang pernah dibuka tetap bisa dipakai offline. Data TIDAK masuk
    APP_SHELL (36 file, ~100 MB total — tidak di-precache).
-   v37: CACHE_VERSION naik ke 'v37' (Dashboard + Leaderboard di index-v37.html). */
-const CACHE_VERSION = 'v37';
+   v37: CACHE_VERSION naik ke 'v37' (Dashboard + Leaderboard di index-v37.html).
+   v38: CACHE_VERSION naik ke 'v38' (perbaikan identity loop akun Google di index-v38.html). */
+const CACHE_VERSION = 'v38';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',

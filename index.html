@@ -806,7 +806,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <footer class="border-t border-[#2B2452] mt-6">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-[#9C95BA]">
-    <span data-i18n="footer_brand">UASKU (MyUAS) — Platform Latihan Soal UAS • v37</span>
+    <span data-i18n="footer_brand">UASKU (MyUAS) — Platform Latihan Soal UAS • v38</span>
     <span><span id="footer-verified"></span> • <button type="button" onclick="navigateTo('developer')" class="text-violet-300 hover:text-violet-300 underline" data-i18n="about_questions">Tentang soal</button> • <button type="button" onclick="navigateTo('panduan')" class="text-violet-300 hover:text-violet-300 underline" data-i18n="nav_panduan">Panduan</button></span>
   </div>
 </footer>
@@ -924,7 +924,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <script>
 /* ============================================================
-   UASKU v37 — v36 + IDENTITY GATE (halaman Lengkapi Identitas wajib setelah login NIM/Google sebelum Beranda; fakultas di user.fakultas + kolom profiles.fakultas di migrasi v37 §6; retensi "MKU / Umum" = tanpa prodi tetap berlaku) + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; source_p1 + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
+   UASKU v38 — v37 + PERBAIKAN IDENTITY LOOP AKUN GOOGLE (saveIdentity menunggu upsert Supabase sebelum pindah halaman + pesan error bila gagal; syncSupabaseUser menggabung identitas lokal dan server, bukan menimpa; upsert memeriksa field error supabase-js + fallback tanpa fakultas tetap jalan) + v37 — v36 + IDENTITY GATE (halaman Lengkapi Identitas wajib setelah login NIM/Google sebelum Beranda; fakultas di user.fakultas + kolom profiles.fakultas di migrasi v37 §6; retensi "MKU / Umum" = tanpa prodi tetap berlaku) + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; source_p1 + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
    Data soal v35: bank-soal-v35.json — merge v34 + fhisip-lanjutan (242 entri, 17.424 soal tampil) + delta verifikasi Track 3 (103 baris: 78 TERDUKUNG, 25 TIDAK DITEMUKAN); 1.710 entri, 158.463 soal tampil / 81.680 soal unik, 955 set, 36 prodi FEB, FST, FHISIP & FKIP; FHISIP LENGKAP (EACC4102 dilewati: praktikum, bukan MK UAS); 1 alias FSDP3308→FSSP4204; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal. Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -1124,6 +1124,7 @@ const I18N = {
   "identity_faculty_ph": "Pilih fakultas",
   "identity_save": "Simpan & Lanjut",
   "identity_err_incomplete": "Lengkapi semua kolom: nama, NIM, fakultas, dan program studi.",
+  "identity_err_save_failed": "Identitas tersimpan di perangkat ini, tapi gagal tersimpan ke server. Periksa koneksi lalu tekan Simpan lagi.",
   "identity_err_prodi_mismatch": "Program studi tidak sesuai dengan fakultas yang dipilih.",
   "toast_identity_saved": "Identitas tersimpan. Selamat datang!",
   "toast_identity_required": "Lengkapi identitasmu dulu untuk lanjut.",
@@ -1192,7 +1193,7 @@ const I18N = {
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 4.797 dari 81.680 soal terdukung.",
   "footer_verified": "{all} soal tampil • {v} terverifikasi BMP UT • {nf} tidak ditemukan di BMP • {u} belum dapat diperiksa",
-  "footer_brand": "UASKU (MyUAS) — Platform Latihan Soal UAS • v37",
+  "footer_brand": "UASKU (MyUAS) — Platform Latihan Soal UAS • v38",
   "pwa_install_title": "Pasang UASKU sebagai aplikasi",
   "pwa_install_text": "Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.",
   "pwa_install_button": "Instal Aplikasi",
@@ -1465,6 +1466,7 @@ const I18N = {
   "identity_faculty_ph": "학부 선택",
   "identity_save": "저장하고 계속하기",
   "identity_err_incomplete": "이름, 학번, 학부, 전공을 모두 입력해 주세요.",
+  "identity_err_save_failed": "기기에 저장했지만 서버 저장에 실패했습니다. 연결을 확인하고 다시 저장해 주세요.",
   "identity_err_prodi_mismatch": "전공이 선택한 학부와 일치하지 않습니다.",
   "toast_identity_saved": "신원 정보가 저장되었습니다. 환영합니다!",
   "toast_identity_required": "계속하려면 신원 정보를 먼저 입력해 주세요.",
@@ -1533,7 +1535,7 @@ const I18N = {
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 81,680문항 중 4,797문항 뒷받침됨.",
   "footer_verified": "{all}문항(표시 기준) • BMP UT 검증 완료 {v}문항 • BMP에서 찾을 수 없음 {nf}문항 • 아직 확인 불가 {u}문항",
-  "footer_brand": "UASKU (MyUAS) — UAS 연습 문제 플랫폼 • v37",
+  "footer_brand": "UASKU (MyUAS) — UAS 연습 문제 플랫폼 • v38",
   "pwa_install_title": "UASKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -1806,6 +1808,7 @@ const I18N = {
   "identity_faculty_ph": "学部を選択",
   "identity_save": "保存して進む",
   "identity_err_incomplete": "氏名・学籍番号・学部・プログラムをすべて入力してください。",
+  "identity_err_save_failed": "端末には保存しましたが、サーバーへの保存に失敗しました。接続を確認して再度保存してください。",
   "identity_err_prodi_mismatch": "プログラムが選択した学部と一致しません。",
   "toast_identity_saved": "本人情報を保存しました。ようこそ！",
   "toast_identity_required": "先に本人情報を入力してください。",
@@ -1874,7 +1877,7 @@ const I18N = {
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：81,680問中4,797問が裏付けあり。",
   "footer_verified": "{all}問（表示基準）• BMP UT 検証済み{v}問 • BMPに見つからない{nf}問 • 未確認{u}問",
-  "footer_brand": "UASKU（MyUAS）— UAS 練習問題プラットフォーム • v37",
+  "footer_brand": "UASKU（MyUAS）— UAS 練習問題プラットフォーム • v38",
   "pwa_install_title": "UASKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -2147,6 +2150,7 @@ const I18N = {
   "identity_faculty_ph": "选择学院",
   "identity_save": "保存并继续",
   "identity_err_incomplete": "请填写全部内容：姓名、学号、学院和专业。",
+  "identity_err_save_failed": "已保存在本机，但保存到服务器失败。请检查网络后再次保存。",
   "identity_err_prodi_mismatch": "所选专业与学院不匹配。",
   "toast_identity_saved": "身份信息已保存，欢迎！",
   "toast_identity_required": "请先完善身份信息再继续。",
@@ -2215,7 +2219,7 @@ const I18N = {
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：81680 道中有 4797 道得到支持。",
   "footer_verified": "{all} 道题（按显示计）• 已通过 BMP UT 验证 {v} 道 • 在 BMP 中未找到 {nf} 道 • 尚无法核查 {u} 道",
-  "footer_brand": "UASKU（MyUAS）——期末考试练习平台 • v37",
+  "footer_brand": "UASKU（MyUAS）——期末考试练习平台 • v38",
   "pwa_install_title": "将 UASKU 安装为应用",
   "pwa_install_text": "从主屏幕打开，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
@@ -2744,7 +2748,7 @@ function onIdentityFacultyChange() {
   const errEl = document.getElementById('id-error');
   if (errEl) errEl.classList.add('hidden');
 }
-function saveIdentity(e) {
+async function saveIdentity(e) {
   if (e) e.preventDefault();
   if (!appState.user) { navigateTo('auth'); return; }
   const errEl = document.getElementById('id-error');
@@ -2770,7 +2774,9 @@ function saveIdentity(e) {
     const me = users.find(u => normNim(u.email) === normNim(oldNim));
     if (me) { me.name = name; me.nim = nim; me.prodi = prodi; me.fakultas = fakultas; saveUsers(users); }
   }
-  saveState(); updateAuthUI(); upsertSupabaseProfile();
+  saveState(); updateAuthUI();
+  const _ok = await upsertSupabaseProfile();
+  if (!_ok) { fail(t('identity_err_save_failed')); return; }
   showToast(t('toast_identity_saved'));
   navigateTo('beranda');
 }
@@ -2982,12 +2988,36 @@ async function syncSupabaseUser(sbUser) {
       profile = data || null;
     } catch (e) { /* RLS/trigger: profil dibuat trigger on_auth_user_created, atau schema belum jalan */ }
   }
-  const nama = (profile && profile.nama) || googleName;
-  const nim = (profile && profile.nim) || '';
-  const prodi = (profile && profile.prodi) || '';
+  /* v38-identity: MERGE identitas lokal + server, jangan timpa. Setelah
+     "Simpan & Lanjut", identitas lengkap sudah tersimpan lokal; bila
+     upsert ke server sempat terpotong / profil server masih kosong atau
+     masih berisi nilai DEFAULT trigger v4 ("FEB — Manajemen"), nilai lokal
+     yang lengkap dipertahankan — supaya refresh tidak melempar user
+     kembali ke halaman identitas. Hanya untuk user Google yang SAMA
+     (supabaseId cocok); user lain / akun NIM tetap memakai nilai server
+     apa adanya seperti v37. */
+  const _local = appState.user;
+  const _sameGoogle = !!(_local && _local.supabaseId && _local.supabaseId === sbUser.id);
+  const _srvNama = (profile && profile.nama) || '';
+  const _srvNim = (profile && profile.nim) || '';
+  const _srvProdi = (profile && profile.prodi) || '';
+  const _srvFak = (profile && profile.fakultas) || '';
+  let nama = _srvNama || googleName;
+  if (_sameGoogle && !_srvNama && _local.name) nama = _local.name;
+  let nim = _srvNim;
+  if (_sameGoogle && !nim && _local.nim) nim = _local.nim;
+  let prodi = _srvProdi;
+  let _prodiFromLocal = false;
+  /* "FEB — Manajemen" adalah nilai DEFAULT trigger v4, bukan pilihan user
+     yang terverifikasi: bila lokal punya pilihan eksplisit yang berbeda,
+     lokal yang menang. Bila lokal juga default / kosong, perilaku v37. */
+  if (_sameGoogle && _local.prodi && (!_srvProdi || (_srvProdi === 'FEB — Manajemen' && _local.prodi !== 'FEB — Manajemen'))) { prodi = _local.prodi; _prodiFromLocal = true; }
   /* v37-identity: fakultas dari kolom profiles.fakultas (migrasi v37 §6)
      bila sudah ada; bila belum, diturunkan dari awalan string prodi. */
-  const fakultas = (profile && profile.fakultas) || facultyCodeOfProdi(prodi);
+  let fakultas;
+  if (_sameGoogle && _prodiFromLocal) fakultas = _local.fakultas || facultyCodeOfProdi(prodi);
+  else if (_sameGoogle) fakultas = _srvFak || facultyCodeOfProdi(prodi);
+  else fakultas = (profile && profile.fakultas) || facultyCodeOfProdi(prodi);
   /* v26: simpan foto Google ke profiles.avatar_url (kolom dari migrasi
      visits) agar Dashboard bisa menampilkan foto pengunjung. Best-effort
      dan terpisah dari insert profil: bila kolom belum ada (migrasi belum
@@ -2995,7 +3025,16 @@ async function syncSupabaseUser(sbUser) {
   if (googleAvatar) {
     try { await supabaseClient.from('profiles').update({ avatar_url: googleAvatar }).eq('id', sbUser.id); } catch (e) {}
   }
-  appState.user = { name: nama, nim, prodi, fakultas, email: sbUser.email || '', supabaseId: sbUser.id, avatarUrl: googleAvatar || (profile && profile.avatar_url) || '' };
+  appState.user = { name: nama, nim, prodi, fakultas, email: sbUser.email || '', supabaseId: sbUser.id, avatarUrl: googleAvatar || (profile && profile.avatar_url) || (_sameGoogle ? (_local.avatarUrl || '') : '') };
+  /* v38-identity: HEAL server — bila merge menyelamatkan field yang server
+     tidak punya (NIM/prodi/nama lokal tapi server kosong, atau prodi
+     server masih default trigger yang ditimpa lokal), tulis kembali ke
+     server supaya load berikutnya tidak perlu merge lagi. Best-effort:
+     hasil diabaikan, gagal pun tidak masalah. Bila tidak ada yang perlu
+     disembuhkan, TIDAK ada tulis tiap load. */
+  if (_sameGoogle && ((nim && !_srvNim) || (nama && !_srvNama) || (prodi && (!_srvProdi || (_srvProdi === 'FEB — Manajemen' && prodi !== _srvProdi))))) {
+    await upsertSupabaseProfile();
+  }
   // Muat skor terbaik dari Supabase, gabung dengan skor lokal (ambil yang tertinggi).
   try {
     const { data: rows } = await supabaseClient.from('attempts')
@@ -3071,7 +3110,11 @@ function initSupabaseAuth() {
   }).catch(() => { /* offline / SDK error: tetap jalan dengan akun NIM */ });
 }
 async function upsertSupabaseProfile() {
-  if (!supabaseClient || !appState.user || !appState.user.supabaseId) return;
+  /* v38-identity: kembalikan boolean — true bila profil tersinkron ke
+     Supabase (atau tidak ada yang perlu disinkron: akun NIM / tanpa sesi
+     Google), false bila upsert gagal setelah fallback. saveIdentity
+     menunggu nilai ini sebelum pindah halaman. */
+  if (!supabaseClient || !appState.user || !appState.user.supabaseId) return true;
   /* v37-identity: fakultas dikirim ke kolom profiles.fakultas (migrasi
      v37 §6). Bila migrasi belum dijalankan, upsert dengan fakultas ditolak
      PostgREST — ulangi sekali TANPA fakultas supaya nama/NIM/prodi tetap
@@ -3081,13 +3124,22 @@ async function upsertSupabaseProfile() {
     nama: appState.user.name || '', nim: appState.user.nim || '', prodi: appState.user.prodi || '',
     fakultas: appState.user.fakultas || facultyCodeOfProdi(appState.user.prodi) || ''
   };
+  /* v38-identity: supabase-js v2 TIDAK melempar (throw) error HTTP dari
+     PostgREST — error dikembalikan di field { error } hasil await. Jadi
+     try/catch saja TIDAK menangkap kegagalan upsert (mis. kolom
+     profiles.fakultas belum ada): periksa field error, dan bila ada,
+     lempar ke catch supaya fallback tanpa fakultas tetap jalan.
+     try/catch dipertahankan sebagai jaring pengaman untuk throw sungguhan
+     (mis. network exception). */
   try {
-    await supabaseClient.from('profiles').upsert(_payload);
+    const { error } = await supabaseClient.from('profiles').upsert(_payload);
+    if (error) throw error;
   } catch (e) {
     try {
       const _fallback = Object.assign({}, _payload); delete _fallback.fakultas;
-      await supabaseClient.from('profiles').upsert(_fallback);
-    } catch (e2) { console.warn('Gagal menyimpan profil ke Supabase, profil tetap tersimpan lokal.', e2); }
+      const { error: _fallbackError } = await supabaseClient.from('profiles').upsert(_fallback);
+      if (_fallbackError) { console.warn('Gagal menyimpan profil ke Supabase, profil tetap tersimpan lokal.', _fallbackError); return false; }
+    } catch (e2) { console.warn('Gagal menyimpan profil ke Supabase, profil tetap tersimpan lokal.', e2); return false; }
   }
   /* v26: foto Google disimpan terpisah (best-effort) supaya kegagalan kolom
      avatar_url (migrasi belum dijalankan) tidak menggagalkan upsert profil. */
@@ -3096,6 +3148,7 @@ async function upsertSupabaseProfile() {
   if (appState.user && appState.user.avatarUrl) {
     try { await supabaseClient.from('profiles').update({ avatar_url: appState.user.avatarUrl }).eq('id', appState.user.supabaseId); } catch (e) {}
   }
+  return true;
 }
 /* v16: catat kegagalan sinkron Supabase secara terlihat (bukan diam-diam):
    skor sudah tersimpan lokal sebelum fungsi ini dipanggil; bila insert gagal
