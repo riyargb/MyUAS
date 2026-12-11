@@ -1,4 +1,4 @@
-/* UASKU PWA — service worker v34.
+/* UASKU PWA — service worker v36.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -13,8 +13,12 @@
      OK ikut disimpan ke cache agar kunjungan offline berikutnya tetap jalan.
    - Aset shell lain (manifest, ikon, og-image, CDN Tailwind/Three.js/
      Supabase-JS, font): tetap cache-first + perbarui cache di latar belakang.
-   - Data dinamis Supabase: network-only, TIDAK di-cache (auth/API). */
-const CACHE_VERSION = 'v34';
+   - Data dinamis Supabase: network-only, TIDAK di-cache (auth/API).
+   v36: data soal per prodi (data/<prodiKey>.json) di-cache RUNTIME setelah
+   pertama kali dimuat (cache-first + perbarui di latar belakang), supaya
+   prodi yang pernah dibuka tetap bisa dipakai offline. Data TIDAK masuk
+   APP_SHELL (36 file, ~100 MB total — tidak di-precache). */
+const CACHE_VERSION = 'v36';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
@@ -63,6 +67,9 @@ self.addEventListener('activate', (event) => {
 });
 
 function isSupabaseRequest(url) { return url.hostname.indexOf('supabase.co') !== -1; }
+function isDataFile(url) {
+  return url.origin === self.location.origin && url.pathname.indexOf('/data/') === 0 && url.pathname.endsWith('.json');
+}
 function isShellAsset(url) {
   if (url.origin === self.location.origin) {
     return url.pathname === '/' || url.pathname === '/index.html'
@@ -83,6 +90,28 @@ self.addEventListener('fetch', (event) => {
   /* 1. Supabase (auth/API/data dinamis): network-only, jangan di-cache. */
   if (isSupabaseRequest(url)) { event.respondWith(fetch(req)); return; }
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
+  /* 2b. DATA SOAL per prodi (v36, lazy-load): cache-first + perbarui cache
+     di latar belakang. File statis per versi (cache ikut terhapus saat
+     CACHE_VERSION naik); kunjungan pertama butuh online, kunjungan
+     berikutnya bisa offline bila prodi itu pernah dibuka. Bila offline dan
+     belum pernah dibuka -> 504 JSON (bukan halaman offline) supaya aplikasi
+     menampilkan modal error + tombol Coba Lagi, bukan crash. */
+  if (isDataFile(url)) {
+    event.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
+        const network = fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        }).catch(() => null);
+        if (cached) return cached;
+        return network.then((res) => res || new Response('{"error":"offline"}', { status: 504, headers: { 'Content-Type': 'application/json' } }));
+      })
+    );
+    return;
+  }
   /* 2. NAVIGASI (v28, dulu cache-first): NETWORK-FIRST + fallback cache.
      Online -> selalu versi terbaru dari server (dan simpan ke cache).
      Offline -> sajikan cache; bila belum ada cache -> halaman offline. */
