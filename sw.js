@@ -1,4 +1,4 @@
-/* UASKU PWA — service worker v44.
+/* UASKU PWA — service worker v45.
    v17–v19 memakai cache-first untuk navigasi dan CACHE_VERSION tidak pernah
    naik sejak v17, sehingga pengunjung lama terus disajikan index.html lama
    dari cache (screenshot HP 2026-12-09 17:46: tanpa bottom nav v19, hero SVG
@@ -25,8 +25,9 @@
    Versi sebelumnya: CACHE_VERSION naik (halaman terkunci Naskah UAS Asli).
    Versi sebelumnya: CACHE_VERSION naik (jumlah soal di halaman terkunci Naskah UAS Asli).
    Versi sebelumnya: CACHE_VERSION naik (bersihkan keterangan redundan: footer tanpa statistik verifikasi, katalog Bank Soal cukup jumlah mata kuliah, kartu sumber dihapus).
-   v44: CACHE_VERSION naik ke 'v44' (jumlah naskah UAS asli 1.879/319 hasil refresh SI; index-v44.html). */
-const CACHE_VERSION = 'v44';
+   Versi sebelumnya: CACHE_VERSION naik (jumlah naskah UAS asli hasil refresh SI).
+   v45: CACHE_VERSION naik ke 'v45' (jumlah naskah UAS asli 2.730/357 hasil refresh semua fakultas; index-v45.html). */
+const CACHE_VERSION = 'v45';
 const CACHE_NAME = 'ujianku-app-' + CACHE_VERSION;
 const APP_SHELL = [
   './',
