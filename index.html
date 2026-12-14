@@ -125,7 +125,7 @@ canvas{display:block}
 @media (max-width:767px){
   #nav-back-btn, #lang-select, #user-chip{display:none !important}
   .mobile-menu-row{display:flex !important}
-  header .max-w-7xl{padding-left:.75rem;padding-right:.75rem}
+  header>div:first-of-type{padding-left:.75rem;padding-right:.75rem}
   body{padding-bottom:4.25rem}
   #pwa-install-banner{bottom:4.75rem !important}
   #toast-notification{bottom:4.75rem !important}
@@ -174,11 +174,11 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 @media (max-width:399px){.brand-sub{display:none}}
 /* Navigasi Soal: panel terpisah dari kartu soal. Desktop = kolom samping yang
    menempel (sticky). HP = disembunyikan, dibuka lewat tombol sebagai drawer.
-   v46: #nav-backdrop WAJIB display:none di desktop — dia anak grid latihan
+   #nav-backdrop WAJIB display:none di desktop — dia anak grid latihan
    (8+4 kolom), div polos tanpa style akan memakan 1 kolom (8+1+4=13>12)
    dan mendorong panel navigasi wrap ke bawah soal. */
 @media (min-width:1024px){#nav-panel{position:sticky;top:5.5rem}#nav-backdrop{display:none}}
-/* v46: header lebar menengah — chip pengguna disembunyikan di bawah xl agar
+/* Header lebar menengah — chip pengguna disembunyikan di bawah xl agar
    nav + Kembali + bahasa + Profil tidak berdesakan di laptop <=1366px. */
 @media (min-width:768px) and (max-width:1279px){#user-chip{display:none !important}}
 @media (max-width:1023px){
@@ -210,6 +210,22 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 @keyframes shimmer{0%{left:-100%}100%{left:200%}}
 .dev-built-breathe{animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+/* v47: polish desktop semua halaman — footer menempel bawah di halaman
+   pendek, Dashboard dua kolom (tab hanya HP), palette Belajar 10 kolom. */
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 0 auto;width:100%}
+@media (min-width:1024px){
+  #view-dashboard.active{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem;align-items:start}
+  #view-dashboard>*{margin-top:0 !important}
+  #view-dashboard>:nth-child(1){grid-column:1/-1}
+  #view-dashboard>:nth-child(2){display:none}
+  #view-dashboard>:nth-child(3){grid-column:span 7;display:block !important}
+  #view-dashboard>:nth-child(4){grid-column:span 5;display:block !important}
+  #view-developer.active{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem;align-items:start}
+  #view-developer>*{margin-top:0 !important}
+  #question-palette{grid-template-columns:repeat(10,minmax(0,1fr))}
+  #answer-mode-row>span:last-child{margin-left:auto}
+}
 @media (prefers-reduced-motion: reduce){
   .dev-name-anim,.dev-section-glow,.dev-slide-in,.dev-tag-float,.dev-cert,.dev-built-breathe,.dev-bio-cursor{animation:none !important}
   .dev-shimmer::before{display:none}
@@ -224,7 +240,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 <div class="aurora" aria-hidden="true"><span class="aurora-blob b1"></span><span class="aurora-blob b2"></span><span class="aurora-blob b3"></span><span class="aurora-blob b4"></span></div>
 <!-- ================= HEADER ================= -->
 <header class="sticky top-0 z-40 bg-[#08061A]/90 backdrop-blur border-b border-[#2B2452]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <div class="max-w-[88rem] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-2.5 shrink-0" aria-label="UASKU Beranda">
       <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-violet-300 flex items-center justify-center font-display font-extrabold text-white text-lg">U</span>
       <span class="text-left leading-none"><span class="block font-display font-extrabold text-white tracking-tight">UASKU</span><span class="brand-sub block text-[10px] font-mono text-violet-300 mt-0.5" data-i18n="hero_chip">SEMESTER 1–9</span></span>
@@ -273,12 +289,12 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+<main class="max-w-[88rem] mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12">
 
 <!-- ================= VIEW: AUTH ================= -->
-<section id="view-auth" class="page-view">
-  <div class="max-w-4xl mx-auto exec-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-    <div class="lg:col-span-5 p-6 sm:p-8 bg-[#0E1322] border-b lg:border-b-0 lg:border-r border-[#2B2452] flex flex-col justify-between gap-6">
+<section id="view-auth" class="page-view lg:pt-8">
+  <div class="max-w-5xl mx-auto exec-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-[#0E1322] border-b lg:border-b-0 lg:border-r border-[#2B2452] flex flex-col justify-center gap-8">
       <div class="space-y-4">
         <h2 id="auth-heading" class="text-2xl font-bold text-white leading-snug" data-i18n="auth_welcome">Selamat datang kembali</h2>
         <p class="text-sm text-[#9C95BA] leading-relaxed" data-i18n="auth_intro">Masuk untuk menyimpan progres di semua perangkat — dengan NIM atau Google.</p>
@@ -292,7 +308,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
         </div>
       </div>
     </div>
-    <div class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+    <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6">
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#08061A] border border-[#2B2452]">
         <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-semibold bg-white/[0.09] text-white" data-i18n="login">Masuk</button>
         <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-medium text-[#9C95BA] hover:text-white" data-i18n="tab_register">Daftar Baru</button>
@@ -320,13 +336,13 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 </section>
 
 <!-- ================= VIEW: LENGKAPI IDENTITAS ================= -->
-<section id="view-identitas" class="page-view">
-  <div class="max-w-xl mx-auto exec-card rounded-2xl p-6 sm:p-8 space-y-5">
+<section id="view-identitas" class="page-view lg:pt-8">
+  <div class="max-w-3xl mx-auto exec-card rounded-2xl p-6 sm:p-8 lg:p-10 space-y-5">
     <div class="space-y-2">
       <h1 class="text-2xl font-bold text-white" data-i18n="identity_title">Lengkapi Identitas</h1>
       <p class="text-sm text-[#9C95BA] leading-relaxed" data-i18n="identity_intro">Isi nama, NIM, fakultas, dan program studimu sebelum lanjut.</p>
     </div>
-    <form onsubmit="saveIdentity(event)" class="space-y-4" novalidate>
+    <form onsubmit="saveIdentity(event)" class="grid gap-4 sm:grid-cols-2" novalidate>
       <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-name" data-i18n="label_full_name">Nama lengkap</label>
       <input id="id-name" type="text" data-i18n-ph="label_full_name" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white placeholder-[#9C95BA] focus:outline-none focus:border-blue-500" /></div>
       <div><label class="block text-xs font-medium text-[#C9C2E8] mb-1.5" for="id-nim">NIM</label>
@@ -339,8 +355,8 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
         <select id="id-prodi" class="w-full px-3.5 py-2.5 rounded-xl bg-[#08061A] border border-[#2B2452] text-sm text-white focus:outline-none focus:border-blue-500">
           <option value="" selected disabled hidden data-i18n="select_prodi_ph">Pilih program studi</option>
         </select></div>
-      <p id="id-error" class="hidden text-sm text-red-300"></p>
-      <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm" data-i18n="identity_save">Simpan &amp; Lanjut</button>
+      <p id="id-error" class="hidden text-sm text-red-300 sm:col-span-2"></p>
+      <button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm sm:col-span-2" data-i18n="identity_save">Simpan &amp; Lanjut</button>
     </form>
     <button type="button" onclick="handleLogout()" class="btn-secondary w-full py-2.5 rounded-xl text-sm" data-i18n="logout">Keluar</button>
   </div>
@@ -348,9 +364,9 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <!-- ================= VIEW: BERANDA ================= -->
 <section id="view-beranda" class="page-view active space-y-10 sm:space-y-14 hero-glow rounded-2xl">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch px-5 py-6 sm:px-8 lg:px-10 lg:py-10">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch px-5 py-6 sm:px-8 lg:px-10 lg:py-10">
     <div class="order-2 lg:order-1 lg:col-span-7 space-y-6 flex flex-col justify-center">
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight" data-i18n="hero_title">UASKU</h1>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight" data-i18n="hero_title">UASKU</h1>
       <div class="flex flex-wrap gap-3">
         <button type="button" id="cta-mulai" onclick="onStartCta()" class="btn-primary px-5 py-3 rounded-xl text-sm" data-i18n="cta_start">Mulai Latihan →</button>
         <button type="button" onclick="navigateTo('bank-soal')" class="btn-secondary px-5 py-3 rounded-xl text-sm" data-i18n="cta_bank">Lihat Bank Soal</button>
@@ -412,13 +428,13 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
     <div>
       <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="bank_title">Bank Soal per Semester &amp; Prodi</h1>
       </div>
-    <div class="w-full md:w-72">
+    <div class="w-full md:w-96">
       <label class="sr-only" for="course-search">Cari mata kuliah</label>
       <input id="course-search" oninput="renderCourseCatalog()" type="text" data-i18n-ph="search_courses_ph" placeholder="Cari kode atau nama mata kuliah" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E0B22] border border-[#2B2452] text-sm text-white placeholder-[#9C95BA] focus:outline-none focus:border-blue-500" />
     </div>
   </div>
-  <div class="flex flex-wrap gap-3 items-end">
-    <div class="filter-dd min-w-0 flex-1 sm:flex-none sm:w-56" id="dd-fakultas">
+  <div class="grid gap-3 sm:grid-cols-3 lg:gap-4">
+    <div class="filter-dd min-w-0" id="dd-fakultas">
       <span class="text-xs text-[#9C95BA] block mb-1.5" data-i18n="filter_fakultas">Fakultas</span>
       <button type="button" id="filter-fakultas" class="filter-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-fakultas-menu" onclick="toggleFilterDropdown('fakultas')">
         <span id="filter-fakultas-label" class="truncate">Semua Fakultas</span><span class="filter-dd-chevron" aria-hidden="true"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
@@ -431,7 +447,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
         <button type="button" role="option" class="filter-dd-item" data-value="FKIP" aria-selected="false" onclick="pickFilterOption('fakultas','FKIP')"><span class="filter-dd-check" aria-hidden="true">✓</span><span data-i18n="faculty_fkip">Fakultas Keguruan dan Ilmu Pendidikan</span></button>
       </div>
     </div>
-    <div class="filter-dd min-w-0 flex-1 sm:flex-none sm:w-64" id="dd-prodi">
+    <div class="filter-dd min-w-0" id="dd-prodi">
       <span class="text-xs text-[#9C95BA] block mb-1.5" data-i18n="filter_prodi">Prodi</span>
       <button type="button" id="filter-prodi" class="filter-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-prodi-menu" onclick="toggleFilterDropdown('prodi')">
         <span id="filter-prodi-label" class="truncate">Semua Prodi</span><span class="filter-dd-chevron" aria-hidden="true"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
@@ -441,7 +457,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
         <!-- v36: item prodi dirender JS oleh renderProdiMenu() (bertingkat per fakultas) -->
       </div>
     </div>
-    <div class="filter-dd min-w-0 flex-1 sm:flex-none sm:w-56" id="dd-semester">
+    <div class="filter-dd min-w-0" id="dd-semester">
       <span class="text-xs text-[#9C95BA] block mb-1.5" data-i18n="filter_sem">Semester</span>
       <button type="button" id="filter-semester" class="filter-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-semester-menu" onclick="toggleFilterDropdown('semester')">
         <span id="filter-semester-label" class="truncate">Semua Semester</span><span class="filter-dd-chevron" aria-hidden="true"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
@@ -461,7 +477,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
     </div>
   </div>
   <p id="catalog-count" class="text-sm text-[#9C95BA]"></p>
-  <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <div id="course-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
   <button type="button" id="catalog-show-more" onclick="showMoreCatalog()" class="btn-secondary w-full mt-4 py-2.5 rounded-xl text-sm hidden"></button>
 </section>
 
@@ -580,14 +596,14 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <!-- ================= VIEW: PROFIL ================= -->
 <section id="view-profil" class="page-view space-y-6">
-  <div class="flex flex-wrap items-start justify-between gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-3xl font-bold text-white" data-i18n="nav_profile">Profil</h1>
     </div>
     <div id="profile-avatar" class="profile-avatar" aria-label="Foto profil">—</div>
   </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-start">
-    <div class="lg:col-span-4 exec-card rounded-2xl p-6 space-y-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-start lg:items-stretch">
+    <div class="lg:col-span-4 exec-card rounded-2xl p-6 space-y-4 lg:h-full">
       <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C95BA]" data-i18n="profile_data">Data Mahasiswa</p>
       <h2 id="profile-name" class="text-2xl font-bold text-white">—</h2>
       <dl class="space-y-2.5 text-sm">
@@ -613,19 +629,19 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
         <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl text-sm" data-i18n="save_profile">Simpan Profil</button>
       </form>
     </div>
-    <div class="lg:col-span-3 space-y-5">
+    <div class="lg:col-span-3 flex flex-col gap-5">
       <div class="exec-card rounded-2xl p-6">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C95BA]" data-i18n="avg_best">Rata-rata skor terbaik</p>
         <p class="text-5xl font-extrabold text-blue-500 mt-2"><span id="profile-avg-value">—</span></p>
         <p id="profile-avg-note" class="text-xs text-[#9C95BA] mt-1">Belum ada data</p>
       </div>
-      <div class="exec-card rounded-2xl p-6">
+      <div class="exec-card rounded-2xl p-6 flex-1">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C95BA]" data-i18n="progress_report">Laporan Progres</p>
         <div id="profile-chart" class="mt-3"></div>
         <p id="profile-chart-note" class="text-xs text-[#9C95BA] mt-2">Belum ada data</p>
       </div>
     </div>
-    <div class="lg:col-span-5 exec-card rounded-2xl p-6">
+    <div class="lg:col-span-5 exec-card rounded-2xl p-6 lg:h-full">
       <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C95BA]" data-i18n="profile_courses">Progres per Mata Kuliah</p>
       <p class="text-xs text-[#9C95BA] mt-1" data-i18n="profile_retention_note">Progres mata kuliah di luar prodimu hanya tersimpan 7 hari.</p>
       <div id="profile-courses" class="space-y-4 mt-4"></div>
@@ -646,9 +662,9 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <!-- ================= VIEW: TENTANG ================= -->
 <section id="view-developer" class="page-view space-y-8">
-  <div class="max-w-3xl space-y-6">
+  <div class="lg:col-span-5 min-w-0 space-y-6">
     <!-- ============ KARTU PROFIL DEVELOPER (v21, paling atas) ============ -->
-    <div id="dev-profile-card" class="exec-card rounded-2xl p-6">
+    <div id="dev-profile-card" class="exec-card rounded-2xl p-6 sm:p-8">
       <div class="flex flex-col sm:flex-row gap-5">
         <div class="shrink-0">
           <div id="dev-avatar-fallback" class="hidden w-24 h-24 rounded-full bg-sky-600 text-white items-center justify-center text-3xl font-bold">S</div>
@@ -664,7 +680,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
       </div>
     </div>
     <!-- ============ PORTOFOLIO + TECH STACK + SERTIFIKAT (v21) ============ -->
-    <div class="exec-card rounded-2xl p-6 space-y-6">
+    <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-6">
       <div>
         <h2 class="dev-section-glow text-lg font-bold text-white" data-i18n="dev_portfolio">Portofolio</h2>
       </div>
@@ -718,8 +734,8 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
       <p class="dev-built-breathe text-center text-xs text-[#9C95BA] pt-4 mt-2 border-t border-[#2B2452]">UASKU — Dibangun oleh Salman · 2026</p>
     </div>
   </div>
-  <div class="max-w-3xl">
-    <div class="exec-card rounded-2xl p-6 space-y-3">
+  <div class="lg:col-span-7 min-w-0">
+    <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-3">
       <h1 class="text-2xl font-bold text-white" data-i18n="about_title">Tentang UASKU</h1>
       <p class="text-sm text-[#9C95BA] leading-relaxed" data-i18n="about_intro">UASKU (MyUAS) — platform latihan soal UAS.</p>
       <ul class="text-sm text-[#C9C2E8] space-y-1.5 list-disc pl-5">
@@ -792,23 +808,27 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
     <h1 class="text-2xl font-bold text-white" data-i18n="panduan_title">Panduan Memakai UASKU</h1>
     <p class="text-sm text-[#9C95BA] mt-1" data-i18n="panduan_intro">Semua cara memakai UASKU ada di sini — halaman lain sengaja dibuat bersih tanpa keterangan panjang.</p>
   </div>
-  <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-6">
+  <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+  <div class="exec-card rounded-2xl p-6 sm:p-8 lg:col-span-8">
+    <div class="grid gap-6 lg:grid-cols-3">
     <div><h3 class="font-bold text-white" data-i18n="step1_title">1. Pilih mata kuliah</h3><p class="text-sm text-[#9C95BA] mt-1 leading-relaxed" data-i18n="step1_text">Cari berdasarkan kode, prodi, atau semester di Bank Soal.</p></div>
     <div><h3 class="font-bold text-white" data-i18n="step2_title">2. Belajar atau Simulasi</h3><p class="text-sm text-[#9C95BA] mt-1 leading-relaxed" data-i18n="step2_text">Belajar: latihan santai tanpa timer — pilih Jawaban Langsung (ketuk jawaban, benar/salah langsung terlihat: salah merah, kunci hijau; pembahasan lengkap di akhir) atau Jawaban di Akhir (hasil setelah Selesai). Simulasi: ujian seperti UAS asli, timer 90 menit — pilih juga mode jawaban sebelum mulai.</p></div>
     <div><h3 class="font-bold text-white" data-i18n="step3_title">3. Lihat skor &amp; ulangi yang salah</h3><p class="text-sm text-[#9C95BA] mt-1 leading-relaxed" data-i18n="step3_text">Skor terbaik tersimpan per mata kuliah. Ulangi soal yang salah dari Profil atau modal skor.</p></div>
+    </div>
   </div>
-  <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-2">
+  <div class="exec-card rounded-2xl p-6 sm:p-8 space-y-2 lg:col-span-4">
     <h2 class="font-bold text-white" data-i18n="howto_title">Cara mengerjakan</h2>
     <ul class="text-sm text-[#9C95BA] space-y-1.5 list-disc pl-5">
       <li data-i18n-html="howto_li1">Keyboard: <span class="font-mono text-[#EEEAF8]">A / B / C / D</span> menjawab, <span class="font-mono text-[#EEEAF8]">← →</span> pindah soal.</li>
       <li data-i18n="howto_li2">Simulasi: timer 90 menit; waktu habis = sesi selesai otomatis.</li>
     </ul>
   </div>
+  </div>
 </section>
 
 <!-- ================= VIEW: NASKAH UAS ASLI (TERKUNCI) ================= -->
-<section id="view-naskah-asli" class="page-view">
-  <div class="max-w-xl mx-auto exec-card rounded-2xl p-8 sm:p-10 text-center space-y-4">
+<section id="view-naskah-asli" class="page-view lg:pt-10">
+  <div class="max-w-2xl mx-auto exec-card rounded-2xl p-8 sm:p-10 lg:p-14 text-center space-y-4">
     <p aria-hidden="true" class="text-5xl leading-none">🔒</p>
     <h1 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="nav_naskah">Naskah UAS Asli</h1>
     <p class="text-lg font-semibold text-violet-300" data-i18n="naskah_coming_soon">Coming Soon</p>
@@ -834,8 +854,8 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 </nav>
 
 <footer class="border-t border-[#2B2452] mt-6">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-[#9C95BA]">
-    <span data-i18n="footer_brand">UASKU (MyUAS) — Platform Latihan Soal UAS • v46</span>
+  <div class="max-w-[88rem] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-[#9C95BA]">
+    <span data-i18n="footer_brand">UASKU (MyUAS) — Platform Latihan Soal UAS • v47</span>
     <span><button type="button" onclick="navigateTo('developer')" class="text-violet-300 hover:text-violet-300 underline" data-i18n="about_questions">Tentang soal</button> • <button type="button" onclick="navigateTo('panduan')" class="text-violet-300 hover:text-violet-300 underline" data-i18n="nav_panduan">Panduan</button></span>
   </div>
 </footer>
@@ -953,7 +973,7 @@ button.dash-row:hover{border-color:#7DB6FF;background:rgba(125,182,255,.06)}
 
 <script>
 /* ============================================================
-   UASKU v46 — RAPIKAN LAYOUT DESKTOP/PC (latihan/simulasi: #nav-backdrop display:none di >=1024px — sebelumnya div polos anak grid memakan 1 kolom sehingga panel Navigasi Soal wrap ke bawah soal dan sisi kanan kosong; kini soal 8 kolom + panel navigasi 4 kolom sticky berdampingan, drawer HP tidak berubah; hero Beranda diberi padding dalam panel agar judul/CTA/statistik tidak mepet tepi kiri; chip pengguna header disembunyikan di 768-1279px agar tidak berdesakan di laptop; halaman terkunci Naskah UAS Asli ditambah teaser rilis bertahap mulai akhir Januari 2027 (Sistem Informasi & Manajemen), label tetap; CACHE_VERSION 'v46') + PERBARUI JUMLAH NASKAH UAS ASLI HASIL REFRESH SEMUA FAKULTAS (versi sebelumnya — angka besar + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; refresh periode >=2020 semua fakultas digabung di atas hasil SI versi sebelumnya; CACHE_VERSION naik) + PERBARUI JUMLAH NASKAH UAS ASLI HASIL REFRESH SI (versi sebelumnya — angka besar + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; CACHE_VERSION naik) + BERSIHKAN KETERANGAN REDUNDAN (versi sebelumnya — footer tanpa baris statistik verifikasi; hitungan katalog Bank Soal cukup jumlah mata kuliah; kartu sumber + chip verifikasi prodi di Bank Soal dihapus — audit verifikasi tetap di Tentang soal, penjelasan tetap di Panduan, hero Beranda tidak berubah; CACHE_VERSION naik) + JUMLAH SOAL DI HALAMAN TERKUNCI 'NASKAH UAS ASLI' (versi sebelumnya — angka besar + label + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; kartu Beranda + item hamburger tidak berubah; i18n +2 kunci x 4 bahasa; CACHE_VERSION naik) + HALAMAN TERKUNCI 'NASKAH UAS ASLI' (versi sebelumnya — view naskah-asli: hanya ikon gembok + judul + 'Coming Soon' + satu baris singkat; kartu menonjol di Beranda + item menu hamburger; bottom nav tetap 5 item; i18n +3 kunci x 4 bahasa; CACHE_VERSION naik) + ISOLASI DATA PER-AKUN (versi sebelumnya — state lokal + foto profil kini per-akun: Google 'g:<supabaseId>', NIM 'n:<nim>', pointer ujianku_active_user_v3; switchUserState di login NIM/Google/logout; migrasi legacy sekali saat boot pertama versi isolasi; NIM berubah memindahkan state + foto ke key baru; registry akun NIM tetap bersama) + UASKU v39 — v38 + PERBAIKAN BOOT (typo applyI18n: 'view' -> 'appState.currentView' supaya boot tidak mati dengan ReferenceError saat view tersimpan bukan beranda/bank-soal/dashboard/profil; reset view logout dipindah sebelum applyI18n + pemanggilan applyI18n di boot dibungkus try/catch supaya kegagalan i18n tidak mematikan render Beranda dan initSupabaseAuth) + UASKU v38 — v37 + PERBAIKAN IDENTITY LOOP AKUN GOOGLE (saveIdentity menunggu upsert Supabase sebelum pindah halaman + pesan error bila gagal; syncSupabaseUser menggabung identitas lokal dan server, bukan menimpa; upsert memeriksa field error supabase-js + fallback tanpa fakultas tetap jalan) + v37 — v36 + IDENTITY GATE (halaman Lengkapi Identitas wajib setelah login NIM/Google sebelum Beranda; fakultas di user.fakultas + kolom profiles.fakultas di migrasi v37 §6; retensi "MKU / Umum" = tanpa prodi tetap berlaku) + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; teks sumber + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
+   UASKU v47 — POLISH LAYOUT DESKTOP/LAPTOP SEMUA HALAMAN (kontainer header/main/footer 88rem; footer menempel bawah di halaman pendek; Tentang dua kolom 5+7 — sebelumnya kolom sempit rata kiri dengan sepertiga kanan kosong; Dashboard desktop Kunjungan+Leaderboard berdampingan tanpa tab; Panduan langkah 3 kolom + kartu cara mengerjakan di samping; Bank Soal filter grid selebar kontainer + katalog 4 kolom xl; Auth/Identitas/Naskah kartu lebih lebar seimbang; Profil grid stretch; palette Belajar 10 kolom desktop; CACHE_VERSION 'v47') + RAPIKAN LAYOUT DESKTOP/PC (versi sebelumnya — panel Navigasi Soal berdampingan di PC, padding hero Beranda, teaser rilis Naskah UAS Asli; CACHE_VERSION naik) + PERBARUI JUMLAH NASKAH UAS ASLI HASIL REFRESH SEMUA FAKULTAS (versi sebelumnya — angka besar + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; refresh periode >=2020 semua fakultas digabung di atas hasil SI versi sebelumnya; CACHE_VERSION naik) + PERBARUI JUMLAH NASKAH UAS ASLI HASIL REFRESH SI (versi sebelumnya — angka besar + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; CACHE_VERSION naik) + BERSIHKAN KETERANGAN REDUNDAN (versi sebelumnya — footer tanpa baris statistik verifikasi; hitungan katalog Bank Soal cukup jumlah mata kuliah; kartu sumber + chip verifikasi prodi di Bank Soal dihapus — audit verifikasi tetap di Tentang soal, penjelasan tetap di Panduan, hero Beranda tidak berubah; CACHE_VERSION naik) + JUMLAH SOAL DI HALAMAN TERKUNCI 'NASKAH UAS ASLI' (versi sebelumnya — angka besar + label + kalimat jumlah soal naskah UAS asli sedang disiapkan di view naskah-asli; kartu Beranda + item hamburger tidak berubah; i18n +2 kunci x 4 bahasa; CACHE_VERSION naik) + HALAMAN TERKUNCI 'NASKAH UAS ASLI' (versi sebelumnya — view naskah-asli: hanya ikon gembok + judul + 'Coming Soon' + satu baris singkat; kartu menonjol di Beranda + item menu hamburger; bottom nav tetap 5 item; i18n +3 kunci x 4 bahasa; CACHE_VERSION naik) + ISOLASI DATA PER-AKUN (versi sebelumnya — state lokal + foto profil kini per-akun: Google 'g:<supabaseId>', NIM 'n:<nim>', pointer ujianku_active_user_v3; switchUserState di login NIM/Google/logout; migrasi legacy sekali saat boot pertama versi isolasi; NIM berubah memindahkan state + foto ke key baru; registry akun NIM tetap bersama) + UASKU v39 — v38 + PERBAIKAN BOOT (typo applyI18n: 'view' -> 'appState.currentView' supaya boot tidak mati dengan ReferenceError saat view tersimpan bukan beranda/bank-soal/dashboard/profil; reset view logout dipindah sebelum applyI18n + pemanggilan applyI18n di boot dibungkus try/catch supaya kegagalan i18n tidak mematikan render Beranda dan initSupabaseAuth) + UASKU v38 — v37 + PERBAIKAN IDENTITY LOOP AKUN GOOGLE (saveIdentity menunggu upsert Supabase sebelum pindah halaman + pesan error bila gagal; syncSupabaseUser menggabung identitas lokal dan server, bukan menimpa; upsert memeriksa field error supabase-js + fallback tanpa fakultas tetap jalan) + v37 — v36 + IDENTITY GATE (halaman Lengkapi Identitas wajib setelah login NIM/Google sebelum Beranda; fakultas di user.fakultas + kolom profiles.fakultas di migrasi v37 §6; retensi "MKU / Umum" = tanpa prodi tetap berlaku) + DASHBOARD & LEADERBOARD (judul Dashboard disingkat; tab Kunjungan/Leaderboard di Dashboard; Leaderboard via RPC get_leaderboard; sesi Simulasi direkam ke sim_sessions bila login Google; i18n +8 kunci) + v36 — v35 + LAZY-LOAD PER PRODI (shell ringan: soal tidak lagi tertanam di HTML — dimuat on-demand dari data/<prodiKey>.json, 36 file, sekali per sesi lalu tersimpan offline via service worker v36; Beranda/Bank Soal/Profil tetap instan dari katalog metadata; soal, kunci, dan angka verifikasi TIDAK berubah — 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; Dashboard: baris penjelasan kunjungan + catatan nama/foto dihapus, penjelasan acak opsi dihapus, klausa "dihitung sekali" dipotong, teks sumber diperbarui ke 36 prodi/4 fakultas, sub-judul hero Beranda dihapus, filter Bank Soal bertingkat Fakultas → Prodi — penjelasan cara pakai hanya di Panduan) + v35 — v34 + FHISIP LENGKAP (242 entri lanjutan, 17.424 soal tampil; 1.710 entri tampil, 158.463 soal tampil / 81.680 soal unik, 955 set; delta verifikasi Track 3: 78 TERDUKUNG baru tampil jadi 19.721; 1 alias FSDP3308→FSSP4204; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + GLOSSY DIPERBAIKI (kaca lebih kelihatan, aurora Beranda lebih berani, hero 3D chrome, bottom nav kaca) + v34 — v33 + GABUNG 21 PRODI FHISIP & FKIP (1.468 entri tampil, 141.039 soal tampil / 68.489 soal unik, 770 set; 36 prodi FEB, FST, FHISIP & FKIP; FHISIP SEBAGIAN — 243 entri belum dibangun; kanonik v33 menang atas 2 varian isi-beda (EKMA4315, FSAB4301) + 7 alias isi-identik dinormalisasi ke setId kanonik + FSIH4101 split (varian FKIP jadi FSIH4101-B) + 11 set FHISIP diseragamkan urutannya; segitiga ADBI4211/ECON4427/FSAB4301 tetap terpisah; angka verifikasi dihitung ulang dari data — tampil 19.489/141.039, unik 4.719/68.489; PGSD/PGPAUD punya Semester 9; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + POLES UI ECLIPSE UNGU (liquid glass + aurora, Jawaban Langsung reveal instan tanpa Periksa) + v33 — v32 + LENGKAPI 12 PRODI FEB & FST + EKSPANSI 70–120 SOAL (712 entri tampil, 76.466 soal tampil / 46.577 soal unik, 440 set; 15 prodi FEB & FST; kanonik §2 untuk 19 set divergen + normalisasi alias setId §3 + 22 soal PWK ditulis ulang karena duplikat batang; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal; Simulasi tetap 50 soal acak per sesi; angka verifikasi dihitung ulang dari data — tampil 12.351/76.466, unik 4.706/46.577; Supabase constraint prodi/kode MK baru BELUM diupdate — skor prodi baru tersimpan lokal dulu) + v32 — v31 + REBUILD BANK SOAL GAYA UAS ASLI (5.650 soal unik ditulis ulang jadi skenario/kasus/hitungan terapan mengikuti model BANK SOAL UAS MSIM4204; STSI4205 tetap verbatim dari PDF; 4 kunci lama yang salah diperbaiki; angka verifikasi dihitung ulang dari data — tampil 3.225/7.200, unik 2.399/5.650 — TERDUKUNG turun karena 61 klaim lama tanpa bukti diturunkan dengan benar; R naik 8 → 34 TERDUKUNG; UI v31 dipertahankan) + v31 — v30 + RAP IKAN KERAMEAN VISUAL (Beranda: chip Topi Wisuda di atas kanvas 3D dihapus; petunjuk + tombol Denyut/Sebar/Atur Ulang dihapus beserta handler-nya — visual 3D tetap ada sebagai latar tenang yang bisa diseret/diputar dan berotasi otomatis; chip SEMESTER 1–8 di hero dihapus — tinggal di header; tiga kartu statistik jadi satu baris ringkas 144 / 7.200 / Simulasi UAS 90 menit; chip LATIHAN UAS • SEMESTER 1–8 di Login dihapus — sudah ada di header; halaman lain diaudit — tidak ada lagi yang dihapus karena sisanya membawa info berbeda atau label yang dibutuhkan; soal/kunci/angka verifikasi TIDAK berubah) + v30 + RAP IKAN BAGIAN BERANTAKAN (hero Beranda: satu judul + satu subjudul tanpa pengulangan; badge mode Latihan dihapus — mode sudah terlihat di tombol mode + baris mode jawaban; penghitung "Soal i/t" di header Latihan dihapus — sudah ada di kartu soal; eyebrow duplikat di Bank Soal/Dashboard/Beranda dihapus; chip verifikasi dihapus dari hero + login — tetap di footer, Bank Soal, dan Tentang; label "Pilih mode jawaban" di chooser dihapus — judul chooser sudah menyebutnya; teks sumber + about_intro dipersingkat tanpa angka/kalimat berulang; soal/kunci/angka verifikasi TIDAK berubah) + v29 + REBRAND NAMA UJIANKU -> UASKU (hanya nama tampilan: title, logo, meta OG/Twitter, manifest, Tentang, Panduan, footer, i18n 4 bahasa, nama file laporan, halaman offline SW, og-image; nama internal/kode, localStorage key, nama cache, repo/domain, soal/kunci/angka verifikasi TIDAK berubah) + v28 + HALAMAN PANDUAN BARU (semua keterangan cara pakai dikonsolidasi ke satu view "panduan"; blok keterangan dihapus dari Beranda/Bank Soal/Latihan/Hasil/Login/Profil sehingga tiap halaman bersih; nav header + hamburger + footer menaut ke Panduan, bottom nav tetap 5 item; soal/kunci/angka verifikasi TIDAK berubah) + DROPDOWN KUSTOM COMPACT DENGAN SCROLL (menu popup max-height 240px, scroll di dalam menu, buka ke atas bila ruang bawah kurang, tutup di luar/Escape, pilihan aktif ✓) + DROPDOWN FILTER FAKULTAS/PRODI + SEMESTER + DASHBOARD (kunjungan per sesi browser, profil publik bisa diklik, data jujur: belum ada data bila kosong) + JAWABAN LANGSUNG v25 DUA LANGKAH (pilih dulu — hanya sorotan biru, boleh ganti — lalu ketuk tombol periksa: salah merah, kunci hijau, vonis singkat; tanpa kotak pembahasan lengkap di sesi; Berikutnya tanpa Periksa = jawaban final tanpa penanda; soal terkunci; satu tombol lanjut) + LAYAR PEMILIH SEBELUM MULAI (Belajar/Simulasi + mode jawaban Jawaban Langsung/Jawaban di Akhir, termasuk Simulasi ber-timer) + ANIMASI PROFIL DEVELOPER (gradien nama, typewriter bio, headerGlow, slide-in, tagFloat, shimmer, breathe — disalin dari MesinJurnal) + HALAMAN TENTANG DIRAPIKAN: kartu profil developer Salman di paling atas (foto, bio, LinkedIn), Portofolio (Bots & AI + 10 Web Apps), Tech Stack, Sertifikat, lalu konten Tentang + statistik verifikasi BMP yang tidak berubah; service worker v23 (CACHE_VERSION naik); v19 + keterlihatan: bottom nav HP, hamburger berlabel Menu, mode jawaban terlihat sebelum login, pemilih mode menonjol di Latihan, 3D ringan di HP berbasis deteksi kemampuan; v16 + PWA: manifest, ikon, service worker (cache-first app shell, network-only Supabase, halaman offline), banner instalasi dengan prompt beforeinstallprompt. Soal, kunci, dan angka verifikasi BERUBAH (FHISIP lengkap, 242 entri lanjutan; total tampil 158.463 soal, 81.680 soal unik; terverifikasi BMP 4.797 unik / 19.721 tampil).
    Data soal v35: bank-soal-v35.json — merge v34 + fhisip-lanjutan (242 entri, 17.424 soal tampil) + delta verifikasi Track 3 (103 baris: 78 TERDUKUNG, 25 TIDAK DITEMUKAN); 1.710 entri, 158.463 soal tampil / 81.680 soal unik, 955 set, 36 prodi FEB, FST, FHISIP & FKIP; FHISIP LENGKAP (EACC4102 dilewati: praktikum, bukan MK UAS); 1 alias FSDP3308→FSSP4204; STSI4205 no.28 (UDP cacat) dihapus atas keputusan Kakaze → 98 soal. Koreksi v16: Sains Data S6 Manajemen Risiko dan Asuransi berkode FSAB4301 (bukan FSAP4102); soal/kunci sama (set ADBI4211).
    Semester 1 diambil verbatim dari 6 dokumen Bank Soal Latihan UAS di Drive; Semester 2-8 disusun dengan merujuk BMP UT.
    Opsi jawaban diacak per sesi agar kunci tidak selalu di A.
@@ -1343,7 +1363,7 @@ const I18N = {
   "card_sim": "Simulasi",
   "verify_status": "{sem} — {v} dari {total} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa.",
   "verify_total": "Total (basis tampil) — {v} dari {all} soal terdukung isi BMP UT; {nf} tidak ditemukan di BMP; {u} belum dapat diperiksa. Set unik situs: 4.797 dari 81.680 soal terdukung.",
-  "footer_brand": "UASKU (MyUAS) — Platform Latihan Soal UAS • v46",
+  "footer_brand": "UASKU (MyUAS) — Platform Latihan Soal UAS • v47",
   "pwa_install_title": "Pasang UASKU sebagai aplikasi",
   "pwa_install_text": "Buka dari layar utama dan tetap bisa berlatih offline setelah kunjungan pertama.",
   "pwa_install_button": "Instal Aplikasi",
@@ -1685,7 +1705,7 @@ const I18N = {
   "card_sim": "모의고사",
   "verify_status": "{sem} — 전체 {total}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음.",
   "verify_total": "합계(표시 기준) — 전체 {all}문항 중 {v}문항이 BMP UT 내용으로 뒷받침됨; {nf}문항은 BMP에서 찾을 수 없음; {u}문항은 아직 확인할 수 없음. 고유 문제 합계: 81,680문항 중 4,797문항 뒷받침됨.",
-  "footer_brand": "UASKU (MyUAS) — UAS 연습 문제 플랫폼 • v46",
+  "footer_brand": "UASKU (MyUAS) — UAS 연습 문제 플랫폼 • v47",
   "pwa_install_title": "UASKU를 앱으로 설치",
   "pwa_install_text": "홈 화면에서 열고, 첫 방문 이후에는 오프라인에서도 연습할 수 있습니다.",
   "pwa_install_button": "앱 설치",
@@ -2027,7 +2047,7 @@ const I18N = {
   "card_sim": "模擬試験",
   "verify_status": "{sem} — 全{total}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。",
   "verify_total": "合計（表示基準）— 全{all}問のうち{v}問が BMP UT の内容で裏付けあり、{nf}問は BMP に見つからず、{u}問はまだ確認できていません。独自問題の合計：81,680問中4,797問が裏付けあり。",
-  "footer_brand": "UASKU（MyUAS）— UAS 練習問題プラットフォーム • v46",
+  "footer_brand": "UASKU（MyUAS）— UAS 練習問題プラットフォーム • v47",
   "pwa_install_title": "UASKUをアプリとしてインストール",
   "pwa_install_text": "ホーム画面から開き、初回訪問以降はオフラインでも練習できます。",
   "pwa_install_button": "アプリをインストール",
@@ -2369,7 +2389,7 @@ const I18N = {
   "card_sim": "模拟考试",
   "verify_status": "{sem}——共 {total} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。",
   "verify_total": "总计（按显示计）——共 {all} 道题中，{v} 道得到 BMP UT 内容支持，{nf} 道在 BMP 中未找到，{u} 道尚无法核查。独立题库合计：81680 道中有 4797 道得到支持。",
-  "footer_brand": "UASKU（MyUAS）——期末考试练习平台 • v46",
+  "footer_brand": "UASKU（MyUAS）——期末考试练习平台 • v47",
   "pwa_install_title": "将 UASKU 安装为应用",
   "pwa_install_text": "从主屏幕打开，首次访问后即使离线也能继续练习。",
   "pwa_install_button": "安装应用",
